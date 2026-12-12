@@ -1,0 +1,792 @@
+{
+  "schema_version": "3.0.0",
+  "generated_at": "2026-12-12T17:39:24.674645+00:00",
+  "vulpi_version": "v0.14.0",
+  "vulpi_commit": "c14c662",
+  "examples_commit": "0b1ea5a",
+  "ci_pinned_v_sha": "60dc7622e6bc12996707172281b0e2dc8ee8445a",
+  "environment": {
+    "timestamp_utc": "2026-12-12T17:39:24.674645+00:00",
+    "hostname": "colibri",
+    "os": "Linux",
+    "os_release": "7.3.8-arch1-1",
+    "kernel": "Linux 7.3.8-arch1-1 (#1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 12:15:27 +0000)",
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
+    "cpu_count": 24,
+    "ram_total_bytes": 16650199040,
+    "ram_total_mib": 15878.9,
+    "python": "3.14.10",
+    "gnu_time_present": false,
+    "display": {
+      "available": true,
+      "kind": "wayland",
+      "display": ":1",
+      "wayland_display": "wayland-1",
+      "xdg_session_type": "wayland",
+      "xvfb_run_available": false
+    },
+    "toolchains": {
+      "v": "V 0.5.3 4446856",
+      "gcc": "gcc (GCC) 16.2.1 20260810",
+      "clang": "clang version 23.1.5",
+      "rustc": null,
+      "cargo": null,
+      "go": null,
+      "node": "v26.14.0",
+      "npm": "11.21.3",
+      "electron": null,
+      "wails": null,
+      "neu": null
+    },
+    "build_flags": [
+      "-no-parallel",
+      "-cc=gcc",
+      "-prod",
+      "-cflags=-fno-lto"
+    ],
+    "sample_sizes": {
+      "cold_runs": 1,
+      "warmup_runs": 1,
+      "warm_runs": 10,
+      "rss_runs": 3
+    }
+  },
+  "artifacts": [
+    {
+      "name": "vulpi-cli",
+      "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/cmd/vulpi",
+      "default": {
+        "size_bytes": 3093392,
+        "size_kb": 3093.39,
+        "size_mib": 2.95,
+        "sha256": "f84555bc0f646819d55b159c6a7e1408aeb6ae9799a19134f0d0da1c27454006"
+      },
+      "stripped": {
+        "size_bytes": 2804496,
+        "size_kb": 2804.5,
+        "size_mib": 2.675,
+        "sha256": "bc7dfcabb026b335deb43fb63e79f2e2b1cba4d6f50761ca03e39aa96cf85342"
+      }
+    },
+    {
+      "name": "vulpi-headless-minimal",
+      "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/examples/minimal",
+      "default": {
+        "size_bytes": 1047208,
+        "size_kb": 1047.21,
+        "size_mib": 0.999,
+        "sha256": "a736d12584734084e045f0a0050f0012a8ed73c7459222a11be3b775eadeb3ed"
+      },
+      "stripped": {
+        "size_bytes": 936424,
+        "size_kb": 936.42,
+        "size_mib": 0.893,
+        "sha256": "77c6e39283f28571be6cd92c99d31874924a445f0aa27dcda0238f682d22df56"
+      }
+    },
+    {
+      "name": "examples-minimal",
+      "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/minimal",
+      "default": {
+        "size_bytes": 1167328,
+        "size_kb": 1167.33,
+        "size_mib": 1.113,
+        "sha256": "4765841ae467ef7c32eccff3e01b59fda8f047a1d8b6f627451e7accf25b88af"
+      },
+      "stripped": {
+        "size_bytes": 1047208,
+        "size_kb": 1047.21,
+        "size_mib": 0.999,
+        "sha256": "b23e89934d52992803c84ef3e8ad72982fb95744eecc275b289d1367b1700e07"
+      }
+    },
+    {
+      "name": "examples-desktop-notes-studio",
+      "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/desktop-notes-studio",
+      "default": {
+        "size_bytes": 1441392,
+        "size_kb": 1441.39,
+        "size_mib": 1.375,
+        "sha256": "11e2addfdc3872cb416887f4db969b4af4ed2eec2f380c9b707030d1f4c4708f"
+      },
+      "stripped": {
+        "size_bytes": 1298024,
+        "size_kb": 1298.02,
+        "size_mib": 1.238,
+        "sha256": "7c2f2d5501b60b6401bcd0fea830669225d908f62c9185bf98fc37ec9775c7f4"
+      }
+    }
+  ],
+  "benchmarks": {
+    "startup_headless": [
+      {
+        "label": "vulpi-cli",
+        "binary_size_bytes": 3093392,
+        "binary_size_mib": 2.95,
+        "startup_cold": {
+          "n": 1,
+          "min_ms": 1.426,
+          "p50_ms": 1.426,
+          "median_ms": 1.426,
+          "p95_ms": 1.426,
+          "max_ms": 1.426,
+          "mean_ms": 1.426,
+          "stdev_ms": 0.0,
+          "samples_ms": [
+            1.426
+          ]
+        },
+        "startup_warm": {
+          "n": 10,
+          "min_ms": 0.996,
+          "p50_ms": 1.061,
+          "median_ms": 1.061,
+          "p95_ms": 1.391,
+          "max_ms": 1.391,
+          "mean_ms": 1.108,
+          "stdev_ms": 0.128,
+          "samples_ms": [
+            1.391,
+            1.08,
+            1.061,
+            1.06,
+            1.297,
+            1.066,
+            1.053,
+            1.044,
+            1.033,
+            0.996
+          ]
+        },
+        "rss": {
+          "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+          "peak_rss_kb": 17268,
+          "peak_rss_mib": 16.863,
+          "median_rss_kb": 17268,
+          "samples_kb": [
+            17256,
+            17268,
+            17268
+          ],
+          "scope": "direct/main process only; not process-tree PSS"
+        }
+      },
+      {
+        "label": "vulpi-headless-minimal",
+        "binary_size_bytes": 1047208,
+        "binary_size_mib": 0.999,
+        "startup_cold": {
+          "n": 1,
+          "min_ms": 209.072,
+          "p50_ms": 209.072,
+          "median_ms": 209.072,
+          "p95_ms": 209.072,
+          "max_ms": 209.072,
+          "mean_ms": 209.072,
+          "stdev_ms": 0.0,
+          "samples_ms": [
+            209.072
+          ]
+        },
+        "startup_warm": {
+          "n": 10,
+          "min_ms": 39.822,
+          "p50_ms": 43.06,
+          "median_ms": 43.06,
+          "p95_ms": 46.49,
+          "max_ms": 46.49,
+          "mean_ms": 42.953,
+          "stdev_ms": 2.13,
+          "samples_ms": [
+            46.49,
+            45.313,
+            39.822,
+            43.205,
+            40.77,
+            43.795,
+            40.622,
+            44.23,
+            42.368,
+            42.916
+          ]
+        },
+        "rss": {
+          "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+          "peak_rss_kb": 34792,
+          "peak_rss_mib": 33.977,
+          "median_rss_kb": 34708,
+          "samples_kb": [
+            34708,
+            34792,
+            34420
+          ],
+          "scope": "direct/main process only; not process-tree PSS"
+        }
+      },
+      {
+        "label": "vulpi-examples-minimal-smoke",
+        "binary_size_bytes": 1167328,
+        "binary_size_mib": 1.113,
+        "startup_cold": {
+          "n": 1,
+          "min_ms": 535.646,
+          "p50_ms": 535.646,
+          "median_ms": 535.646,
+          "p95_ms": 535.646,
+          "max_ms": 535.646,
+          "mean_ms": 535.646,
+          "stdev_ms": 0.0,
+          "samples_ms": [
+            535.646
+          ]
+        },
+        "startup_warm": {
+          "n": 10,
+          "min_ms": 158.147,
+          "p50_ms": 167.848,
+          "median_ms": 167.848,
+          "p95_ms": 180.31,
+          "max_ms": 180.31,
+          "mean_ms": 167.603,
+          "stdev_ms": 6.49,
+          "samples_ms": [
+            167.551,
+            169.44,
+            175.137,
+            164.467,
+            180.31,
+            168.299,
+            158.147,
+            161.781,
+            162.756,
+            168.144
+          ]
+        },
+        "rss": {
+          "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+          "peak_rss_kb": 139444,
+          "peak_rss_mib": 136.176,
+          "median_rss_kb": 138980,
+          "samples_kb": [
+            138760,
+            138980,
+            139444
+          ],
+          "scope": "direct/main process only; not process-tree PSS"
+        }
+      },
+      {
+        "label": "vulpi-examples-studio-smoke",
+        "binary_size_bytes": 1441392,
+        "binary_size_mib": 1.375,
+        "startup_cold": {
+          "n": 1,
+          "min_ms": 170.332,
+          "p50_ms": 170.332,
+          "median_ms": 170.332,
+          "p95_ms": 170.332,
+          "max_ms": 170.332,
+          "mean_ms": 170.332,
+          "stdev_ms": 0.0,
+          "samples_ms": [
+            170.332
+          ]
+        },
+        "startup_warm": {
+          "n": 10,
+          "min_ms": 152.437,
+          "p50_ms": 170.054,
+          "median_ms": 170.054,
+          "p95_ms": 184.98,
+          "max_ms": 184.98,
+          "mean_ms": 168.921,
+          "stdev_ms": 10.195,
+          "samples_ms": [
+            170.719,
+            175.82,
+            184.98,
+            165.589,
+            171.56,
+            162.9,
+            152.437,
+            169.389,
+            180.124,
+            155.693
+          ]
+        },
+        "rss": {
+          "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+          "peak_rss_kb": 138220,
+          "peak_rss_mib": 134.98,
+          "median_rss_kb": 138072,
+          "samples_kb": [
+            137740,
+            138220,
+            138072
+          ],
+          "scope": "direct/main process only; not process-tree PSS"
+        }
+      }
+    ],
+    "webview_process_tree_pss": [
+      {
+        "label": "vulpi-examples-minimal-webview",
+        "binary_size_bytes": 1167328,
+        "binary_size_mib": 1.113,
+        "process_tree": {
+          "status": "ok",
+          "method": "linux_proc_smaps_rollup",
+          "runs_observed": 3,
+          "process_count": 3,
+          "pss_complete": true,
+          "fallback_processes": 0,
+          "peak_pss_kb": 344573,
+          "peak_pss_mib": 336.497,
+          "median_pss_kb": 234593,
+          "median_pss_mib": 229.095,
+          "pss_samples_kb": [
+            344573,
+            234593,
+            234511
+          ],
+          "peak_rss_kb": 505216,
+          "peak_rss_mib": 493.375,
+          "median_rss_kb": 388844,
+          "median_rss_mib": 379.73,
+          "rss_samples_kb": [
+            505216,
+            388188,
+            388844
+          ],
+          "processes": [
+            {
+              "pid": 1290176,
+              "ppid": 1290142,
+              "comm": "vulpi-ex-minima",
+              "pss_kb": 148441,
+              "rss_kb": 215812,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 91016,
+              "pss_file_kb": 56382,
+              "pss_shmem_kb": 1042
+            },
+            {
+              "pid": 1290188,
+              "ppid": 1290176,
+              "comm": "WebKitNetworkPr",
+              "pss_kb": 22050,
+              "rss_kb": 47900,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 9432,
+              "pss_file_kb": 12618,
+              "pss_shmem_kb": 0
+            },
+            {
+              "pid": 1290194,
+              "ppid": 1290176,
+              "comm": "WebKitWebProces",
+              "pss_kb": 174082,
+              "rss_kb": 241504,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 88516,
+              "pss_file_kb": 85558,
+              "pss_shmem_kb": 8
+            }
+          ]
+        }
+      },
+      {
+        "label": "vulpi-examples-studio-webview",
+        "binary_size_bytes": 1441392,
+        "binary_size_mib": 1.375,
+        "process_tree": {
+          "status": "ok",
+          "method": "linux_proc_smaps_rollup",
+          "runs_observed": 3,
+          "process_count": 3,
+          "pss_complete": true,
+          "fallback_processes": 0,
+          "peak_pss_kb": 355020,
+          "peak_pss_mib": 346.699,
+          "median_pss_kb": 242650,
+          "median_pss_mib": 236.963,
+          "pss_samples_kb": [
+            355020,
+            242650,
+            242532
+          ],
+          "peak_rss_kb": 512996,
+          "peak_rss_mib": 500.973,
+          "median_rss_kb": 397364,
+          "median_rss_mib": 388.051,
+          "rss_samples_kb": [
+            512996,
+            396968,
+            397364
+          ],
+          "processes": [
+            {
+              "pid": 1290872,
+              "ppid": 1290837,
+              "comm": "vulpi-ex-studio",
+              "pss_kb": 149822,
+              "rss_kb": 217192,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 91208,
+              "pss_file_kb": 57395,
+              "pss_shmem_kb": 1218
+            },
+            {
+              "pid": 1290886,
+              "ppid": 1290872,
+              "comm": "WebKitNetworkPr",
+              "pss_kb": 22139,
+              "rss_kb": 46312,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 9484,
+              "pss_file_kb": 12655,
+              "pss_shmem_kb": 0
+            },
+            {
+              "pid": 1290887,
+              "ppid": 1290872,
+              "comm": "WebKitWebProces",
+              "pss_kb": 183059,
+              "rss_kb": 249492,
+              "source": "smaps_rollup",
+              "pss_anon_kb": 92728,
+              "pss_file_kb": 90323,
+              "pss_shmem_kb": 8
+            }
+          ]
+        }
+      }
+    ],
+    "ipc_in_process": {
+      "schema_version": "3.0.0",
+      "label": "vulpi-ipc-dispatch",
+      "benchmark": "vulpi ipc router / runtime command dispatch (in-process, headless)",
+      "iterations": 100000,
+      "iterations_per_scenario": 50000,
+      "warmup_iterations_per_scenario": 5000,
+      "elapsed_ms": 22.106,
+      "ops_per_sec": 4523651.2,
+      "scenarios": [
+        {
+          "name": "ipc_router_dispatch",
+          "iterations": 50000,
+          "elapsed_ms": 14.188,
+          "ops_per_sec": 3524048.5,
+          "ns_per_op": 283.8,
+          "checksum": 45150000
+        },
+        {
+          "name": "runtime_dispatch_command",
+          "iterations": 50000,
+          "elapsed_ms": 7.918,
+          "ops_per_sec": 6314877.5,
+          "ns_per_op": 158.4,
+          "checksum": 45150000
+        }
+      ],
+      "environment": {
+        "os": "Linux",
+        "os_release": "7.3.8-arch1-1",
+        "arch": "x86_64",
+        "hostname": "colibri",
+        "v_version": "V 0.5.3 4446856"
+      },
+      "notes": [
+        "In-process dispatch only: no webview bridge, process boundary, or serialisation is crossed.",
+        "Single-machine baseline; not a comparison with any other framework."
+      ]
+    },
+    "ipc_e2e_webview": {
+      "schema_version": "3.0.0",
+      "label": "vulpi-e2e-webview-ipc",
+      "benchmark": "end-to-end webview window.__vulpi__.invoke -> native ipc.Router -> Promise resolve",
+      "batches": 50,
+      "batch_size": 100,
+      "iterations": 5000,
+      "warmup_iterations": 100,
+      "elapsed_ms": 504.512,
+      "ops_per_sec": 9910.6,
+      "rtt_us": {
+        "n": 50,
+        "unit": "us_per_round_trip_batch_mean",
+        "min_us": 75.323,
+        "p50_us": 94.765,
+        "median_us": 94.765,
+        "p95_us": 173.32,
+        "p99_us": 177.837,
+        "max_us": 177.837,
+        "mean_us": 99.994,
+        "stdev_us": 22.745,
+        "samples_us": [
+          174.805,
+          97.124,
+          87.929,
+          86.949,
+          162.163,
+          89.399,
+          89.602,
+          84.913,
+          86.824,
+          92.0,
+          92.819,
+          90.331,
+          87.413,
+          98.231,
+          173.32,
+          89.89,
+          90.23,
+          95.544,
+          91.764,
+          97.6,
+          92.866,
+          86.987,
+          77.299,
+          81.748,
+          84.654,
+          105.266,
+          100.666,
+          103.622,
+          105.13,
+          100.211,
+          102.174,
+          102.52,
+          104.413,
+          99.452,
+          94.64,
+          177.837,
+          95.75,
+          109.637,
+          99.65,
+          92.244,
+          95.379,
+          75.323,
+          99.117,
+          85.161,
+          86.025,
+          91.53,
+          94.89,
+          97.647,
+          106.393,
+          92.631
+        ]
+      },
+      "environment": {
+        "os": "Linux",
+        "os_release": "7.3.8-arch1-1",
+        "arch": "x86_64",
+        "hostname": "colibri"
+      },
+      "notes": [
+        "Each sample is the monotonic-nanosecond mean RTT of 100 sequential await window.__vulpi__.invoke() calls across live OS webview.",
+        "Batching avoids WebKitGTK 1 ms performance.now() timer clamping while preserving true browser<->native round-trip cost."
+      ]
+    }
+  },
+  "competitors": [
+    {
+      "id": "vulpi-minimal",
+      "name": "Vulpi Minimal",
+      "framework": "vulpi",
+      "category": "headless_floor",
+      "core_language": "V",
+      "webview_engine": "headless MockBackend (floor) / system webview (bridge-probe)",
+      "app_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/benchmarks/apps/vulpi-minimal",
+      "probe": {
+        "ready": true,
+        "skip_reason": null,
+        "toolchains_present": {
+          "v": "/usr/local/bin/v"
+        },
+        "toolchains_missing": [],
+        "display_available": true,
+        "use_xvfb": false,
+        "vulpi_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/vulpi"
+      },
+      "status": "ok",
+      "skip_reason": null,
+      "measurement": {
+        "binary_size_bytes": 1047208,
+        "binary_size_mib": 0.999,
+        "startup_cold": {
+          "n": 1,
+          "min_ms": 209.072,
+          "p50_ms": 209.072,
+          "median_ms": 209.072,
+          "p95_ms": 209.072,
+          "max_ms": 209.072,
+          "mean_ms": 209.072,
+          "stdev_ms": 0.0,
+          "samples_ms": [
+            209.072
+          ]
+        },
+        "startup_warm": {
+          "n": 10,
+          "min_ms": 39.822,
+          "p50_ms": 43.06,
+          "median_ms": 43.06,
+          "p95_ms": 46.49,
+          "max_ms": 46.49,
+          "mean_ms": 42.953,
+          "stdev_ms": 2.13,
+          "samples_ms": [
+            46.49,
+            45.313,
+            39.822,
+            43.205,
+            40.77,
+            43.795,
+            40.622,
+            44.23,
+            42.368,
+            42.916
+          ]
+        },
+        "rss": {
+          "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+          "peak_rss_kb": 34792,
+          "peak_rss_mib": 33.977,
+          "median_rss_kb": 34708,
+          "samples_kb": [
+            34708,
+            34792,
+            34420
+          ],
+          "scope": "direct/main process only; not process-tree PSS"
+        }
+      },
+      "e2e_ipc": {
+        "status": "skipped",
+        "skip_reason": "probe-only mode (--probe-only specified)"
+      }
+    },
+    {
+      "id": "electron",
+      "name": "Electron Minimal",
+      "framework": "electron",
+      "category": "webview_gui",
+      "core_language": "C++ / Node.js / Chromium",
+      "webview_engine": "Bundled Chromium",
+      "app_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/benchmarks/apps/electron",
+      "probe": {
+        "ready": false,
+        "skip_reason": "missing toolchain(s): electron; apps/electron/node_modules electron binary not installed",
+        "toolchains_present": {
+          "node": "/run/user/1000/fnm_multishells/1884016_1797054557918/bin/node",
+          "npm": "/run/user/1000/fnm_multishells/1884016_1797054557918/bin/npm"
+        },
+        "toolchains_missing": [
+          "electron"
+        ],
+        "display_available": true,
+        "use_xvfb": false,
+        "vulpi_dir": null
+      },
+      "status": "skipped",
+      "skip_reason": "missing toolchain(s): electron; apps/electron/node_modules electron binary not installed",
+      "measurement": null,
+      "e2e_ipc": {
+        "status": "skipped",
+        "skip_reason": "missing toolchain(s): electron; apps/electron/node_modules electron binary not installed"
+      }
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri Minimal",
+      "framework": "tauri",
+      "category": "webview_gui",
+      "core_language": "Rust",
+      "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+      "app_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/benchmarks/apps/tauri",
+      "probe": {
+        "ready": false,
+        "skip_reason": "missing toolchain(s): cargo, rustc",
+        "toolchains_present": {},
+        "toolchains_missing": [
+          "cargo",
+          "rustc"
+        ],
+        "display_available": true,
+        "use_xvfb": false,
+        "vulpi_dir": null
+      },
+      "status": "skipped",
+      "skip_reason": "missing toolchain(s): cargo, rustc",
+      "measurement": null,
+      "e2e_ipc": {
+        "status": "skipped",
+        "skip_reason": "missing toolchain(s): cargo, rustc"
+      }
+    },
+    {
+      "id": "wails",
+      "name": "Wails Minimal",
+      "framework": "wails",
+      "category": "webview_gui",
+      "core_language": "Go",
+      "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+      "app_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/benchmarks/apps/wails",
+      "probe": {
+        "ready": false,
+        "skip_reason": "missing toolchain(s): go, wails",
+        "toolchains_present": {},
+        "toolchains_missing": [
+          "go",
+          "wails"
+        ],
+        "display_available": true,
+        "use_xvfb": false,
+        "vulpi_dir": null
+      },
+      "status": "skipped",
+      "skip_reason": "missing toolchain(s): go, wails",
+      "measurement": null,
+      "e2e_ipc": {
+        "status": "skipped",
+        "skip_reason": "missing toolchain(s): go, wails"
+      }
+    },
+    {
+      "id": "neutralinojs",
+      "name": "Neutralinojs Minimal",
+      "framework": "neutralinojs",
+      "category": "webview_gui",
+      "core_language": "C++",
+      "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+      "app_dir": "/home/ulisesjcf/.ai-workspace/repos/github.com/vulpi-apps/benchmarks/apps/neutralinojs",
+      "probe": {
+        "ready": false,
+        "skip_reason": "missing toolchain(s): neu",
+        "toolchains_present": {},
+        "toolchains_missing": [
+          "neu"
+        ],
+        "display_available": true,
+        "use_xvfb": false,
+        "vulpi_dir": null
+      },
+      "status": "skipped",
+      "skip_reason": "missing toolchain(s): neu",
+      "measurement": null,
+      "e2e_ipc": {
+        "status": "skipped",
+        "skip_reason": "missing toolchain(s): neu"
+      }
+    }
+  ],
+  "methodology_notes": [
+    "All measurements collected sequentially on a single workstation with zero concurrent V builds or benchmark contention.",
+    "Compilations ran serialized under `flock` + 2 GiB memory limit (`-no-parallel -cc gcc -prod -cflags -fno-lto`); compilation time is excluded from runtime metrics.",
+    "Webview memory uses real Linux `/proc/<pid>/smaps_rollup` PSS summed across the full descendant process tree (app + WebKitWebProcess + WebKitNetworkProcess).",
+    "Binaries importing `vulpi.runtime` dynamically link GTK 3 / WebKitGTK 4.1 (`libwebkit2gtk-4.1.so.0`), which adds ~43-170 ms dynamic loader / constructor overhead even in `--smoke` runs compared to `vulpi` CLI (~1.06 ms).",
+    "E2E webview IPC RTT measures live WebKitGTK 4.1 `window.__vulpi__.invoke` -> `vulpi.ipc.Router` -> Promise resolve in 50 batches of 100 sequential calls with V monotonic nanosecond timing (avoiding WebKitGTK's 1 ms `performance.now()` timer clamping).",
+    "Unavailable competitor runtimes (`electron`, `tauri`, `wails`, `neutralinojs`) are marked `skipped` with explicit reasons; zero competitor figures are fabricated or imported."
+  ]
+}

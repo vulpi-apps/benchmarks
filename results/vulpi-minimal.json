@@ -1,9 +1,12 @@
 {
-  "label": "vulpi-minimal",
-  "binary": "/tmp/vulpi-minimal-bench",
-  "binary_size_bytes": 1463212,
-  "binary_size_mib": 1.395,
-  "binary_sha256": "e58aabd5c374b4001e9e691d7fef8d90c4b4b38e0e93c4b6dadf31bcccf3c365",
+  "schema_version": "3.0.0",
+  "generated_at": "2026-12-12T17:39:17.359305+00:00",
+  "label": "vulpi-headless-minimal",
+  "binary": "/tmp/vulpi-headless-minimal-v0140",
+  "binary_size_bytes": 1047208,
+  "binary_size_mib": 0.999,
+  "binary_sha256": "a736d12584734084e045f0a0050f0012a8ed73c7459222a11be3b775eadeb3ed",
+  "installers": [],
   "exit_codes": [
     0,
     0,
@@ -16,41 +19,167 @@
     0,
     0
   ],
+  "cold_exit_codes": [
+    0
+  ],
   "startup": {
     "n": 10,
-    "min_ms": 1.652,
-    "median_ms": 1.736,
-    "p95_ms": 1.932,
-    "max_ms": 1.932,
-    "mean_ms": 1.769,
-    "stdev_ms": 0.114,
+    "min_ms": 39.822,
+    "p50_ms": 43.06,
+    "median_ms": 43.06,
+    "p95_ms": 46.49,
+    "max_ms": 46.49,
+    "mean_ms": 42.953,
+    "stdev_ms": 2.13,
     "samples_ms": [
-      1.712,
-      1.76,
-      1.653,
-      1.678,
-      1.652,
-      1.656,
-      1.841,
-      1.913,
-      1.886,
-      1.932
+      46.49,
+      45.313,
+      39.822,
+      43.205,
+      40.77,
+      43.795,
+      40.622,
+      44.23,
+      42.368,
+      42.916
+    ]
+  },
+  "startup_warm": {
+    "n": 10,
+    "min_ms": 39.822,
+    "p50_ms": 43.06,
+    "median_ms": 43.06,
+    "p95_ms": 46.49,
+    "max_ms": 46.49,
+    "mean_ms": 42.953,
+    "stdev_ms": 2.13,
+    "samples_ms": [
+      46.49,
+      45.313,
+      39.822,
+      43.205,
+      40.77,
+      43.795,
+      40.622,
+      44.23,
+      42.368,
+      42.916
+    ]
+  },
+  "startup_cold": {
+    "n": 1,
+    "min_ms": 209.072,
+    "p50_ms": 209.072,
+    "median_ms": 209.072,
+    "p95_ms": 209.072,
+    "max_ms": 209.072,
+    "mean_ms": 209.072,
+    "stdev_ms": 0.0,
+    "samples_ms": [
+      209.072
+    ]
+  },
+  "process_tree": {
+    "status": "ok",
+    "method": "linux_proc_smaps_rollup",
+    "runs_observed": 3,
+    "process_count": 1,
+    "pss_complete": true,
+    "fallback_processes": 0,
+    "peak_pss_kb": 11222,
+    "peak_pss_mib": 10.959,
+    "median_pss_kb": 11065,
+    "median_pss_mib": 10.806,
+    "pss_samples_kb": [
+      11065,
+      11222,
+      10993
+    ],
+    "peak_rss_kb": 13544,
+    "peak_rss_mib": 13.227,
+    "median_rss_kb": 13388,
+    "median_rss_mib": 13.074,
+    "rss_samples_kb": [
+      13388,
+      13544,
+      13376
+    ],
+    "processes": [
+      {
+        "pid": 1288716,
+        "ppid": 1288561,
+        "comm": "vulpi-headless-",
+        "pss_kb": 11222,
+        "rss_kb": 13544,
+        "source": "smaps_rollup",
+        "pss_anon_kb": 2672,
+        "pss_file_kb": 8450,
+        "pss_shmem_kb": 100
+      }
     ]
   },
   "rss": {
     "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-    "peak_rss_kb": 15172,
-    "peak_rss_mib": 14.816,
-    "median_rss_kb": 15152,
+    "peak_rss_kb": 34792,
+    "peak_rss_mib": 33.977,
+    "median_rss_kb": 34708,
     "samples_kb": [
-      14964,
-      15152,
-      15172
+      34708,
+      34792,
+      34420
     ],
-    "scope": "direct/main process only; not process-tree PSS (see README.md)"
+    "scope": "direct/main process only; not process-tree PSS"
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-12T17:39:17.359305+00:00",
+    "hostname": "colibri",
+    "os": "Linux",
+    "os_release": "7.3.8-arch1-1",
+    "kernel": "Linux 7.3.8-arch1-1 (#1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 12:15:27 +0000)",
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
+    "cpu_count": 24,
+    "ram_total_bytes": 16650199040,
+    "ram_total_mib": 15878.9,
+    "python": "3.14.10",
+    "gnu_time_present": false,
+    "display": {
+      "available": true,
+      "kind": "wayland",
+      "display": ":1",
+      "wayland_display": "wayland-1",
+      "xdg_session_type": "wayland",
+      "xvfb_run_available": false
+    },
+    "toolchains": {
+      "v": "V 0.5.3 4446856",
+      "gcc": "gcc (GCC) 16.2.1 20260810",
+      "clang": "clang version 23.1.5",
+      "rustc": null,
+      "cargo": null,
+      "go": null,
+      "node": "v26.14.0",
+      "npm": "11.21.3",
+      "electron": null,
+      "wails": null,
+      "neu": null
+    },
+    "build_flags": [
+      "-no-parallel",
+      "-cc=gcc",
+      "-prod",
+      "-cflags=-fno-lto"
+    ],
+    "sample_sizes": {
+      "cold_runs": 1,
+      "warmup_runs": 1,
+      "warm_runs": 10,
+      "rss_runs": 3
+    }
   },
   "host": {
-    "timestamp_utc": "2026-12-12T02:07:30.299027+00:00",
+    "timestamp_utc": "2026-12-12T17:39:17.359305+00:00",
     "hostname": "colibri",
     "os": "Linux",
     "os_release": "7.3.8-arch1-1",
@@ -58,11 +187,12 @@
     "machine": "x86_64",
     "python": "3.14.10",
     "cpu_count": 24,
-    "v_toolchain": "V 0.5.3 3937500",
+    "v_toolchain": "V 0.5.3 4446856",
     "gnu_time_present": false
   },
   "notes": [
-    "Startup = spawn-to-exit wall time, headless binary that exits on its own.",
-    "RSS scope is main/direct process, not process-tree PSS; GUI/webview apps need the PSS procedure in README.md."
+    "Startup = spawn-to-exit wall time unless --terminate-after-ms is used for long-lived GUI windows.",
+    "Cold startup measures the first launch(es) of this benchmark run without root page-cache dropping.",
+    "Process-tree PSS walks all descendant PIDs (e.g., WebKitWebProcess, WebKitNetworkProcess, GPU helpers) via /proc/<pid>/smaps_rollup with VmRSS fallback when restricted."
   ]
 }

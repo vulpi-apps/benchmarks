@@ -16,6 +16,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_DIR))
 
 import bench  # noqa: E402
+import generate_report as gr  # noqa: E402
 import run_competitors as rc  # noqa: E402
 
 
@@ -235,6 +236,43 @@ class SchemaV3AndCLITests(unittest.TestCase):
             self.assertGreater(pt["peak_rss_kb"], 0)
             if pt["pss_complete"]:
                 self.assertGreater(pt["peak_pss_kb"], 0)
+
+    def test_skip_startup_flag_leaves_empty_latency_distributions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "tiny.sh"
+            script.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            script.chmod(script.stat().st_mode | stat.S_IXUSR)
+            res = bench.run_benchmark(str(script), skip_startup=True, rss_runs=1)
+            self.assertEqual(res["startup_cold"]["n"], 0)
+            self.assertEqual(res["startup_warm"]["n"], 0)
+            self.assertIsNone(res["startup_warm"]["p50_ms"])
+
+
+class LatestReportTests(unittest.TestCase):
+    def test_latest_json_and_benchmarks_md_are_valid_and_in_sync(self):
+        latest_path = REPO_DIR / "results" / "latest.json"
+        md_path = REPO_DIR / "BENCHMARKS.md"
+        self.assertTrue(latest_path.exists(), "results/latest.json missing")
+        self.assertTrue(md_path.exists(), "BENCHMARKS.md missing")
+
+        data = json.loads(latest_path.read_text(encoding="utf-8"))
+        json.dumps(data, allow_nan=False)
+        self.assertEqual(data["schema_version"], "3.0.0")
+        self.assertEqual(data["vulpi_version"], "v0.14.0")
+        self.assertIn("environment", data)
+        self.assertIn("artifacts", data)
+        self.assertGreaterEqual(len(data["artifacts"]), 3)
+        self.assertIn("benchmarks", data)
+        self.assertGreaterEqual(len(data["benchmarks"]["webview_process_tree_pss"]), 1)
+        self.assertGreater(data["benchmarks"]["ipc_e2e_webview"]["rtt_us"]["p50_us"], 0)
+
+        for fw in data.get("competitors", []):
+            if fw["status"] == "skipped":
+                self.assertIsNone(fw["measurement"])
+                self.assertTrue(fw["skip_reason"])
+
+        rendered = gr.render_benchmarks_markdown(data)
+        self.assertEqual(md_path.read_text(encoding="utf-8"), rendered)
 
 
 class CompetitorHarnessTests(unittest.TestCase):
