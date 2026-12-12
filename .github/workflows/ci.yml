@@ -1,0 +1,14 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness smoke test
+        run: |
+          python3 -m py_compile bench.py
+          python3 bench.py /bin/true --runs 3 --label ci-smoke --output /tmp/ci-smoke.json
+          python3 -c "import json; d=json.load(open('/tmp/ci-smoke.json')); assert d['startup']['n']==3"
