@@ -190,6 +190,7 @@ fn main() {
 		scenario_json << '    {"name": "${s.name}", "iterations": ${s.iterations}, "elapsed_ms": ${fmt_fixed(s.elapsed_ms, 3)}, "ops_per_sec": ${fmt_fixed(s.ops_per_sec, 1)}, "ns_per_op": ${fmt_fixed(s.ns_per_op, 1)}, "checksum": ${s.checksum}}'
 	}
 	text := '{\n' +
+		'  "schema_version": "3.0.0",\n' +
 		'  "label": "vulpi-ipc-dispatch",\n' +
 		'  "benchmark": "vulpi ipc router / runtime command dispatch (in-process, headless)",\n' +
 		'  "iterations": ${total_iterations},\n' +

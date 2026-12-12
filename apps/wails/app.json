@@ -1,0 +1,13 @@
+{
+  "id": "wails",
+  "name": "Wails Minimal",
+  "framework": "wails",
+  "category": "webview_gui",
+  "core_language": "Go",
+  "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+  "requires_display": true,
+  "toolchains": ["go", "wails"],
+  "build_command": ["wails", "build", "-clean"],
+  "binary_relpath": "build/bin/vulpi-bench-wails",
+  "notes": "Requires Go toolchain, wails CLI, and system WebKitGTK dev libraries on Linux; marked skipped when absent."
+}

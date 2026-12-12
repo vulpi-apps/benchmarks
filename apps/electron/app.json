@@ -1,0 +1,12 @@
+{
+  "id": "electron",
+  "name": "Electron Minimal",
+  "framework": "electron",
+  "category": "webview_gui",
+  "core_language": "C++ / Node.js / Chromium",
+  "webview_engine": "Bundled Chromium",
+  "requires_display": true,
+  "toolchains": ["node", "npm", "electron"],
+  "entry": "main.js",
+  "notes": "Install local Electron in apps/electron before measuring (`npm ci` or `npm install --no-save electron`); missing node_modules/electron marks the entry skipped."
+}

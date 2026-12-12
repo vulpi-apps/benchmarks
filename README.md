@@ -1,31 +1,36 @@
 # Vulpi benchmarks
 
-Reproducible measurements for Vulpi, starting with the headless
-`examples/minimal` app from the
-[vulpi core repo](https://github.com/vulpi-apps/vulpi).
-This repo contains a harness and recorded results — nothing else.
-No competitor figures live here until they are measured here.
+Reproducible measurements for Vulpi and equivalent minimal competitor apps,
+emitted as strict schema v3.0.0 JSON and Markdown summaries.
+No competitor figures live here unless produced on a recorded host with
+their source and build recorded; missing toolchains or displays are always
+reported explicitly as `skipped`.
 
 ## Quick start
 
 ```bash
-# Build the binary under test first (follow the core repo's V rule:
-# pgrep -a -x v, one V at a time, 2 GiB cap, VJOBS=1)
-pgrep -a -x v
-systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 \
-  env VJOBS=1 v -o /tmp/vulpi-minimal-bench \
-  ../vulpi/examples/minimal/
-
-python3 bench.py /tmp/vulpi-minimal-bench --runs 10 \
-  --label vulpi-minimal --output results/vulpi-minimal.json
+# Measure a compiled binary (cold + warm startup, artifact size, process-tree PSS/RSS)
+python3 bench.py /path/to/binary --runs 10 --cold-runs 1 --warmup 1 \
+  --label vulpi-minimal --output results/vulpi-minimal.json --md-out results/vulpi-minimal.md
 ```
+
+### Same-host competitor comparison (`run_competitors.py`)
+
+```bash
+# Probe available toolchains and display server without running builds
+python3 run_competitors.py --probe-only --json-out /tmp/comp.json --md-out /tmp/comp.md
+
+# Build and benchmark all installed frameworks on the current machine
+python3 run_competitors.py --build --runs 10 --json-out results/competitors.json --md-out results/competitors.md
+```
+
+See [`apps/README.md`](apps/README.md) for the equivalent-app specs
+(`vulpi-minimal`, `electron`, `tauri`, `wails`, `neutralinojs`).
 
 ### IPC dispatch benchmark
 
 ```bash
-# Sibling vulpi checkout expected at ../vulpi (same convention as above;
-# override with VULPI_DIR=/path/to/vulpi). Builds ipc-bench/ with the
-# workstation V rule (one V at a time, 2 GiB cap, VJOBS=1), then runs it.
+# Sibling vulpi checkout expected at ../vulpi (override with VULPI_DIR=/path/to/vulpi).
 ./run-ipc-bench.sh
 # ITERATIONS=50000 WARMUP=5000 OUTPUT=results/vulpi-ipc.json ./run-ipc-bench.sh
 ```
@@ -33,91 +38,50 @@ python3 bench.py /tmp/vulpi-minimal-bench --runs 10 \
 `ipc-bench/main.v` measures, in-process and headless, `vulpi.ipc`
 `Router.dispatch` and `vulpi.runtime` `App.dispatch_command` to a
 registered echo handler (`echo:ping`, checksum-verified every run).
-Each scenario warms up (default 5,000 iterations), then times a default
-50,000 iterations (minimum accepted: 10,000) with a stopwatch and
-writes JSON to `results/vulpi-ipc.json` with iterations,
-elapsed time, ops/sec, ns/op, and environment (OS, release, arch,
-hostname, `v version` — all read at runtime). It crosses no webview
-bridge, process boundary, or serialisation layer, so it is an
-in-process dispatch floor, not end-to-end webview IPC latency.
-This discipline is at most unit-tested maturity (level 4); no higher
-maturity is claimed.
+It crosses no webview bridge, process boundary, or serialisation layer,
+so it is an in-process dispatch floor, not end-to-end webview IPC latency.
 
-`bench.py` is Python 3 stdlib only. It reports:
+## Schema v3.0.0 & Metrics
+
+`bench.py` and `run_competitors.py` use Python 3 stdlib only and emit
+`schema_version: "3.0.0"` JSON plus Markdown reports:
 
 | Metric | How |
 |---|---|
-| Startup | Wall time from `Popen` spawn to exit, N runs (default 10), median and p95 (nearest-rank), plus min/max/mean/stdev and every sample |
-| Binary size | Bytes (and MiB) and SHA-256 of the exact binary measured |
-| Peak RSS | `/usr/bin/time -v` "Maximum resident set size" if `/usr/bin/time` exists, else `os.wait4` `ru_maxrss`; 3 runs, peak and median |
-| Metadata | UTC timestamp, host, OS/kernel, CPU count, Python, V toolchain (`v version` if on PATH), GNU-time presence |
+| Startup (Cold & Warm) | Separate `startup_cold` and `startup_warm` spawn-to-exit wall-time distributions (`n`, `min_ms`, `p50_ms`/`median_ms`, `p95_ms`, `max_ms`, `mean_ms`, `stdev_ms`, raw `samples_ms`) |
+| Binary & Bundle Size | Exact bytes, MiB, and SHA-256 of the binary plus optional `--installer` / bundle directories |
+| Process-Tree PSS / RSS | Linux walks `/proc/<pid>` descendants (root + WebKit/GPU helpers) reading `/proc/<pid>/smaps_rollup` (`Pss:`/`Rss:`) with fallback to `/proc/<pid>/status` (`VmRSS:`); macOS uses `ps` + `footprint`; Windows uses `Win32_Process` `WorkingSetSize`; fast-exiting headless binaries also record `/usr/bin/time -v` or `os.wait4` `ru_maxrss` |
+| Environment | UTC timestamp, hostname, OS, kernel, arch, CPU model/count, total RAM, Python version, display server (`WAYLAND_DISPLAY`/`DISPLAY`/Cocoa/Win32), probed toolchains, build flags, sample sizes |
 
 ## Methodology
 
-In the spirit of Wolinski-style framework comparisons (equivalent
-apps measured the same way on the same machine), with the failure
-modes of such comparisons stated up front:
+1. **Equivalent apps only.** Compare only apps doing equivalent work: same `800x600` window, minimal HTML payload, and `ping -> pong` IPC contract. Vulpi's headless `examples/minimal` is labeled `headless_floor`, not a GUI webview result.
+2. **Process-tree PSS for real GUI apps.** Never hide WebKitWebProcess, WebKitNetworkProcess, or GPU/renderer helpers; sum `/proc/<pid>/smaps_rollup` `Pss:` across the full descendant tree (or report explicit `VmRSS` fallback when restricted).
+3. **Per-OS results, never merged.** Linux/WebKitGTK, macOS/WKWebView, and Windows/WebView2 differ in system-webview accounting and are never averaged across OSes.
+4. **No fabricated numbers.** Missing toolchains, dependencies, or displays produce `status: "skipped"` with an explicit `skip_reason`.
+5. **Same host, raw samples preserved.** Keep raw `samples_ms` and environment metadata in every JSON output.
 
-1. **Equivalent apps only.** Compare only apps that do the same
-   work: same window, same content, same lifecycle. Today that is
-   only Vulpi's headless minimal example, which prints its lifecycle
-   and exits. It opens no window and loads no real webview, so its
-   numbers are a floor for startup/size/RSS — not a GUI app result.
-   A comparison entry is admissible only when its source, build
-   command, and feature set are recorded beside its result JSON.
-2. **Process-tree PSS for real GUI apps.** A desktop app is a tree:
-   main process plus webview/renderer/GPU children. RSS of the main
-   process alone understates it and double-counts shared pages.
-   When a non-headless target is measured, report summed PSS from
-   `/proc/<pid>/smaps_rollup` (`Pss:`) over the whole tree at a
-   defined moment (window shown, content loaded), sampled until the
-   tree exits or a stated timeout. `bench.py` does not do this yet;
-   its RSS is main-process only and says so in every result.
-3. **Per-OS results, never merged.** Linux/WebKitGTK, macOS/WKWebView,
-   and Windows/WebView2 differ in system-webview cost and accounting
-   (e.g. `ru_maxrss` units differ on macOS). Results are filed per
-   OS/machine in `results/` and never averaged across OSes.
-4. **No fabricated competitor numbers.** No Tauri, Electron, Flutter,
-   or other competitor figure is quoted, tabled, or charted here
-   unless it was produced on the recorded host by an equivalent app
-   (rule 1) with its source and build recorded. External published
-   numbers, if ever cited, must be labelled as external, with source
-   and date, and kept out of measured tables.
-5. **Same host, same session, raw samples kept.** Record host and
-   toolchain metadata (bench.py does), keep every sample (not just
-   aggregates), use median/p95 rather than a single best run, and
-   re-run all entries in a comparison on the same machine before
-   publishing any side-by-side claim.
-6. **State what was not measured.** Current results do not cover:
-   real window/webview startup, rendering, end-to-end webview IPC
-   latency (the IPC benchmark above is in-process dispatch only),
-   idle CPU, disk/network I/O, or installer size. The binaries
-   measured are default `v` builds (not stripped, no size flags
-   recorded beyond the build commands above).
+## Running Unit Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## Results
 
 | File | Target | Host |
 |---|---|---|
-| `results/vulpi-minimal.json` | Vulpi `examples/minimal`, headless (built to `/tmp/vulpi-minimal-bench`) | See `host` block in the JSON |
+| `results/vulpi-minimal.json` | Vulpi `examples/minimal`, headless (built to `/tmp/vulpi-minimal-bench`) | See `host` / `environment` block in the JSON |
 | `results/vulpi-ipc.json` | Vulpi IPC in-process dispatch (`ipc-bench/`), headless | See `environment` block in the JSON |
-
-Single-machine IPC baseline (one run on the recorded host; re-run
-before quoting):
-
-| Scenario | Iterations | Elapsed | Throughput | Per op |
-|---|---:|---:|---:|---:|
-| `ipc_router_dispatch` | 50,000 | 6.938 ms | 7,206,812.5 ops/s | 138.8 ns/op |
-| `runtime_dispatch_command` | 50,000 | 7.032 ms | 7,109,880.5 ops/s | 140.6 ns/op |
-
-Regenerate by re-running the Quick start commands; do not edit
-result JSON by hand.
 
 ## Layout
 
 ```text
-bench.py          # stdlib-only harness (startup/size/RSS)
-ipc-bench/        # V program: in-process IPC dispatch benchmark
-run-ipc-bench.sh  # build + run ipc-bench, write results/vulpi-ipc.json
-results/          # recorded result JSON (one file per target/host run)
+bench.py            # stdlib-only harness (startup, size, process-tree PSS/RSS, schema v3)
+run_competitors.py  # same-host competitor harness & toolchain/display probe
+apps/               # minimal equivalent-app specs (vulpi-minimal, electron, tauri, wails, neutralinojs)
+ipc-bench/          # V program: in-process IPC dispatch benchmark
+run-ipc-bench.sh    # build + run ipc-bench, write results/vulpi-ipc.json
+tests/              # unittest suite for bench.py & run_competitors.py
+results/            # recorded result JSON (one file per target/host run)
 ```
