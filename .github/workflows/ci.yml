@@ -1,14 +1,128 @@
 name: CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
   pull_request:
+    branches: [main]
+
 jobs:
-  check:
+  python-harness:
+    name: Python Unit Tests & Harness Smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout benchmarks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Syntax & unit tests
+        run: |
+          python3 -m py_compile bench.py run_competitors.py tests/test_bench.py
+          python3 -m unittest discover -s tests -v
+
+      - name: Bench.py schema v3 smoke test
+        run: |
+          python3 bench.py /bin/true --runs 3 --cold-runs 1 --warmup 1 \
+            --label ci-smoke --output /tmp/ci-smoke.json --md-out /tmp/ci-smoke.md
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/ci-smoke.json").read_text())
+          assert d["schema_version"] == "3.0.0"
+          assert d["startup"]["n"] == 3
+          assert d["startup_cold"]["n"] == 1
+          assert d["environment"]["os"] == "Linux"
+          assert Path("/tmp/ci-smoke.md").exists()
+          '
+
+      - name: Competitor harness probe smoke test
+        run: |
+          python3 run_competitors.py --probe-only \
+            --json-out /tmp/comp-probe.json --md-out /tmp/comp-probe.md
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/comp-probe.json").read_text())
+          assert d["schema_version"] == "3.0.0"
+          ids = [f["id"] for f in d["frameworks"]]
+          assert ids == ["vulpi-minimal", "electron", "tauri", "wails", "neutralinojs"]
+          assert all(f["status"] == "skipped" for f in d["frameworks"])
+          '
+
+  ipc-bench-smoke:
+    name: Vulpi IPC & Minimal Competitor Smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout benchmarks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: benchmarks
+          persist-credentials: false
+
+      - name: Checkout vulpi
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vulpi-apps/vulpi
+          path: vulpi
+          persist-credentials: false
+
+      - name: Setup V
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
+
+      - name: Run ipc-bench smoke
+        env:
+          CI: "true"
+          ITERATIONS: "10000"
+          WARMUP: "1000"
+          OUTPUT: /tmp/vulpi-ipc-smoke.json
+        run: |
+          bash -n benchmarks/run-ipc-bench.sh
+          ./benchmarks/run-ipc-bench.sh
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/vulpi-ipc-smoke.json").read_text())
+          assert d["schema_version"] == "3.0.0"
+          assert len(d["scenarios"]) == 2
+          assert all(s["iterations"] == 10000 for s in d["scenarios"])
+          '
+
+      - name: Run vulpi-minimal competitor harness smoke
+        run: |
+          python3 benchmarks/run_competitors.py --build --runs 3 --cold-runs 1 --warmup 1 \
+            --vulpi-dir ./vulpi \
+            --json-out /tmp/vulpi-comp-smoke.json --md-out /tmp/vulpi-comp-smoke.md
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/vulpi-comp-smoke.json").read_text())
+          by_id = {f["id"]: f for f in d["frameworks"]}
+          assert by_id["vulpi-minimal"]["status"] == "ok"
+          assert by_id["vulpi-minimal"]["measurement"]["startup_warm"]["n"] == 3
+          assert by_id["vulpi-minimal"]["measurement"]["binary_size_bytes"] > 0
+          '
+
+  ci-gate:
+    name: CI Gate
+    needs: [python-harness, ipc-bench-smoke]
+    if: always()
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - name: Harness smoke test
+      - name: Check required jobs
         run: |
-          python3 -m py_compile bench.py
-          python3 bench.py /bin/true --runs 3 --label ci-smoke --output /tmp/ci-smoke.json
-          python3 -c "import json; d=json.load(open('/tmp/ci-smoke.json')); assert d['startup']['n']==3"
+          if [[ "${{ needs.python-harness.result }}" != "success" || "${{ needs.ipc-bench-smoke.result }}" != "success" ]]; then
+            echo "One or more required jobs failed"
+            exit 1
+          fi

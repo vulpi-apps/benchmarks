@@ -22,15 +22,23 @@ fi
 vulpi_parent="$(cd "$vulpi_dir/.." && pwd)"
 vulpi_dir="$(cd "$vulpi_dir" && pwd)"
 
-# Workstation V rule: one V invocation at a time, 2 GiB cap, VJOBS=1.
-while pgrep -x v >/dev/null 2>&1; do
-  echo "run-ipc-bench: waiting for another V process to finish..." >&2
-  sleep 2
-done
-
-systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 \
-  env VJOBS=1 v -path "$vulpi_parent|@vlib|@vmodules" \
+v_cmd=(
+  env VJOBS=1 v -no-parallel -path "$vulpi_parent|@vlib|@vmodules"
   -o "$binary" "$repo_dir/ipc-bench/"
+)
+
+if [[ "${CI:-}" != "true" && "${NO_SYSTEMD_RUN:-0}" != "1" ]] \
+  && command -v systemd-run >/dev/null 2>&1 \
+  && systemd-run --user --scope --quiet true >/dev/null 2>&1; then
+  # Workstation V rule: one V invocation at a time, 2 GiB cap, VJOBS=1.
+  while pgrep -x v >/dev/null 2>&1; do
+    echo "run-ipc-bench: waiting for another V process to finish..." >&2
+    sleep 2
+  done
+  systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 "${v_cmd[@]}"
+else
+  "${v_cmd[@]}"
+fi
 
 mkdir -p "$(dirname "$output")"
 "$binary" --iterations "$iterations" --warmup "$warmup" --output "$output"

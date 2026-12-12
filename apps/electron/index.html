@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Vulpi Benchmark</title>
+</head>
+<body>
+  <h1>Benchmark</h1>
+  <p id="status">ready</p>
+  <script>
+    (async () => {
+      if (!window.bench) return;
+      const params = new URLSearchParams(window.location.search);
+      const iters = Number(params.get("iters") || "0");
+      if (iters <= 0) return;
+      for (let i = 0; i < 10; i++) await window.bench.ping();
+      const samples = [];
+      for (let i = 0; i < iters; i++) {
+        const t0 = performance.now();
+        const res = await window.bench.ping();
+        if (res !== "pong") throw new Error("unexpected ping reply");
+        samples.push(performance.now() - t0);
+      }
+      window.bench.done({ iterations: iters, samples_ms: samples });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "id": "vulpi-minimal",
+  "name": "Vulpi Minimal",
+  "framework": "vulpi",
+  "category": "headless_floor",
+  "core_language": "V",
+  "webview_engine": "headless MockBackend (floor) / system webview (bridge-probe)",
+  "requires_display": false,
+  "toolchains": ["v"],
+  "vulpi_example_relpath": "examples/minimal",
+  "vulpi_webview_example_relpath": "examples/bridge-probe",
+  "notes": "Headless floor uses examples/minimal from ../vulpi (or VULPI_DIR); E2E webview IPC uses examples/bridge-probe when display + webview deps are present."
+}

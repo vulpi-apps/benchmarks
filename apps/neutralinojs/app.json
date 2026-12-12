@@ -1,0 +1,13 @@
+{
+  "id": "neutralinojs",
+  "name": "Neutralinojs Minimal",
+  "framework": "neutralinojs",
+  "category": "webview_gui",
+  "core_language": "C++",
+  "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+  "requires_display": true,
+  "toolchains": ["neu"],
+  "build_command": ["neu", "build"],
+  "binary_relpath": "dist/vulpi-bench-neutralino/vulpi-bench-neutralino-linux_x64",
+  "notes": "Requires Neutralinojs `neu` CLI and pre-fetched neutralino binaries; marked skipped when absent."
+}

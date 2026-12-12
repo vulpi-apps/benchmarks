@@ -1,0 +1,13 @@
+{
+  "id": "tauri",
+  "name": "Tauri Minimal",
+  "framework": "tauri",
+  "category": "webview_gui",
+  "core_language": "Rust",
+  "webview_engine": "OS system webview (WebKitGTK / WKWebView / WebView2)",
+  "requires_display": true,
+  "toolchains": ["cargo", "rustc"],
+  "build_command": ["cargo", "build", "--release"],
+  "binary_relpath": "target/release/vulpi-bench-tauri",
+  "notes": "Requires Rust toolchain and system WebKitGTK dev libraries on Linux; marked skipped when absent."
+}

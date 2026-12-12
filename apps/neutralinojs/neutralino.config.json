@@ -1,0 +1,26 @@
+{
+  "applicationId": "dev.vulpi.bench.neutralino",
+  "version": "0.1.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "nativeAllowList": [
+    "app.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "Vulpi Benchmark",
+      "width": 800,
+      "height": 600,
+      "exitProcessOnClose": true
+    }
+  },
+  "cli": {
+    "binaryName": "vulpi-bench-neutralino",
+    "resourcesPath": "/resources/",
+    "clientLibrary": "/resources/js/neutralino.js"
+  }
+}
