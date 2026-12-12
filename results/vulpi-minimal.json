@@ -1,0 +1,68 @@
+{
+  "label": "vulpi-minimal",
+  "binary": "/tmp/vulpi-minimal-bench",
+  "binary_size_bytes": 1463212,
+  "binary_size_mib": 1.395,
+  "binary_sha256": "e58aabd5c374b4001e9e691d7fef8d90c4b4b38e0e93c4b6dadf31bcccf3c365",
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "startup": {
+    "n": 10,
+    "min_ms": 1.652,
+    "median_ms": 1.736,
+    "p95_ms": 1.932,
+    "max_ms": 1.932,
+    "mean_ms": 1.769,
+    "stdev_ms": 0.114,
+    "samples_ms": [
+      1.712,
+      1.76,
+      1.653,
+      1.678,
+      1.652,
+      1.656,
+      1.841,
+      1.913,
+      1.886,
+      1.932
+    ]
+  },
+  "rss": {
+    "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
+    "peak_rss_kb": 15172,
+    "peak_rss_mib": 14.816,
+    "median_rss_kb": 15152,
+    "samples_kb": [
+      14964,
+      15152,
+      15172
+    ],
+    "scope": "direct/main process only; not process-tree PSS (see README.md)"
+  },
+  "host": {
+    "timestamp_utc": "2026-12-12T02:07:30.299027+00:00",
+    "hostname": "colibri",
+    "os": "Linux",
+    "os_release": "7.3.8-arch1-1",
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "python": "3.14.10",
+    "cpu_count": 24,
+    "v_toolchain": "V 0.5.3 3937500",
+    "gnu_time_present": false
+  },
+  "notes": [
+    "Startup = spawn-to-exit wall time, headless binary that exits on its own.",
+    "RSS scope is main/direct process, not process-tree PSS; GUI/webview apps need the PSS procedure in README.md."
+  ]
+}
