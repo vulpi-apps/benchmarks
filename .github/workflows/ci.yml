@@ -26,8 +26,11 @@ jobs:
 
       - name: Syntax & unit tests
         run: |
-          python3 -m py_compile bench.py run_competitors.py tests/test_bench.py
+          python3 -m py_compile bench.py run_competitors.py generate_report.py tests/test_bench.py
           python3 -m unittest discover -s tests -v
+          python3 generate_report.py --check
+          bash -n run-ipc-bench.sh
+          bash -n run-e2e-ipc-bench.sh
 
       - name: Bench.py schema v3 smoke test
         run: |
@@ -73,6 +76,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
+          ref: v0.14.0
           path: vulpi
           persist-credentials: false
 

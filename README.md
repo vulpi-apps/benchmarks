@@ -69,19 +69,27 @@ python3 -m unittest discover -s tests -v
 
 ## Results
 
+See [`BENCHMARKS.md`](BENCHMARKS.md) for the live `vulpi v0.14.0` summary tables
+generated directly from [`results/latest.json`](results/latest.json).
+
 | File | Target | Host |
 |---|---|---|
-| `results/vulpi-minimal.json` | Vulpi `examples/minimal`, headless (built to `/tmp/vulpi-minimal-bench`) | See `host` / `environment` block in the JSON |
+| `results/latest.json` | Consolidated `vulpi v0.14.0` schema v3.0.0 live suite (binary sizes, startup, live WebKitGTK PSS, in-process & E2E IPC RTT, competitor probes) | See `environment` block in the JSON |
+| `results/vulpi-minimal.json` | Vulpi `examples/minimal`, headless floor | See `host` / `environment` block in the JSON |
 | `results/vulpi-ipc.json` | Vulpi IPC in-process dispatch (`ipc-bench/`), headless | See `environment` block in the JSON |
 
 ## Layout
 
 ```text
-bench.py            # stdlib-only harness (startup, size, process-tree PSS/RSS, schema v3)
-run_competitors.py  # same-host competitor harness & toolchain/display probe
-apps/               # minimal equivalent-app specs (vulpi-minimal, electron, tauri, wails, neutralinojs)
-ipc-bench/          # V program: in-process IPC dispatch benchmark
-run-ipc-bench.sh    # build + run ipc-bench, write results/vulpi-ipc.json
-tests/              # unittest suite for bench.py & run_competitors.py
-results/            # recorded result JSON (one file per target/host run)
+bench.py             # stdlib-only harness (startup, size, process-tree PSS/RSS, schema v3)
+run_competitors.py   # same-host competitor harness & toolchain/display probe
+generate_report.py   # assemble results/latest.json and render BENCHMARKS.md
+apps/                # minimal equivalent-app specs (vulpi-minimal, electron, tauri, wails, neutralinojs)
+ipc-bench/           # V program: in-process IPC dispatch benchmark
+e2e-ipc-bench/       # V program: live OS webview E2E IPC RTT benchmark
+run-ipc-bench.sh     # build + run ipc-bench, write results/vulpi-ipc.json
+run-e2e-ipc-bench.sh # build + run e2e-ipc-bench on a live display
+tests/               # unittest suite for bench.py, run_competitors.py, and results/latest.json
+results/             # recorded result JSON (one file per target/host run)
+BENCHMARKS.md        # generated summary tables from results/latest.json
 ```

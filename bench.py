@@ -1198,6 +1198,8 @@ def run_benchmark(
     rss_runs: int = 3,
     settle_ms: int = 150,
     terminate_after_ms: int = 0,
+    skip_startup: bool = False,
+    skip_direct_rss: bool = False,
     label: str | None = None,
     installers: list[Path] | None = None,
     build_flags: list[str] | None = None,
@@ -1209,20 +1211,28 @@ def run_benchmark(
     artifact = measure_artifact(bin_path)
     installer_records = [measure_artifact(p) for p in (installers or [])]
 
-    startup_res = measure_startup(
-        str(bin_path),
-        args,
-        runs=runs,
-        cold_runs=cold_runs,
-        warmup=warmup,
-        env=env,
-    )
-    if any(c != 0 for c in startup_res["warm_exit_codes"] + startup_res["cold_exit_codes"]):
-        print(
-            f"warning: non-zero exit codes: cold={startup_res['cold_exit_codes']} "
-            f"warm={startup_res['warm_exit_codes']}",
-            file=sys.stderr,
+    if skip_startup:
+        startup_res = {
+            "cold": summarize_latencies([]),
+            "warm": summarize_latencies([]),
+            "cold_exit_codes": [],
+            "warm_exit_codes": [],
+        }
+    else:
+        startup_res = measure_startup(
+            str(bin_path),
+            args,
+            runs=runs,
+            cold_runs=cold_runs,
+            warmup=warmup,
+            env=env,
         )
+        if any(c != 0 for c in startup_res["warm_exit_codes"] + startup_res["cold_exit_codes"]):
+            print(
+                f"warning: non-zero exit codes: cold={startup_res['cold_exit_codes']} "
+                f"warm={startup_res['warm_exit_codes']}",
+                file=sys.stderr,
+            )
 
     proc_tree = measure_process_tree(
         str(bin_path),
@@ -1232,7 +1242,17 @@ def run_benchmark(
         terminate_after_ms=terminate_after_ms,
         env=env,
     )
-    direct_rss = measure_rss_direct(str(bin_path), args, runs=rss_runs, env=env)
+    if skip_direct_rss or terminate_after_ms > 0:
+        direct_rss = {
+            "method": "skipped (long-lived GUI process terminated after tree sampling)",
+            "peak_rss_kb": None,
+            "peak_rss_mib": None,
+            "median_rss_kb": None,
+            "samples_kb": [],
+            "scope": "direct/main process only; see process_tree for full GUI PSS/RSS",
+        }
+    else:
+        direct_rss = measure_rss_direct(str(bin_path), args, runs=rss_runs, env=env)
     environment = collect_environment(
         build_flags=build_flags,
         sample_sizes={
@@ -1301,6 +1321,11 @@ def main(argv: list[str] | None = None) -> int:
         default=0,
         help="Terminate long-lived GUI process after N ms during process-tree sampling",
     )
+    ap.add_argument(
+        "--skip-startup",
+        action="store_true",
+        help="Skip spawn-to-exit startup timing (useful for long-lived GUI windows)",
+    )
     ap.add_argument("--label", default=None, help="Target label in JSON/Markdown")
     ap.add_argument("--installer", action="append", default=[], help="Optional bundle/installer path to measure")
     ap.add_argument("--build-flag", action="append", default=[], help="Build flag metadata to record")
@@ -1333,6 +1358,7 @@ def main(argv: list[str] | None = None) -> int:
         rss_runs=a.rss_runs,
         settle_ms=a.settle_ms,
         terminate_after_ms=a.terminate_after_ms,
+        skip_startup=a.skip_startup,
         label=a.label,
         installers=installers,
         build_flags=a.build_flag,
