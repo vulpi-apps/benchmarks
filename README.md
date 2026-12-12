@@ -20,6 +20,29 @@ python3 bench.py /tmp/vulpi-minimal-bench --runs 10 \
   --label vulpi-minimal --output results/vulpi-minimal.json
 ```
 
+### IPC dispatch benchmark
+
+```bash
+# Sibling vulpi checkout expected at ../vulpi (same convention as above;
+# override with VULPI_DIR=/path/to/vulpi). Builds ipc-bench/ with the
+# workstation V rule (one V at a time, 2 GiB cap, VJOBS=1), then runs it.
+./run-ipc-bench.sh
+# ITERATIONS=50000 WARMUP=5000 OUTPUT=results/vulpi-ipc.json ./run-ipc-bench.sh
+```
+
+`ipc-bench/main.v` measures, in-process and headless, `vulpi.ipc`
+`Router.dispatch` and `vulpi.runtime` `App.dispatch_command` to a
+registered echo handler (`echo:ping`, checksum-verified every run).
+Each scenario warms up (default 5,000 iterations), then times a default
+50,000 iterations (minimum accepted: 10,000) with a stopwatch and
+writes JSON to `results/vulpi-ipc.json` with iterations,
+elapsed time, ops/sec, ns/op, and environment (OS, release, arch,
+hostname, `v version` — all read at runtime). It crosses no webview
+bridge, process boundary, or serialisation layer, so it is an
+in-process dispatch floor, not end-to-end webview IPC latency.
+This discipline is at most unit-tested maturity (level 4); no higher
+maturity is claimed.
+
 `bench.py` is Python 3 stdlib only. It reports:
 
 | Metric | How |
@@ -66,16 +89,26 @@ modes of such comparisons stated up front:
    re-run all entries in a comparison on the same machine before
    publishing any side-by-side claim.
 6. **State what was not measured.** Current results do not cover:
-   real window/webview startup, rendering, IPC latency, idle CPU,
-   disk/network I/O, or installer size. The binary measured is a
-   default `v` build (not stripped, no size flags recorded beyond
-   the build command above).
+   real window/webview startup, rendering, end-to-end webview IPC
+   latency (the IPC benchmark above is in-process dispatch only),
+   idle CPU, disk/network I/O, or installer size. The binaries
+   measured are default `v` builds (not stripped, no size flags
+   recorded beyond the build commands above).
 
 ## Results
 
 | File | Target | Host |
 |---|---|---|
 | `results/vulpi-minimal.json` | Vulpi `examples/minimal`, headless (built to `/tmp/vulpi-minimal-bench`) | See `host` block in the JSON |
+| `results/vulpi-ipc.json` | Vulpi IPC in-process dispatch (`ipc-bench/`), headless | See `environment` block in the JSON |
+
+Single-machine IPC baseline (one run on the recorded host; re-run
+before quoting):
+
+| Scenario | Iterations | Elapsed | Throughput | Per op |
+|---|---:|---:|---:|---:|
+| `ipc_router_dispatch` | 50,000 | 6.938 ms | 7,206,812.5 ops/s | 138.8 ns/op |
+| `runtime_dispatch_command` | 50,000 | 7.032 ms | 7,109,880.5 ops/s | 140.6 ns/op |
 
 Regenerate by re-running the Quick start commands; do not edit
 result JSON by hand.
@@ -83,6 +116,8 @@ result JSON by hand.
 ## Layout
 
 ```text
-bench.py    # stdlib-only harness
-results/    # recorded result JSON (one file per target/host run)
+bench.py          # stdlib-only harness (startup/size/RSS)
+ipc-bench/        # V program: in-process IPC dispatch benchmark
+run-ipc-bench.sh  # build + run ipc-bench, write results/vulpi-ipc.json
+results/          # recorded result JSON (one file per target/host run)
 ```
