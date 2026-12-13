@@ -1,11 +1,11 @@
 {
   "schema_version": "3.0.0",
-  "generated_at": "2026-12-12T17:39:17.359305+00:00",
+  "generated_at": "2026-12-13T00:03:07.296434+00:00",
   "label": "vulpi-headless-minimal",
-  "binary": "/tmp/vulpi-headless-minimal-v0140",
-  "binary_size_bytes": 1047208,
-  "binary_size_mib": 0.999,
-  "binary_sha256": "a736d12584734084e045f0a0050f0012a8ed73c7459222a11be3b775eadeb3ed",
+  "binary": "/tmp/vulpi-headless-minimal-v0150",
+  "binary_size_bytes": 3128312,
+  "binary_size_mib": 2.983,
+  "binary_sha256": "5804652e1e7e49edf98ce003599a2407ccc4ee43f6559fb4c3ae2fe73d19d914",
   "installers": [],
   "exit_codes": [
     0,
@@ -24,59 +24,59 @@
   ],
   "startup": {
     "n": 10,
-    "min_ms": 39.822,
-    "p50_ms": 43.06,
-    "median_ms": 43.06,
-    "p95_ms": 46.49,
-    "max_ms": 46.49,
-    "mean_ms": 42.953,
-    "stdev_ms": 2.13,
+    "min_ms": 38.513,
+    "p50_ms": 39.304,
+    "median_ms": 39.304,
+    "p95_ms": 44.712,
+    "max_ms": 44.712,
+    "mean_ms": 40.327,
+    "stdev_ms": 2.013,
     "samples_ms": [
-      46.49,
-      45.313,
-      39.822,
-      43.205,
-      40.77,
-      43.795,
-      40.622,
-      44.23,
-      42.368,
-      42.916
+      39.417,
+      39.149,
+      38.513,
+      39.12,
+      42.923,
+      44.712,
+      40.5,
+      40.826,
+      39.191,
+      38.922
     ]
   },
   "startup_warm": {
     "n": 10,
-    "min_ms": 39.822,
-    "p50_ms": 43.06,
-    "median_ms": 43.06,
-    "p95_ms": 46.49,
-    "max_ms": 46.49,
-    "mean_ms": 42.953,
-    "stdev_ms": 2.13,
+    "min_ms": 38.513,
+    "p50_ms": 39.304,
+    "median_ms": 39.304,
+    "p95_ms": 44.712,
+    "max_ms": 44.712,
+    "mean_ms": 40.327,
+    "stdev_ms": 2.013,
     "samples_ms": [
-      46.49,
-      45.313,
-      39.822,
-      43.205,
-      40.77,
-      43.795,
-      40.622,
-      44.23,
-      42.368,
-      42.916
+      39.417,
+      39.149,
+      38.513,
+      39.12,
+      42.923,
+      44.712,
+      40.5,
+      40.826,
+      39.191,
+      38.922
     ]
   },
   "startup_cold": {
     "n": 1,
-    "min_ms": 209.072,
-    "p50_ms": 209.072,
-    "median_ms": 209.072,
-    "p95_ms": 209.072,
-    "max_ms": 209.072,
-    "mean_ms": 209.072,
+    "min_ms": 47.404,
+    "p50_ms": 47.404,
+    "median_ms": 47.404,
+    "p95_ms": 47.404,
+    "max_ms": 47.404,
+    "mean_ms": 47.404,
     "stdev_ms": 0.0,
     "samples_ms": [
-      209.072
+      47.404
     ]
   },
   "process_tree": {
@@ -86,52 +86,52 @@
     "process_count": 1,
     "pss_complete": true,
     "fallback_processes": 0,
-    "peak_pss_kb": 11222,
-    "peak_pss_mib": 10.959,
-    "median_pss_kb": 11065,
-    "median_pss_mib": 10.806,
+    "peak_pss_kb": 6788,
+    "peak_pss_mib": 6.629,
+    "median_pss_kb": 6678,
+    "median_pss_mib": 6.521,
     "pss_samples_kb": [
-      11065,
-      11222,
-      10993
+      6788,
+      6631,
+      6678
     ],
-    "peak_rss_kb": 13544,
-    "peak_rss_mib": 13.227,
-    "median_rss_kb": 13388,
-    "median_rss_mib": 13.074,
+    "peak_rss_kb": 15624,
+    "peak_rss_mib": 15.258,
+    "median_rss_kb": 15268,
+    "median_rss_mib": 14.91,
     "rss_samples_kb": [
-      13388,
-      13544,
-      13376
+      15624,
+      15092,
+      15268
     ],
     "processes": [
       {
-        "pid": 1288716,
-        "ppid": 1288561,
+        "pid": 289151,
+        "ppid": 289105,
         "comm": "vulpi-headless-",
-        "pss_kb": 11222,
-        "rss_kb": 13544,
+        "pss_kb": 6788,
+        "rss_kb": 15624,
         "source": "smaps_rollup",
-        "pss_anon_kb": 2672,
-        "pss_file_kb": 8450,
-        "pss_shmem_kb": 100
+        "pss_anon_kb": 2468,
+        "pss_file_kb": 4176,
+        "pss_shmem_kb": 144
       }
     ]
   },
   "rss": {
     "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-    "peak_rss_kb": 34792,
-    "peak_rss_mib": 33.977,
-    "median_rss_kb": 34708,
+    "peak_rss_kb": 40308,
+    "peak_rss_mib": 39.363,
+    "median_rss_kb": 40236,
     "samples_kb": [
-      34708,
-      34792,
-      34420
+      40308,
+      39976,
+      40236
     ],
     "scope": "direct/main process only; not process-tree PSS"
   },
   "environment": {
-    "timestamp_utc": "2026-12-12T17:39:17.359305+00:00",
+    "timestamp_utc": "2026-12-13T00:03:07.296434+00:00",
     "hostname": "colibri",
     "os": "Linux",
     "os_release": "7.3.8-arch1-1",
@@ -140,7 +140,7 @@
     "arch": "x86_64",
     "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
     "cpu_count": 24,
-    "ram_total_bytes": 16650199040,
+    "ram_total_bytes": 16650207232,
     "ram_total_mib": 15878.9,
     "python": "3.14.10",
     "gnu_time_present": false,
@@ -179,7 +179,7 @@
     }
   },
   "host": {
-    "timestamp_utc": "2026-12-12T17:39:17.359305+00:00",
+    "timestamp_utc": "2026-12-13T00:03:07.296434+00:00",
     "hostname": "colibri",
     "os": "Linux",
     "os_release": "7.3.8-arch1-1",

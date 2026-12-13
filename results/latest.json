@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_at": "2026-12-12T17:39:24.674645+00:00",
-  "vulpi_version": "v0.14.0",
-  "vulpi_commit": "c14c662",
-  "examples_commit": "0b1ea5a",
+  "generated_at": "2026-12-13T00:03:06.265628+00:00",
+  "vulpi_version": "v0.15.0",
+  "vulpi_commit": "4497871",
+  "examples_commit": "1cd3bc0",
   "ci_pinned_v_sha": "60dc7622e6bc12996707172281b0e2dc8ee8445a",
   "environment": {
-    "timestamp_utc": "2026-12-12T17:39:24.674645+00:00",
+    "timestamp_utc": "2026-12-13T00:03:06.265628+00:00",
     "hostname": "colibri",
     "os": "Linux",
     "os_release": "7.3.8-arch1-1",
@@ -15,7 +15,7 @@
     "arch": "x86_64",
     "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
     "cpu_count": 24,
-    "ram_total_bytes": 16650199040,
+    "ram_total_bytes": 16650207232,
     "ram_total_mib": 15878.9,
     "python": "3.14.10",
     "gnu_time_present": false,
@@ -58,64 +58,64 @@
       "name": "vulpi-cli",
       "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/cmd/vulpi",
       "default": {
-        "size_bytes": 3093392,
-        "size_kb": 3093.39,
-        "size_mib": 2.95,
-        "sha256": "f84555bc0f646819d55b159c6a7e1408aeb6ae9799a19134f0d0da1c27454006"
+        "size_bytes": 3131704,
+        "size_kb": 3131.7,
+        "size_mib": 2.987,
+        "sha256": "eae0ad7ee8538ed7be6e16f602e840459820aae905dcd791489b76dd71e3496e"
       },
       "stripped": {
-        "size_bytes": 2804496,
-        "size_kb": 2804.5,
-        "size_mib": 2.675,
-        "sha256": "bc7dfcabb026b335deb43fb63e79f2e2b1cba4d6f50761ca03e39aa96cf85342"
+        "size_bytes": 2841360,
+        "size_kb": 2841.36,
+        "size_mib": 2.71,
+        "sha256": "449ed4312ad67ebf52c4cedaa2329fe081cf0cc4cbafd905e9c6967669f81f9e"
       }
     },
     {
       "name": "vulpi-headless-minimal",
       "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/examples/minimal",
       "default": {
-        "size_bytes": 1047208,
-        "size_kb": 1047.21,
-        "size_mib": 0.999,
-        "sha256": "a736d12584734084e045f0a0050f0012a8ed73c7459222a11be3b775eadeb3ed"
+        "size_bytes": 3128312,
+        "size_kb": 3128.31,
+        "size_mib": 2.983,
+        "sha256": "5804652e1e7e49edf98ce003599a2407ccc4ee43f6559fb4c3ae2fe73d19d914"
       },
       "stripped": {
-        "size_bytes": 936424,
-        "size_kb": 936.42,
-        "size_mib": 0.893,
-        "sha256": "77c6e39283f28571be6cd92c99d31874924a445f0aa27dcda0238f682d22df56"
+        "size_bytes": 2824784,
+        "size_kb": 2824.78,
+        "size_mib": 2.694,
+        "sha256": "1eb26cfd049c052194b935811b2a926f3bf1cf7ac364de52ea68a258ddc10dec"
       }
     },
     {
       "name": "examples-minimal",
       "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/minimal",
       "default": {
-        "size_bytes": 1167328,
-        "size_kb": 1167.33,
-        "size_mib": 1.113,
-        "sha256": "4765841ae467ef7c32eccff3e01b59fda8f047a1d8b6f627451e7accf25b88af"
+        "size_bytes": 3247248,
+        "size_kb": 3247.25,
+        "size_mib": 3.097,
+        "sha256": "7b2bc6f21e6ac9bb7899fd6965479093ea426c012b01707671ec73954f18a046"
       },
       "stripped": {
-        "size_bytes": 1047208,
-        "size_kb": 1047.21,
-        "size_mib": 0.999,
-        "sha256": "b23e89934d52992803c84ef3e8ad72982fb95744eecc275b289d1367b1700e07"
+        "size_bytes": 2935536,
+        "size_kb": 2935.54,
+        "size_mib": 2.8,
+        "sha256": "f8359f471f5f15a62e85645092d8e46cb415618ad8bc2290703888b18ed72e27"
       }
     },
     {
       "name": "examples-desktop-notes-studio",
       "build_command": "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/desktop-notes-studio",
       "default": {
-        "size_bytes": 1441392,
-        "size_kb": 1441.39,
-        "size_mib": 1.375,
-        "sha256": "11e2addfdc3872cb416887f4db969b4af4ed2eec2f380c9b707030d1f4c4708f"
+        "size_bytes": 3467864,
+        "size_kb": 3467.86,
+        "size_mib": 3.307,
+        "sha256": "01e6cb55b246bc4331d96aed10d01bb75f6addd6ee39a4fc71b3949b78a20878"
       },
       "stripped": {
-        "size_bytes": 1298024,
-        "size_kb": 1298.02,
-        "size_mib": 1.238,
-        "sha256": "7c2f2d5501b60b6401bcd0fea830669225d908f62c9185bf98fc37ec9775c7f4"
+        "size_bytes": 3137072,
+        "size_kb": 3137.07,
+        "size_mib": 2.992,
+        "sha256": "849cf3383efd8534a29f555f463a1a9cbc60e00940c67c6652f88a79029c73ef"
       }
     }
   ],
@@ -123,208 +123,208 @@
     "startup_headless": [
       {
         "label": "vulpi-cli",
-        "binary_size_bytes": 3093392,
-        "binary_size_mib": 2.95,
+        "binary_size_bytes": 3131704,
+        "binary_size_mib": 2.987,
         "startup_cold": {
           "n": 1,
-          "min_ms": 1.426,
-          "p50_ms": 1.426,
-          "median_ms": 1.426,
-          "p95_ms": 1.426,
-          "max_ms": 1.426,
-          "mean_ms": 1.426,
+          "min_ms": 1.396,
+          "p50_ms": 1.396,
+          "median_ms": 1.396,
+          "p95_ms": 1.396,
+          "max_ms": 1.396,
+          "mean_ms": 1.396,
           "stdev_ms": 0.0,
           "samples_ms": [
-            1.426
+            1.396
           ]
         },
         "startup_warm": {
           "n": 10,
-          "min_ms": 0.996,
-          "p50_ms": 1.061,
-          "median_ms": 1.061,
-          "p95_ms": 1.391,
-          "max_ms": 1.391,
-          "mean_ms": 1.108,
-          "stdev_ms": 0.128,
+          "min_ms": 0.953,
+          "p50_ms": 0.97,
+          "median_ms": 0.97,
+          "p95_ms": 1.085,
+          "max_ms": 1.085,
+          "mean_ms": 0.996,
+          "stdev_ms": 0.05,
           "samples_ms": [
-            1.391,
-            1.08,
-            1.061,
-            1.06,
-            1.297,
-            1.066,
-            1.053,
-            1.044,
-            1.033,
-            0.996
+            1.082,
+            1.085,
+            1.029,
+            0.982,
+            0.966,
+            0.953,
+            0.974,
+            0.966,
+            0.961,
+            0.966
           ]
         },
         "rss": {
           "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-          "peak_rss_kb": 17268,
-          "peak_rss_mib": 16.863,
-          "median_rss_kb": 17268,
+          "peak_rss_kb": 17044,
+          "peak_rss_mib": 16.645,
+          "median_rss_kb": 17044,
           "samples_kb": [
-            17256,
-            17268,
-            17268
+            17000,
+            17044,
+            17044
           ],
           "scope": "direct/main process only; not process-tree PSS"
         }
       },
       {
         "label": "vulpi-headless-minimal",
-        "binary_size_bytes": 1047208,
-        "binary_size_mib": 0.999,
+        "binary_size_bytes": 3128312,
+        "binary_size_mib": 2.983,
         "startup_cold": {
           "n": 1,
-          "min_ms": 209.072,
-          "p50_ms": 209.072,
-          "median_ms": 209.072,
-          "p95_ms": 209.072,
-          "max_ms": 209.072,
-          "mean_ms": 209.072,
+          "min_ms": 47.404,
+          "p50_ms": 47.404,
+          "median_ms": 47.404,
+          "p95_ms": 47.404,
+          "max_ms": 47.404,
+          "mean_ms": 47.404,
           "stdev_ms": 0.0,
           "samples_ms": [
-            209.072
+            47.404
           ]
         },
         "startup_warm": {
           "n": 10,
-          "min_ms": 39.822,
-          "p50_ms": 43.06,
-          "median_ms": 43.06,
-          "p95_ms": 46.49,
-          "max_ms": 46.49,
-          "mean_ms": 42.953,
-          "stdev_ms": 2.13,
+          "min_ms": 38.513,
+          "p50_ms": 39.304,
+          "median_ms": 39.304,
+          "p95_ms": 44.712,
+          "max_ms": 44.712,
+          "mean_ms": 40.327,
+          "stdev_ms": 2.013,
           "samples_ms": [
-            46.49,
-            45.313,
-            39.822,
-            43.205,
-            40.77,
-            43.795,
-            40.622,
-            44.23,
-            42.368,
-            42.916
+            39.417,
+            39.149,
+            38.513,
+            39.12,
+            42.923,
+            44.712,
+            40.5,
+            40.826,
+            39.191,
+            38.922
           ]
         },
         "rss": {
           "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-          "peak_rss_kb": 34792,
-          "peak_rss_mib": 33.977,
-          "median_rss_kb": 34708,
+          "peak_rss_kb": 40308,
+          "peak_rss_mib": 39.363,
+          "median_rss_kb": 40236,
           "samples_kb": [
-            34708,
-            34792,
-            34420
+            40308,
+            39976,
+            40236
           ],
           "scope": "direct/main process only; not process-tree PSS"
         }
       },
       {
         "label": "vulpi-examples-minimal-smoke",
-        "binary_size_bytes": 1167328,
-        "binary_size_mib": 1.113,
+        "binary_size_bytes": 3247248,
+        "binary_size_mib": 3.097,
         "startup_cold": {
           "n": 1,
-          "min_ms": 535.646,
-          "p50_ms": 535.646,
-          "median_ms": 535.646,
-          "p95_ms": 535.646,
-          "max_ms": 535.646,
-          "mean_ms": 535.646,
+          "min_ms": 202.941,
+          "p50_ms": 202.941,
+          "median_ms": 202.941,
+          "p95_ms": 202.941,
+          "max_ms": 202.941,
+          "mean_ms": 202.941,
           "stdev_ms": 0.0,
           "samples_ms": [
-            535.646
+            202.941
           ]
         },
         "startup_warm": {
           "n": 10,
-          "min_ms": 158.147,
-          "p50_ms": 167.848,
-          "median_ms": 167.848,
-          "p95_ms": 180.31,
-          "max_ms": 180.31,
-          "mean_ms": 167.603,
-          "stdev_ms": 6.49,
+          "min_ms": 154.514,
+          "p50_ms": 161.6,
+          "median_ms": 161.6,
+          "p95_ms": 167.847,
+          "max_ms": 167.847,
+          "mean_ms": 162.233,
+          "stdev_ms": 4.681,
           "samples_ms": [
-            167.551,
-            169.44,
-            175.137,
-            164.467,
-            180.31,
-            168.299,
-            158.147,
-            161.781,
-            162.756,
-            168.144
+            166.804,
+            166.613,
+            166.661,
+            162.839,
+            154.514,
+            160.132,
+            167.847,
+            160.361,
+            160.137,
+            156.421
           ]
         },
         "rss": {
           "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-          "peak_rss_kb": 139444,
-          "peak_rss_mib": 136.176,
-          "median_rss_kb": 138980,
+          "peak_rss_kb": 171092,
+          "peak_rss_mib": 167.082,
+          "median_rss_kb": 170988,
           "samples_kb": [
-            138760,
-            138980,
-            139444
+            171092,
+            170988,
+            170844
           ],
           "scope": "direct/main process only; not process-tree PSS"
         }
       },
       {
         "label": "vulpi-examples-studio-smoke",
-        "binary_size_bytes": 1441392,
-        "binary_size_mib": 1.375,
+        "binary_size_bytes": 3467864,
+        "binary_size_mib": 3.307,
         "startup_cold": {
           "n": 1,
-          "min_ms": 170.332,
-          "p50_ms": 170.332,
-          "median_ms": 170.332,
-          "p95_ms": 170.332,
-          "max_ms": 170.332,
-          "mean_ms": 170.332,
+          "min_ms": 157.246,
+          "p50_ms": 157.246,
+          "median_ms": 157.246,
+          "p95_ms": 157.246,
+          "max_ms": 157.246,
+          "mean_ms": 157.246,
           "stdev_ms": 0.0,
           "samples_ms": [
-            170.332
+            157.246
           ]
         },
         "startup_warm": {
           "n": 10,
-          "min_ms": 152.437,
-          "p50_ms": 170.054,
-          "median_ms": 170.054,
-          "p95_ms": 184.98,
-          "max_ms": 184.98,
-          "mean_ms": 168.921,
-          "stdev_ms": 10.195,
+          "min_ms": 155.306,
+          "p50_ms": 163.138,
+          "median_ms": 163.138,
+          "p95_ms": 173.176,
+          "max_ms": 173.176,
+          "mean_ms": 163.679,
+          "stdev_ms": 5.556,
           "samples_ms": [
-            170.719,
-            175.82,
-            184.98,
-            165.589,
-            171.56,
-            162.9,
-            152.437,
-            169.389,
-            180.124,
-            155.693
+            159.271,
+            158.052,
+            163.103,
+            163.173,
+            155.306,
+            171.067,
+            173.176,
+            162.826,
+            163.894,
+            166.924
           ]
         },
         "rss": {
           "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-          "peak_rss_kb": 138220,
-          "peak_rss_mib": 134.98,
-          "median_rss_kb": 138072,
+          "peak_rss_kb": 170316,
+          "peak_rss_mib": 166.324,
+          "median_rss_kb": 170052,
           "samples_kb": [
-            137740,
-            138220,
-            138072
+            170052,
+            169352,
+            170316
           ],
           "scope": "direct/main process only; not process-tree PSS"
         }
@@ -333,8 +333,8 @@
     "webview_process_tree_pss": [
       {
         "label": "vulpi-examples-minimal-webview",
-        "binary_size_bytes": 1167328,
-        "binary_size_mib": 1.113,
+        "binary_size_bytes": 3247248,
+        "binary_size_mib": 3.097,
         "process_tree": {
           "status": "ok",
           "method": "linux_proc_smaps_rollup",
@@ -342,56 +342,56 @@
           "process_count": 3,
           "pss_complete": true,
           "fallback_processes": 0,
-          "peak_pss_kb": 344573,
-          "peak_pss_mib": 336.497,
-          "median_pss_kb": 234593,
-          "median_pss_mib": 229.095,
+          "peak_pss_kb": 341939,
+          "peak_pss_mib": 333.925,
+          "median_pss_kb": 282304,
+          "median_pss_mib": 275.688,
           "pss_samples_kb": [
-            344573,
-            234593,
-            234511
+            341939,
+            281877,
+            282304
           ],
-          "peak_rss_kb": 505216,
-          "peak_rss_mib": 493.375,
-          "median_rss_kb": 388844,
-          "median_rss_mib": 379.73,
+          "peak_rss_kb": 536240,
+          "peak_rss_mib": 523.672,
+          "median_rss_kb": 478824,
+          "median_rss_mib": 467.602,
           "rss_samples_kb": [
-            505216,
-            388188,
-            388844
+            536240,
+            475840,
+            478824
           ],
           "processes": [
             {
-              "pid": 1290176,
-              "ppid": 1290142,
+              "pid": 290705,
+              "ppid": 290670,
               "comm": "vulpi-ex-minima",
-              "pss_kb": 148441,
-              "rss_kb": 215812,
+              "pss_kb": 170691,
+              "rss_kb": 253604,
               "source": "smaps_rollup",
-              "pss_anon_kb": 91016,
-              "pss_file_kb": 56382,
-              "pss_shmem_kb": 1042
+              "pss_anon_kb": 111288,
+              "pss_file_kb": 57639,
+              "pss_shmem_kb": 1764
             },
             {
-              "pid": 1290188,
-              "ppid": 1290176,
+              "pid": 290719,
+              "ppid": 290705,
               "comm": "WebKitNetworkPr",
-              "pss_kb": 22050,
-              "rss_kb": 47900,
+              "pss_kb": 32350,
+              "rss_kb": 64012,
               "source": "smaps_rollup",
-              "pss_anon_kb": 9432,
-              "pss_file_kb": 12618,
+              "pss_anon_kb": 23004,
+              "pss_file_kb": 9346,
               "pss_shmem_kb": 0
             },
             {
-              "pid": 1290194,
-              "ppid": 1290176,
+              "pid": 290720,
+              "ppid": 290705,
               "comm": "WebKitWebProces",
-              "pss_kb": 174082,
-              "rss_kb": 241504,
+              "pss_kb": 138898,
+              "rss_kb": 218624,
               "source": "smaps_rollup",
-              "pss_anon_kb": 88516,
-              "pss_file_kb": 85558,
+              "pss_anon_kb": 58028,
+              "pss_file_kb": 80862,
               "pss_shmem_kb": 8
             }
           ]
@@ -399,8 +399,8 @@
       },
       {
         "label": "vulpi-examples-studio-webview",
-        "binary_size_bytes": 1441392,
-        "binary_size_mib": 1.375,
+        "binary_size_bytes": 3467864,
+        "binary_size_mib": 3.307,
         "process_tree": {
           "status": "ok",
           "method": "linux_proc_smaps_rollup",
@@ -408,56 +408,56 @@
           "process_count": 3,
           "pss_complete": true,
           "fallback_processes": 0,
-          "peak_pss_kb": 355020,
-          "peak_pss_mib": 346.699,
-          "median_pss_kb": 242650,
-          "median_pss_mib": 236.963,
+          "peak_pss_kb": 348806,
+          "peak_pss_mib": 340.631,
+          "median_pss_kb": 289009,
+          "median_pss_mib": 282.235,
           "pss_samples_kb": [
-            355020,
-            242650,
-            242532
+            348806,
+            289009,
+            288610
           ],
-          "peak_rss_kb": 512996,
-          "peak_rss_mib": 500.973,
-          "median_rss_kb": 397364,
-          "median_rss_mib": 388.051,
+          "peak_rss_kb": 543648,
+          "peak_rss_mib": 530.906,
+          "median_rss_kb": 484536,
+          "median_rss_mib": 473.18,
           "rss_samples_kb": [
-            512996,
-            396968,
-            397364
+            543648,
+            484536,
+            482728
           ],
           "processes": [
             {
-              "pid": 1290872,
-              "ppid": 1290837,
+              "pid": 290969,
+              "ppid": 290935,
               "comm": "vulpi-ex-studio",
-              "pss_kb": 149822,
-              "rss_kb": 217192,
+              "pss_kb": 169784,
+              "rss_kb": 252904,
               "source": "smaps_rollup",
-              "pss_anon_kb": 91208,
-              "pss_file_kb": 57395,
-              "pss_shmem_kb": 1218
+              "pss_anon_kb": 111552,
+              "pss_file_kb": 56207,
+              "pss_shmem_kb": 2024
             },
             {
-              "pid": 1290886,
-              "ppid": 1290872,
+              "pid": 290982,
+              "ppid": 290969,
               "comm": "WebKitNetworkPr",
-              "pss_kb": 22139,
-              "rss_kb": 46312,
+              "pss_kb": 32462,
+              "rss_kb": 64180,
               "source": "smaps_rollup",
-              "pss_anon_kb": 9484,
-              "pss_file_kb": 12655,
+              "pss_anon_kb": 23000,
+              "pss_file_kb": 9462,
               "pss_shmem_kb": 0
             },
             {
-              "pid": 1290887,
-              "ppid": 1290872,
+              "pid": 290983,
+              "ppid": 290969,
               "comm": "WebKitWebProces",
-              "pss_kb": 183059,
-              "rss_kb": 249492,
+              "pss_kb": 146560,
+              "rss_kb": 226564,
               "source": "smaps_rollup",
-              "pss_anon_kb": 92728,
-              "pss_file_kb": 90323,
+              "pss_anon_kb": 61368,
+              "pss_file_kb": 85184,
               "pss_shmem_kb": 8
             }
           ]
@@ -471,23 +471,23 @@
       "iterations": 100000,
       "iterations_per_scenario": 50000,
       "warmup_iterations_per_scenario": 5000,
-      "elapsed_ms": 22.106,
-      "ops_per_sec": 4523651.2,
+      "elapsed_ms": 15.488,
+      "ops_per_sec": 6456567.4,
       "scenarios": [
         {
           "name": "ipc_router_dispatch",
           "iterations": 50000,
-          "elapsed_ms": 14.188,
-          "ops_per_sec": 3524048.5,
-          "ns_per_op": 283.8,
+          "elapsed_ms": 7.875,
+          "ops_per_sec": 6349514.4,
+          "ns_per_op": 157.5,
           "checksum": 45150000
         },
         {
           "name": "runtime_dispatch_command",
           "iterations": 50000,
-          "elapsed_ms": 7.918,
-          "ops_per_sec": 6314877.5,
-          "ns_per_op": 158.4,
+          "elapsed_ms": 7.613,
+          "ops_per_sec": 6567292.2,
+          "ns_per_op": 152.3,
           "checksum": 45150000
         }
       ],
@@ -511,70 +511,70 @@
       "batch_size": 100,
       "iterations": 5000,
       "warmup_iterations": 100,
-      "elapsed_ms": 504.512,
-      "ops_per_sec": 9910.6,
+      "elapsed_ms": 508.313,
+      "ops_per_sec": 9836.5,
       "rtt_us": {
         "n": 50,
         "unit": "us_per_round_trip_batch_mean",
-        "min_us": 75.323,
-        "p50_us": 94.765,
-        "median_us": 94.765,
-        "p95_us": 173.32,
-        "p99_us": 177.837,
-        "max_us": 177.837,
-        "mean_us": 99.994,
-        "stdev_us": 22.745,
+        "min_us": 76.618,
+        "p50_us": 95.862,
+        "median_us": 95.862,
+        "p95_us": 163.87,
+        "p99_us": 197.507,
+        "max_us": 197.507,
+        "mean_us": 100.749,
+        "stdev_us": 23.458,
         "samples_us": [
-          174.805,
-          97.124,
-          87.929,
-          86.949,
-          162.163,
-          89.399,
-          89.602,
-          84.913,
-          86.824,
-          92.0,
-          92.819,
-          90.331,
-          87.413,
-          98.231,
-          173.32,
-          89.89,
-          90.23,
-          95.544,
-          91.764,
-          97.6,
-          92.866,
-          86.987,
-          77.299,
-          81.748,
-          84.654,
-          105.266,
-          100.666,
-          103.622,
-          105.13,
-          100.211,
-          102.174,
-          102.52,
-          104.413,
-          99.452,
-          94.64,
-          177.837,
-          95.75,
-          109.637,
-          99.65,
-          92.244,
-          95.379,
-          75.323,
-          99.117,
-          85.161,
-          86.025,
-          91.53,
-          94.89,
-          97.647,
-          106.393,
-          92.631
+          90.95,
+          197.507,
+          86.289,
+          92.852,
+          99.715,
+          100.472,
+          109.783,
+          183.768,
+          126.646,
+          92.389,
+          102.991,
+          97.239,
+          81.009,
+          112.723,
+          85.372,
+          103.883,
+          87.397,
+          78.48,
+          76.618,
+          84.608,
+          83.459,
+          163.87,
+          81.225,
+          82.772,
+          89.609,
+          88.267,
+          87.079,
+          97.801,
+          93.329,
+          93.578,
+          84.488,
+          87.938,
+          89.763,
+          104.376,
+          104.728,
+          107.454,
+          103.946,
+          101.625,
+          88.345,
+          94.486,
+          87.816,
+          110.859,
+          101.408,
+          115.219,
+          111.523,
+          101.605,
+          101.838,
+          97.675,
+          103.827,
+          86.868
         ]
       },
       "environment": {
@@ -586,6 +586,108 @@
       "notes": [
         "Each sample is the monotonic-nanosecond mean RTT of 100 sequential await window.__vulpi__.invoke() calls across live OS webview.",
         "Batching avoids WebKitGTK 1 ms performance.now() timer clamping while preserving true browser<->native round-trip cost."
+      ]
+    },
+    "ipc_binary_and_streaming": {
+      "schema_version": "3.0.0",
+      "label": "vulpi-binary-ipc-and-asset-streaming",
+      "benchmark": "ipc.BinaryStore (vulpi://ipc-bin/) vs JSON+base64 & 1 GiB disk-backed 206 Range streaming",
+      "payload_comparison": [
+        {
+          "label": "4KiB",
+          "size_bytes": 4096,
+          "iterations": 2000,
+          "binary_store": {
+            "elapsed_ms": 3.538,
+            "mean_us": 1.769,
+            "throughput_mib_s": 2208.23,
+            "wire_bytes": 4096
+          },
+          "json_base64": {
+            "elapsed_ms": 48.83,
+            "mean_us": 24.415,
+            "throughput_mib_s": 159.99,
+            "wire_bytes": 5555
+          },
+          "speedup_binary_store_over_json_base64": 13.8
+        },
+        {
+          "label": "64KiB",
+          "size_bytes": 65536,
+          "iterations": 500,
+          "binary_store": {
+            "elapsed_ms": 13.766,
+            "mean_us": 27.532,
+            "throughput_mib_s": 2270.1,
+            "wire_bytes": 65536
+          },
+          "json_base64": {
+            "elapsed_ms": 127.38,
+            "mean_us": 254.759,
+            "throughput_mib_s": 245.33,
+            "wire_bytes": 87477
+          },
+          "speedup_binary_store_over_json_base64": 9.25
+        },
+        {
+          "label": "1MiB",
+          "size_bytes": 1048576,
+          "iterations": 100,
+          "binary_store": {
+            "elapsed_ms": 24.673,
+            "mean_us": 246.733,
+            "throughput_mib_s": 4052.97,
+            "wire_bytes": 1048576
+          },
+          "json_base64": {
+            "elapsed_ms": 394.077,
+            "mean_us": 3940.772,
+            "throughput_mib_s": 253.76,
+            "wire_bytes": 1398198
+          },
+          "speedup_binary_store_over_json_base64": 15.97
+        },
+        {
+          "label": "16MiB",
+          "size_bytes": 16777216,
+          "iterations": 10,
+          "binary_store": {
+            "elapsed_ms": 42.139,
+            "mean_us": 4213.934,
+            "throughput_mib_s": 3796.93,
+            "wire_bytes": 16777216
+          },
+          "json_base64": {
+            "elapsed_ms": 652.02,
+            "mean_us": 65201.985,
+            "throughput_mib_s": 245.39,
+            "wire_bytes": 22369720
+          },
+          "speedup_binary_store_over_json_base64": 15.47
+        }
+      ],
+      "large_asset_streaming": {
+        "fixture_size_bytes": 1073741824,
+        "fixture_size_gib": 1.0,
+        "chunk_size_bytes": 262144,
+        "chunks_streamed": 256,
+        "bytes_streamed": 67108864,
+        "elapsed_ms": 46.552,
+        "throughput_mib_s": 1374.8,
+        "rss_before_kb": 37448,
+        "rss_after_kb": 65440,
+        "rss_delta_kb": 27992,
+        "rss_hwm_kb": 65456
+      },
+      "environment": {
+        "os": "Linux",
+        "os_release": "7.3.8-arch1-1",
+        "arch": "x86_64",
+        "hostname": "colibri"
+      },
+      "notes": [
+        "BinaryStore serves raw []u8 over vulpi://ipc-bin/<id> without base64 expansion or JSON serialization.",
+        "Large asset streaming registers a 1 GiB sparse disk fixture via ProtocolRegistry.register_file_asset and serves 256 KiB 206 Range slices across the full 1 GiB span with O(1) bounded RSS."
       ]
     }
   },
@@ -612,52 +714,52 @@
       "status": "ok",
       "skip_reason": null,
       "measurement": {
-        "binary_size_bytes": 1047208,
-        "binary_size_mib": 0.999,
+        "binary_size_bytes": 3128312,
+        "binary_size_mib": 2.983,
         "startup_cold": {
           "n": 1,
-          "min_ms": 209.072,
-          "p50_ms": 209.072,
-          "median_ms": 209.072,
-          "p95_ms": 209.072,
-          "max_ms": 209.072,
-          "mean_ms": 209.072,
+          "min_ms": 47.404,
+          "p50_ms": 47.404,
+          "median_ms": 47.404,
+          "p95_ms": 47.404,
+          "max_ms": 47.404,
+          "mean_ms": 47.404,
           "stdev_ms": 0.0,
           "samples_ms": [
-            209.072
+            47.404
           ]
         },
         "startup_warm": {
           "n": 10,
-          "min_ms": 39.822,
-          "p50_ms": 43.06,
-          "median_ms": 43.06,
-          "p95_ms": 46.49,
-          "max_ms": 46.49,
-          "mean_ms": 42.953,
-          "stdev_ms": 2.13,
+          "min_ms": 38.513,
+          "p50_ms": 39.304,
+          "median_ms": 39.304,
+          "p95_ms": 44.712,
+          "max_ms": 44.712,
+          "mean_ms": 40.327,
+          "stdev_ms": 2.013,
           "samples_ms": [
-            46.49,
-            45.313,
-            39.822,
-            43.205,
-            40.77,
-            43.795,
-            40.622,
-            44.23,
-            42.368,
-            42.916
+            39.417,
+            39.149,
+            38.513,
+            39.12,
+            42.923,
+            44.712,
+            40.5,
+            40.826,
+            39.191,
+            38.922
           ]
         },
         "rss": {
           "method": "resource/os.wait4 ru_maxrss (direct child; /usr/bin/time absent)",
-          "peak_rss_kb": 34792,
-          "peak_rss_mib": 33.977,
-          "median_rss_kb": 34708,
+          "peak_rss_kb": 40308,
+          "peak_rss_mib": 39.363,
+          "median_rss_kb": 40236,
           "samples_kb": [
-            34708,
-            34792,
-            34420
+            40308,
+            39976,
+            40236
           ],
           "scope": "direct/main process only; not process-tree PSS"
         }
@@ -679,8 +781,8 @@
         "ready": false,
         "skip_reason": "missing toolchain(s): electron; apps/electron/node_modules electron binary not installed",
         "toolchains_present": {
-          "node": "/run/user/1000/fnm_multishells/1884016_1797054557918/bin/node",
-          "npm": "/run/user/1000/fnm_multishells/1884016_1797054557918/bin/npm"
+          "node": "/run/user/1000/fnm_multishells/3028_1797102349581/bin/node",
+          "npm": "/run/user/1000/fnm_multishells/3028_1797102349581/bin/npm"
         },
         "toolchains_missing": [
           "electron"
@@ -785,8 +887,10 @@
     "All measurements collected sequentially on a single workstation with zero concurrent V builds or benchmark contention.",
     "Compilations ran serialized under `flock` + 2 GiB memory limit (`-no-parallel -cc gcc -prod -cflags -fno-lto`); compilation time is excluded from runtime metrics.",
     "Webview memory uses real Linux `/proc/<pid>/smaps_rollup` PSS summed across the full descendant process tree (app + WebKitWebProcess + WebKitNetworkProcess).",
-    "Binaries importing `vulpi.runtime` dynamically link GTK 3 / WebKitGTK 4.1 (`libwebkit2gtk-4.1.so.0`), which adds ~43-170 ms dynamic loader / constructor overhead even in `--smoke` runs compared to `vulpi` CLI (~1.06 ms).",
+    "Binaries importing `vulpi.runtime` dynamically link GTK 3 / WebKitGTK 4.1 (`libwebkit2gtk-4.1.so.0`), which adds dynamic loader / constructor overhead even in `--smoke` runs compared to `vulpi` CLI.",
     "E2E webview IPC RTT measures live WebKitGTK 4.1 `window.__vulpi__.invoke` -> `vulpi.ipc.Router` -> Promise resolve in 50 batches of 100 sequential calls with V monotonic nanosecond timing (avoiding WebKitGTK's 1 ms `performance.now()` timer clamping).",
+    "Binary IPC compares `ipc.BinaryStore` (`vulpi://ipc-bin/<id>` raw `[]u8`) against JSON+base64 (`BinaryEnvelope`) across 4 KiB, 64 KiB, 1 MiB, and 16 MiB payloads.",
+    "Large asset streaming registers a 1 GiB (1,073,741,824 B) sparse disk fixture via `ProtocolRegistry.register_file_asset` and reads 256 x 256 KiB `206 Partial Content` Range slices across the full 1 GiB span while tracking `/proc/self/status` `VmRSS`/`VmHWM`.",
     "Unavailable competitor runtimes (`electron`, `tauri`, `wails`, `neutralinojs`) are marked `skipped` with explicit reasons; zero competitor figures are fabricated or imported."
   ]
 }

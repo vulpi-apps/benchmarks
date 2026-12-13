@@ -5,11 +5,11 @@
   "iterations": 100000,
   "iterations_per_scenario": 50000,
   "warmup_iterations_per_scenario": 5000,
-  "elapsed_ms": 22.106,
-  "ops_per_sec": 4523651.2,
+  "elapsed_ms": 15.488,
+  "ops_per_sec": 6456567.4,
   "scenarios": [
-    {"name": "ipc_router_dispatch", "iterations": 50000, "elapsed_ms": 14.188, "ops_per_sec": 3524048.5, "ns_per_op": 283.8, "checksum": 45150000},
-    {"name": "runtime_dispatch_command", "iterations": 50000, "elapsed_ms": 7.918, "ops_per_sec": 6314877.5, "ns_per_op": 158.4, "checksum": 45150000}
+    {"name": "ipc_router_dispatch", "iterations": 50000, "elapsed_ms": 7.875, "ops_per_sec": 6349514.4, "ns_per_op": 157.5, "checksum": 45150000},
+    {"name": "runtime_dispatch_command", "iterations": 50000, "elapsed_ms": 7.613, "ops_per_sec": 6567292.2, "ns_per_op": 152.3, "checksum": 45150000}
   ],
   "environment": {
     "os": "Linux",
