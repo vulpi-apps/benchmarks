@@ -1,0 +1,764 @@
+{
+  "schema_version": "3.0.0",
+  "generated_at": "2026-12-13T18:11:14.661161+00:00",
+  "environment": {
+    "timestamp_utc": "2026-12-13T18:11:14.661161+00:00",
+    "hostname": "ip-10-0-131-58",
+    "os": "Linux",
+    "os_release": "7.0.0-1018-aws",
+    "kernel": "Linux 7.0.0-1018-aws (#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026)",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_count": 4,
+    "ram_total_bytes": 16464277504,
+    "ram_total_mib": 15701.6,
+    "python": "3.12.3",
+    "gnu_time_present": true,
+    "display": {
+      "available": true,
+      "kind": "x11",
+      "display": ":99",
+      "wayland_display": null,
+      "xdg_session_type": null,
+      "xvfb_run_available": true
+    },
+    "toolchains": {
+      "v": "V 0.5.3",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "go": "go version go1.24.13 linux/amd64",
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "electron": null,
+      "wails": null,
+      "neu": "_   _            _             _ _             _"
+    },
+    "build_flags": [],
+    "sample_sizes": {
+      "gui_rss_runs": 3,
+      "gui_settle_ms": 3000
+    },
+    "versions": {
+      "v": "V 0.5.3",
+      "vulpi": "v0.16.2",
+      "vulpi_commit": "ef020d0",
+      "examples_commit": "67bb57e",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "tauri": "2.13.1",
+      "go": "go version go1.24.13 linux/amd64",
+      "wails": "v2.10.1",
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "electron": "35.7.5",
+      "neutralinojs_cli": "neu CLI: v11.8.0 (latest)"
+    },
+    "github_actions": {
+      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49145044200",
+      "run_id": "49145044200",
+      "run_number": "3",
+      "workflow": "Head-to-Head Competitor Benchmarks",
+      "repository": "vulpi-apps/benchmarks",
+      "ref": "refs/heads/main",
+      "sha": "f9f909fe08df9c8c39c79642c8283947ab5bd155"
+    }
+  },
+  "frameworks": [
+    {
+      "id": "vulpi",
+      "name": "Vulpi (examples/minimal)",
+      "framework": "vulpi",
+      "version": "v0.16.2",
+      "core_language": "V",
+      "webview_engine": "OS system webview (WebKitGTK 4.1)",
+      "status": "ok",
+      "skip_reason": null,
+      "build_command": "v -no-parallel -cc gcc -prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\" examples/minimal && strip --strip-all",
+      "clean_build_s": 43.755,
+      "incremental_rebuild_s": 19.79,
+      "binary_size_bytes": 2495616,
+      "distribution_size_bytes": 2495616,
+      "live_webview_tree_pss_kib": 292619,
+      "live_webview_tree_rss_kib": 462948,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 6677,
+          "ppid": 5911,
+          "comm": "vulpi-minimal",
+          "pss_kb": 89589,
+          "rss_kb": 162252,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 36452,
+          "pss_file_kb": 51257,
+          "pss_shmem_kb": 1880
+        },
+        {
+          "pid": 6706,
+          "ppid": 6677,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 25172,
+          "rss_kb": 56680,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 7544,
+          "pss_file_kb": 17628,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 6708,
+          "ppid": 6677,
+          "comm": "WebKitWebProces",
+          "pss_kb": 192298,
+          "rss_kb": 264416,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 112284,
+          "pss_file_kb": 79076,
+          "pss_shmem_kb": 938
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 292619,
+        "live_webview_tree_rss_kib": 462948,
+        "peak_pss_kib": 307059,
+        "peak_rss_kib": 483348,
+        "pss_samples_kib": [
+          307059,
+          291582,
+          292619
+        ],
+        "rss_samples_kib": [
+          483348,
+          461392,
+          462948
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 6677,
+            "ppid": 5911,
+            "comm": "vulpi-minimal",
+            "pss_kb": 89589,
+            "rss_kb": 162252,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 36452,
+            "pss_file_kb": 51257,
+            "pss_shmem_kb": 1880
+          },
+          {
+            "pid": 6706,
+            "ppid": 6677,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 25172,
+            "rss_kb": 56680,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 7544,
+            "pss_file_kb": 17628,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 6708,
+            "ppid": 6677,
+            "comm": "WebKitWebProces",
+            "pss_kb": 192298,
+            "rss_kb": 264416,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 112284,
+            "pss_file_kb": 79076,
+            "pss_shmem_kb": 938
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": 116.369,
+      "e2e_ipc_rtt_p95_us": 133.644,
+      "e2e_ipc_ops_per_sec": 9020.9,
+      "e2e_ipc_details": {
+        "status": "ok",
+        "skip_reason": null,
+        "unit": "us_per_round_trip_batch_mean",
+        "batches": 50,
+        "batch_size": 100,
+        "iterations": 5000,
+        "elapsed_ms": 554.269,
+        "p50_us": 116.369,
+        "p95_us": 133.644,
+        "min_us": 73.841,
+        "max_us": 181.311,
+        "mean_us": 109.775,
+        "ops_per_sec": 9020.9
+      }
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri v2",
+      "framework": "tauri",
+      "version": "2.13.1",
+      "core_language": "Rust",
+      "webview_engine": "OS system webview (WebKitGTK 4.1)",
+      "status": "ok",
+      "skip_reason": null,
+      "build_command": "cargo build --release (opt-level='s', lto=true, codegen-units=1, strip=true, panic='abort')",
+      "clean_build_s": 115.984,
+      "incremental_rebuild_s": 41.248,
+      "binary_size_bytes": 3596408,
+      "distribution_size_bytes": 3596408,
+      "live_webview_tree_pss_kib": 291542,
+      "live_webview_tree_rss_kib": 454948,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 11963,
+          "ppid": 5911,
+          "comm": "vulpi-bench-tau",
+          "pss_kb": 88854,
+          "rss_kb": 156324,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 35364,
+          "pss_file_kb": 50672,
+          "pss_shmem_kb": 2818
+        },
+        {
+          "pid": 11975,
+          "ppid": 11963,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 20696,
+          "rss_kb": 49484,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 7460,
+          "pss_file_kb": 13236,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 12002,
+          "ppid": 11963,
+          "comm": "WebKitWebProces",
+          "pss_kb": 182399,
+          "rss_kb": 249412,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 97088,
+          "pss_file_kb": 83435,
+          "pss_shmem_kb": 1876
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 291542,
+        "live_webview_tree_rss_kib": 454948,
+        "peak_pss_kib": 291949,
+        "peak_rss_kib": 455220,
+        "pss_samples_kib": [
+          288026,
+          291542,
+          291949
+        ],
+        "rss_samples_kib": [
+          451364,
+          454948,
+          455220
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 11963,
+            "ppid": 5911,
+            "comm": "vulpi-bench-tau",
+            "pss_kb": 88854,
+            "rss_kb": 156324,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 35364,
+            "pss_file_kb": 50672,
+            "pss_shmem_kb": 2818
+          },
+          {
+            "pid": 11975,
+            "ppid": 11963,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 20696,
+            "rss_kb": 49484,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 7460,
+            "pss_file_kb": 13236,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 12002,
+            "ppid": 11963,
+            "comm": "WebKitWebProces",
+            "pss_kb": 182399,
+            "rss_kb": 249412,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 97088,
+            "pss_file_kb": 83435,
+            "pss_shmem_kb": 1876
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": 167.496,
+      "e2e_ipc_rtt_p95_us": 193.236,
+      "e2e_ipc_ops_per_sec": 5933.6,
+      "e2e_ipc_details": {
+        "status": "ok",
+        "skip_reason": null,
+        "unit": "us_per_round_trip_batch_mean",
+        "iterations": 5000,
+        "elapsed_ms": 842.661,
+        "p50_us": 167.496,
+        "p95_us": 193.236,
+        "min_us": 131.026,
+        "max_us": 250.505,
+        "mean_us": 166.494,
+        "ops_per_sec": 5933.6,
+        "batches": 50,
+        "batch_size": 100
+      }
+    },
+    {
+      "id": "wails",
+      "name": "Wails v2",
+      "framework": "wails",
+      "version": "v2.10.1",
+      "core_language": "Go",
+      "webview_engine": "OS system webview (WebKitGTK 4.1)",
+      "status": "ok",
+      "skip_reason": null,
+      "build_command": "go build -tags \"desktop,production,webkit2_41\" -ldflags \"-s -w\" && strip --strip-all",
+      "clean_build_s": 33.792,
+      "incremental_rebuild_s": 0.562,
+      "binary_size_bytes": 8515488,
+      "distribution_size_bytes": 8515488,
+      "live_webview_tree_pss_kib": 208987,
+      "live_webview_tree_rss_kib": 370252,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 14519,
+          "ppid": 5911,
+          "comm": "vulpi-bench-wai",
+          "pss_kb": 97243,
+          "rss_kb": 163096,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 38908,
+          "pss_file_kb": 57393,
+          "pss_shmem_kb": 942
+        },
+        {
+          "pid": 14551,
+          "ppid": 14519,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 26177,
+          "rss_kb": 56352,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 7548,
+          "pss_file_kb": 18629,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 14554,
+          "ppid": 14519,
+          "comm": "WebKitWebProces",
+          "pss_kb": 86005,
+          "rss_kb": 150284,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 20216,
+          "pss_file_kb": 65789,
+          "pss_shmem_kb": 0
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 208987,
+        "live_webview_tree_rss_kib": 370252,
+        "peak_pss_kib": 209425,
+        "peak_rss_kib": 370656,
+        "pss_samples_kib": [
+          209425,
+          208987,
+          208551
+        ],
+        "rss_samples_kib": [
+          369732,
+          370656,
+          370252
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 14519,
+            "ppid": 5911,
+            "comm": "vulpi-bench-wai",
+            "pss_kb": 97243,
+            "rss_kb": 163096,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 38908,
+            "pss_file_kb": 57393,
+            "pss_shmem_kb": 942
+          },
+          {
+            "pid": 14551,
+            "ppid": 14519,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 26177,
+            "rss_kb": 56352,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 7548,
+            "pss_file_kb": 18629,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 14554,
+            "ppid": 14519,
+            "comm": "WebKitWebProces",
+            "pss_kb": 86005,
+            "rss_kb": 150284,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 20216,
+            "pss_file_kb": 65789,
+            "pss_shmem_kb": 0
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": null,
+      "e2e_ipc_rtt_p95_us": null,
+      "e2e_ipc_ops_per_sec": null,
+      "e2e_ipc_details": {
+        "status": "skipped",
+        "skip_reason": "Wails v2 E2E JS->Go IPC probe not instrumented in minimal target"
+      }
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "framework": "electron",
+      "version": "35.7.5",
+      "core_language": "C++ / Node.js / Chromium",
+      "webview_engine": "Bundled Chromium",
+      "status": "ok",
+      "skip_reason": null,
+      "build_command": "npm install --no-audit --no-fund (prebuilt Electron runtime)",
+      "clean_build_s": 4.164,
+      "incremental_rebuild_s": null,
+      "binary_size_bytes": 196249160,
+      "distribution_size_bytes": 287760375,
+      "live_webview_tree_pss_kib": 265921,
+      "live_webview_tree_rss_kib": 580248,
+      "process_count": 6,
+      "processes": [
+        {
+          "pid": 14748,
+          "ppid": 5911,
+          "comm": "electron",
+          "pss_kb": 124136,
+          "rss_kb": 213484,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 39532,
+          "pss_file_kb": 84600,
+          "pss_shmem_kb": 4
+        },
+        {
+          "pid": 14750,
+          "ppid": 14748,
+          "comm": "electron",
+          "pss_kb": 16036,
+          "rss_kb": 63980,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 5022,
+          "pss_file_kb": 11014,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 14751,
+          "ppid": 14748,
+          "comm": "electron",
+          "pss_kb": 16397,
+          "rss_kb": 64324,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 4998,
+          "pss_file_kb": 11399,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 14785,
+          "ppid": 14748,
+          "comm": "electron",
+          "pss_kb": 32015,
+          "rss_kb": 88208,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 10788,
+          "pss_file_kb": 21227,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 14777,
+          "ppid": 14750,
+          "comm": "electron",
+          "pss_kb": 28418,
+          "rss_kb": 62580,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 8714,
+          "pss_file_kb": 17870,
+          "pss_shmem_kb": 1834
+        },
+        {
+          "pid": 14801,
+          "ppid": 14751,
+          "comm": "electron",
+          "pss_kb": 56167,
+          "rss_kb": 100556,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 12506,
+          "pss_file_kb": 43661,
+          "pss_shmem_kb": 0
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 265921,
+        "live_webview_tree_rss_kib": 580248,
+        "peak_pss_kib": 273169,
+        "peak_rss_kib": 593132,
+        "pss_samples_kib": [
+          273169,
+          265921,
+          265295
+        ],
+        "rss_samples_kib": [
+          593132,
+          580248,
+          574156
+        ],
+        "process_count": 6,
+        "processes": [
+          {
+            "pid": 14748,
+            "ppid": 5911,
+            "comm": "electron",
+            "pss_kb": 124136,
+            "rss_kb": 213484,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 39532,
+            "pss_file_kb": 84600,
+            "pss_shmem_kb": 4
+          },
+          {
+            "pid": 14750,
+            "ppid": 14748,
+            "comm": "electron",
+            "pss_kb": 16036,
+            "rss_kb": 63980,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 5022,
+            "pss_file_kb": 11014,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 14751,
+            "ppid": 14748,
+            "comm": "electron",
+            "pss_kb": 16397,
+            "rss_kb": 64324,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 4998,
+            "pss_file_kb": 11399,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 14785,
+            "ppid": 14748,
+            "comm": "electron",
+            "pss_kb": 32015,
+            "rss_kb": 88208,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 10788,
+            "pss_file_kb": 21227,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 14777,
+            "ppid": 14750,
+            "comm": "electron",
+            "pss_kb": 28418,
+            "rss_kb": 62580,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 8714,
+            "pss_file_kb": 17870,
+            "pss_shmem_kb": 1834
+          },
+          {
+            "pid": 14801,
+            "ppid": 14751,
+            "comm": "electron",
+            "pss_kb": 56167,
+            "rss_kb": 100556,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 12506,
+            "pss_file_kb": 43661,
+            "pss_shmem_kb": 0
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": 100.0,
+      "e2e_ipc_rtt_p95_us": 200.0,
+      "e2e_ipc_ops_per_sec": 8071.0,
+      "e2e_ipc_details": {
+        "status": "ok",
+        "skip_reason": null,
+        "unit": "us_per_ipcRenderer_invoke",
+        "iterations": 1000,
+        "elapsed_ms": 123.9,
+        "p50_us": 100.0,
+        "p95_us": 200.0,
+        "min_us": 0.0,
+        "max_us": 3900.0,
+        "mean_us": 123.2,
+        "ops_per_sec": 8071.0,
+        "warmup": 100
+      }
+    },
+    {
+      "id": "neutralinojs",
+      "name": "Neutralinojs",
+      "framework": "neutralinojs",
+      "version": "neu CLI: v11.8.0 (latest)",
+      "core_language": "C++",
+      "webview_engine": "OS system webview (WebKitGTK)",
+      "status": "ok",
+      "skip_reason": null,
+      "build_command": "neu update && neu build",
+      "clean_build_s": 0.362,
+      "incremental_rebuild_s": null,
+      "binary_size_bytes": 2905904,
+      "distribution_size_bytes": 22457879,
+      "live_webview_tree_pss_kib": 282270,
+      "live_webview_tree_rss_kib": 450516,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 15157,
+          "ppid": 5911,
+          "comm": "vulpi-bench-neu",
+          "pss_kb": 83064,
+          "rss_kb": 150244,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 35436,
+          "pss_file_kb": 44810,
+          "pss_shmem_kb": 2818
+        },
+        {
+          "pid": 15187,
+          "ppid": 15157,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 29798,
+          "rss_kb": 63400,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 8800,
+          "pss_file_kb": 20994,
+          "pss_shmem_kb": 4
+        },
+        {
+          "pid": 15189,
+          "ppid": 15157,
+          "comm": "WebKitWebProces",
+          "pss_kb": 170312,
+          "rss_kb": 236448,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 94852,
+          "pss_file_kb": 73584,
+          "pss_shmem_kb": 1876
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 282270,
+        "live_webview_tree_rss_kib": 450516,
+        "peak_pss_kib": 283174,
+        "peak_rss_kib": 450688,
+        "pss_samples_kib": [
+          282252,
+          283174,
+          282270
+        ],
+        "rss_samples_kib": [
+          450688,
+          450092,
+          450516
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 15157,
+            "ppid": 5911,
+            "comm": "vulpi-bench-neu",
+            "pss_kb": 83064,
+            "rss_kb": 150244,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 35436,
+            "pss_file_kb": 44810,
+            "pss_shmem_kb": 2818
+          },
+          {
+            "pid": 15187,
+            "ppid": 15157,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 29798,
+            "rss_kb": 63400,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 8800,
+            "pss_file_kb": 20994,
+            "pss_shmem_kb": 4
+          },
+          {
+            "pid": 15189,
+            "ppid": 15157,
+            "comm": "WebKitWebProces",
+            "pss_kb": 170312,
+            "rss_kb": 236448,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 94852,
+            "pss_file_kb": 73584,
+            "pss_shmem_kb": 1876
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": null,
+      "e2e_ipc_rtt_p95_us": null,
+      "e2e_ipc_ops_per_sec": null,
+      "e2e_ipc_details": {
+        "status": "skipped",
+        "skip_reason": "Neutralinojs E2E IPC probe not instrumented in minimal target"
+      }
+    }
+  ],
+  "methodology_notes": [
+    "All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.",
+    "Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) compiled with `-prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\"` + `strip --strip-all`.",
+    "Tauri v2 uses its official recommended size-optimized release profile (`opt-level = \"s\"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = \"abort\"`).",
+    "Wails v2 uses `-tags \"desktop,production,webkit2_41\" -ldflags \"-s -w\"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.",
+    "Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.",
+    "Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS summed across the full descendant process tree after the window remains open and settled for 3 seconds (excluding `Xvfb` itself).",
+    "Any framework whose toolchain, build, or OS shared library dependency is unavailable on the runner is recorded honestly as `skipped` with its exact error."
+  ]
+}
