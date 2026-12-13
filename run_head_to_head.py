@@ -50,17 +50,18 @@ def _format_cmd_error(res: subprocess.CompletedProcess[str], limit: int = 800) -
 
 
 def _probe_neu_version() -> str | None:
-    """Extract the Neutralinojs CLI version string from `neu --version`, ignoring ASCII art."""
+    """Extract the Neutralinojs CLI version string, ignoring ASCII art."""
     if shutil.which("neu") is None:
         return None
-    res = _run_cmd(["neu", "--version"], timeout=5)
-    text = ANSI_ESCAPE_RE.sub("", (res.stdout or res.stderr or ""))
-    for line in text.splitlines():
-        stripped = line.strip()
-        if not stripped:
-            continue
-        if "neu CLI" in stripped or re.search(r"\bv?\d+\.\d+\.\d+\b", stripped):
-            return stripped
+    for args in (["neu", "version"], ["neu", "--version"]):
+        res = _run_cmd(args, timeout=5)
+        text = ANSI_ESCAPE_RE.sub("", (res.stdout or res.stderr or ""))
+        for line in text.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            if "neu CLI" in stripped or re.search(r"\bv?\d+\.\d+\.\d+\b", stripped):
+                return stripped
     return None
 
 

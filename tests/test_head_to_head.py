@@ -73,9 +73,12 @@ class HeadToHeadHelperTests(unittest.TestCase):
             )
             self.assertEqual(h2h._parse_tauri_version(tdir), "2.5.1")
 
-    def test_tauri_build_rs_uses_tauri_build_crate(self):
+    def test_tauri_build_rs_and_icon_present(self):
         build_rs = (REPO_DIR / "apps" / "tauri" / "build.rs").read_text(encoding="utf-8")
         self.assertIn("tauri_build::build()", build_rs)
+        icon = REPO_DIR / "apps" / "tauri" / "icons" / "icon.png"
+        self.assertTrue(icon.exists())
+        self.assertTrue(icon.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
 
     def test_probe_neu_version_skips_ascii_art(self):
         ascii_art = "_   _            _             _ _             _\nneu CLI: v11.3.1\n"

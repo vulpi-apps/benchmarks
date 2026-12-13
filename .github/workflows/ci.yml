@@ -115,7 +115,7 @@ jobs:
 
       - name: Run vulpi-minimal competitor harness smoke
         run: |
-          python3 benchmarks/run_competitors.py --build --runs 3 --cold-runs 1 --warmup 1 \
+          python3 benchmarks/run_competitors.py --framework vulpi-minimal --build --runs 3 --cold-runs 1 --warmup 1 \
             --vulpi-dir ./vulpi \
             --json-out /tmp/vulpi-comp-smoke.json --md-out /tmp/vulpi-comp-smoke.md
           python3 -c '

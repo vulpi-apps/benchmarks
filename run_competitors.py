@@ -337,6 +337,7 @@ def run_competitors(
                     warmup=warmup,
                     rss_runs=rss_runs,
                     terminate_after_ms=terminate_ms,
+                    skip_startup=(terminate_ms > 0),
                     label=fid,
                     build_flags=build_flags,
                     env=run_env,
