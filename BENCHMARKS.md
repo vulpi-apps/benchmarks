@@ -110,27 +110,38 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Head-to-Head Competitor Benchmarks (Same Host)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-13T18:11:14.661161+00:00`
+- **Generated (UTC):** `2026-12-13T19:39:57.172642+00:00`
 - **OS / Kernel:** `Linux 7.0.0-1018-aws` (`x86_64`) · `Linux 7.0.0-1018-aws (#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026)`
 - **CPU / RAM:** `Intel(R) Xeon(R) 6975P-C` (4 cores) · `15701.6 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49145044200
-- **Versions:** Vulpi `v0.16.2` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49154432361
+- **Versions:** Vulpi `v0.16.3` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
 | Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 43.76 | 19.79 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | n/a | 285.76 MiB (292,619 KiB) | 452.10 MiB (462,948 KiB) | 3 | 116.4 / 133.6 | 9,020.9 |
-| `Tauri v2` | `ok` | 115.98 | 41.25 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | n/a | 284.71 MiB (291,542 KiB) | 444.29 MiB (454,948 KiB) | 3 | 167.5 / 193.2 | 5,933.6 |
-| `Wails v2` | `ok` | 33.79 | 0.56 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | n/a | 204.09 MiB (208,987 KiB) | 361.57 MiB (370,252 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 4.16 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | n/a | 259.69 MiB (265,921 KiB) | 566.65 MiB (580,248 KiB) | 6 | 100.0 / 200.0 | 8,071.0 |
-| `Neutralinojs` | `ok` | 0.36 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | n/a | 275.65 MiB (282,270 KiB) | 439.96 MiB (450,516 KiB) | 3 | n/a | n/a |
+| `Vulpi (examples/minimal)` | `ok` | 38.68 | 18.27 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | 11.93 MiB (12,511,806 B) | 285.83 MiB (292,692 KiB) | 451.79 MiB (462,628 KiB) | 3 | 109.8 / 131.4 | 9,555.9 |
+| `Tauri v2` | `ok` | 105.36 | 37.80 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | 982.44 MiB (1,030,163,400 B) | 282.52 MiB (289,303 KiB) | 440.98 MiB (451,568 KiB) | 3 | 146.4 / 188.0 | 6,509.5 |
+| `Wails v2` | `ok` | 31.07 | 0.50 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.19 MiB (209,087 KiB) | 361.82 MiB (370,508 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 3.64 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.90 MiB (266,134 KiB) | 566.19 MiB (579,776 KiB) | 6 | 100.0 / 200.0 | 9,478.7 |
+| `Neutralinojs` | `ok` | 0.33 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 276.05 MiB (282,678 KiB) | 440.13 MiB (450,692 KiB) | 3 | n/a | n/a |
+
+### Dev Workspace Disk Usage (After Clean Release Build)
+
+| Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |
+|---|---:|---:|---:|---:|
+| `Vulpi (examples/minimal)` | 11.93 MiB (12,511,806 B) | 11.93 MiB (12,507,287 B) | 0.00 MiB (0 B) | 0.00 MiB (4,519 B) |
+| `Tauri v2` | 982.44 MiB (1,030,163,400 B) | 982.04 MiB (1,029,746,809 B) | 0.00 MiB (0 B) | 0.40 MiB (416,591 B) |
+| `Wails v2` | 127.13 MiB (133,305,954 B) | 127.12 MiB (133,296,103 B) | 0.00 MiB (0 B) | 0.01 MiB (9,851 B) |
+| `Electron` | 279.88 MiB (293,480,539 B) | 0.00 MiB (0 B) | 279.85 MiB (293,446,656 B) | 0.03 MiB (33,883 B) |
+| `Neutralinojs` | 42.81 MiB (44,893,432 B) | 42.78 MiB (44,852,911 B) | 0.00 MiB (0 B) | 0.04 MiB (40,521 B) |
 
 ### Methodology Notes
 
 - All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.
-- Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) compiled with `-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections"` + `strip --strip-all`.
+- Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections"` + `strip --strip-all`).
 - Tauri v2 uses its official recommended size-optimized release profile (`opt-level = "s"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`).
 - Wails v2 uses `-tags "desktop,production,webkit2_41" -ldflags "-s -w"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.
 - Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.
+- Real dev workspace disk usage (`dev_workspace_bytes` and `dev_breakdown_bytes`) is measured immediately after clean release build (excluding `.git` and symlinks): Vulpi sums `target/`, isolated `VTMP`/`VCACHE`, and `main.v`+`v.mod`; Tauri sums `apps/tauri/target/` and Rust/HTML sources; Wails sums isolated `GOCACHE` + output binary and Go/frontend sources; Electron sums `apps/electron/node_modules/` and JS/HTML sources; Neutralinojs sums `apps/neutralinojs/{bin,dist,.storage,.tmp}/` and app resources.
 - Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS summed across the full descendant process tree after the window remains open and settled for 3 seconds (excluding `Xvfb` itself).
 - Any framework whose toolchain, build, or OS shared library dependency is unavailable on the runner is recorded honestly as `skipped` with its exact error.
 
