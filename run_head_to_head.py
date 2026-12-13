@@ -37,6 +37,33 @@ SCHEMA_VERSION = bench.SCHEMA_VERSION
 FRAMEWORK_IDS = ("vulpi", "tauri", "wails", "electron", "neutralinojs")
 
 
+ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def _format_cmd_error(res: subprocess.CompletedProcess[str], limit: int = 800) -> str:
+    """Strip ANSI escapes and return the tail of stderr/stdout where compiler errors appear."""
+    raw = (res.stderr or res.stdout or "").strip()
+    clean = ANSI_ESCAPE_RE.sub("", raw)
+    if clean:
+        print(clean[-4000:], file=sys.stderr)
+    return clean[-limit:] if len(clean) > limit else clean
+
+
+def _probe_neu_version() -> str | None:
+    """Extract the Neutralinojs CLI version string from `neu --version`, ignoring ASCII art."""
+    if shutil.which("neu") is None:
+        return None
+    res = _run_cmd(["neu", "--version"], timeout=5)
+    text = ANSI_ESCAPE_RE.sub("", (res.stdout or res.stderr or ""))
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if "neu CLI" in stripped or re.search(r"\bv?\d+\.\d+\.\d+\b", stripped):
+            return stripped
+    return None
+
+
 def _run_cmd(
     cmd: list[str],
     *,
@@ -405,7 +432,7 @@ def collect_versions(
         "node": bench._probe_cmd_version(["node", "--version"]),
         "npm": bench._probe_cmd_version(["npm", "--version"]),
         "electron": _parse_electron_version(apps_dir / "electron"),
-        "neutralinojs_cli": bench._probe_cmd_version(["neu", "--version"]),
+        "neutralinojs_cli": _probe_neu_version(),
     }
 
 
@@ -535,7 +562,7 @@ def _bench_vulpi(
             fid=fid, name=name, framework="vulpi", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"vulpi clean build failed: {(res.stderr or res.stdout).strip()[:300]}",
+            reason=f"vulpi clean build failed: {_format_cmd_error(res)}",
         )
     _strip_binary(out_bin)
     clean_build_s = round(time.perf_counter() - t0, 3)
@@ -544,7 +571,7 @@ def _bench_vulpi(
         t1 = time.perf_counter()
         inc_res = _run_cmd(build_cmd, env=build_env, timeout=300)
         if inc_res.returncode != 0:
-            raise RuntimeError(f"vulpi incremental rebuild failed: {(inc_res.stderr or inc_res.stdout).strip()[:300]}")
+            raise RuntimeError(f"vulpi incremental rebuild failed: {_format_cmd_error(inc_res)}")
         _strip_binary(out_bin)
         incremental_rebuild_s = round(time.perf_counter() - t1, 3)
 
@@ -668,7 +695,7 @@ def _bench_tauri(
             fid=fid, name=name, framework="tauri", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"cargo fetch failed: {(fetch_res.stderr or fetch_res.stdout).strip()[:300]}",
+            reason=f"cargo fetch failed: {_format_cmd_error(fetch_res)}",
         )
     version = _parse_tauri_version(app_dir)
     _run_cmd(["cargo", "clean"], cwd=app_dir, env=env, timeout=120)
@@ -679,7 +706,7 @@ def _bench_tauri(
             fid=fid, name=name, framework="tauri", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"cargo build --release failed: {(build_res.stderr or build_res.stdout).strip()[:300]}",
+            reason=f"cargo build --release failed: {_format_cmd_error(build_res)}",
         )
     clean_build_s = round(clean_s, 3)
 
@@ -687,7 +714,7 @@ def _bench_tauri(
     with _touched_comment(main_rs, "// bench incremental rebuild touch"):
         inc_s, inc_res = _timed_cmd(["cargo", "build", "--release"], cwd=app_dir, env=env, timeout=300)
         if inc_res.returncode != 0:
-            raise RuntimeError(f"tauri incremental rebuild failed: {(inc_res.stderr or inc_res.stdout).strip()[:300]}")
+            raise RuntimeError(f"tauri incremental rebuild failed: {_format_cmd_error(inc_res)}")
         incremental_rebuild_s = round(inc_s, 3)
 
     bin_path = app_dir / "target" / "release" / "vulpi-bench-tauri"
@@ -800,7 +827,7 @@ def _bench_wails(
             fid=fid, name=name, framework="wails", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"go mod prep failed: {(prep_res.stderr or prep_res.stdout).strip()[:300]}",
+            reason=f"go mod prep failed: {_format_cmd_error(prep_res)}",
         )
 
     gocache = tmp_dir / "wails-gocache"
@@ -827,7 +854,7 @@ def _bench_wails(
             fid=fid, name=name, framework="wails", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"wails go build failed: {(res.stderr or res.stdout).strip()[:300]}",
+            reason=f"wails go build failed: {_format_cmd_error(res)}",
         )
     _strip_binary(out_bin)
     clean_build_s = round(time.perf_counter() - t0, 3)
@@ -837,7 +864,7 @@ def _bench_wails(
         t1 = time.perf_counter()
         inc_res = _run_cmd(go_build_cmd, cwd=app_dir, env=build_env, timeout=300)
         if inc_res.returncode != 0:
-            raise RuntimeError(f"wails incremental rebuild failed: {(inc_res.stderr or inc_res.stdout).strip()[:300]}")
+            raise RuntimeError(f"wails incremental rebuild failed: {_format_cmd_error(inc_res)}")
         _strip_binary(out_bin)
         incremental_rebuild_s = round(time.perf_counter() - t1, 3)
 
@@ -930,7 +957,7 @@ def _bench_electron(
                 fid=fid, name=name, framework="electron", version=None,
                 core_language=core_language, webview_engine=webview_engine,
                 build_command=build_cmd_str,
-                reason=f"npm install electron failed: {(npm_res.stderr or npm_res.stdout).strip()[:300]}",
+                reason=f"npm install electron failed: {_format_cmd_error(npm_res)}",
             )
         clean_build_s = round(t_s, 3)
 
@@ -1038,7 +1065,7 @@ def _bench_neutralinojs(
     core_language = "C++"
     webview_engine = "OS system webview (WebKitGTK)"
     app_dir = apps_dir / "neutralinojs"
-    version = bench._probe_cmd_version(["neu", "--version"])
+    version = _probe_neu_version()
     build_cmd_str = "neu update && neu build"
 
     if not shutil.which("neu"):
@@ -1054,7 +1081,7 @@ def _bench_neutralinojs(
             fid=fid, name=name, framework="neutralinojs", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"neu update failed: {(upd_res.stderr or upd_res.stdout).strip()[:300]}",
+            reason=f"neu update failed: {_format_cmd_error(upd_res)}",
         )
 
     build_s, build_res = _timed_cmd(["neu", "build"], cwd=app_dir, env=env, timeout=300)
@@ -1063,7 +1090,7 @@ def _bench_neutralinojs(
             fid=fid, name=name, framework="neutralinojs", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
-            reason=f"neu build failed: {(build_res.stderr or build_res.stdout).strip()[:300]}",
+            reason=f"neu build failed: {_format_cmd_error(build_res)}",
         )
     clean_build_s = round(build_s, 3)
 
