@@ -26,7 +26,7 @@ jobs:
 
       - name: Syntax & unit tests
         run: |
-          python3 -m py_compile bench.py run_competitors.py generate_report.py tests/test_bench.py
+          python3 -m py_compile bench.py run_competitors.py run_head_to_head.py generate_report.py tests/test_bench.py tests/test_head_to_head.py
           python3 -m unittest discover -s tests -v
           python3 generate_report.py --check
           bash -n run-ipc-bench.sh
@@ -77,14 +77,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
-          ref: v0.15.0
+          ref: v0.16.2
           path: vulpi
           persist-credentials: false
 
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
+          version: 4446856e74ef128041009d756a0edbf8967a7130
 
       - name: Install Linux GTK3 and WebKitGTK 4.1 dependencies
         run: |

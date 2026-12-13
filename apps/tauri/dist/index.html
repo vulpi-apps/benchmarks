@@ -7,5 +7,36 @@
 <body>
   <h1>Benchmark</h1>
   <p id="status">ready</p>
+  <script>
+    window.addEventListener("load", async () => {
+      const invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+      if (!invoke) return;
+      const statusEl = document.getElementById("status");
+      try {
+        const cfg = await invoke("bench_config");
+        if (!cfg) return;
+        const [batches, batchSize, warmup] = cfg;
+        for (let i = 0; i < warmup; i++) {
+          const r = await invoke("ping");
+          if (r !== "pong") throw new Error("warmup mismatch: " + r);
+        }
+        for (let b = 0; b < batches; b++) {
+          await invoke("bench_batch_start");
+          for (let i = 0; i < batchSize; i++) {
+            const r = await invoke("ping");
+            if (r !== "pong") throw new Error("reply mismatch: " + r);
+          }
+          await invoke("bench_batch_end");
+        }
+        statusEl.textContent = "done";
+        await invoke("bench_done", { status: "ok" });
+      } catch (err) {
+        statusEl.textContent = "error: " + String(err);
+        try {
+          await invoke("bench_done", { status: "error:" + String(err) });
+        } catch (_) {}
+      }
+    });
+  </script>
 </body>
 </html>
