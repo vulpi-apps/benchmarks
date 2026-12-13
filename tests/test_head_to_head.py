@@ -73,6 +73,18 @@ class HeadToHeadHelperTests(unittest.TestCase):
             )
             self.assertEqual(h2h._parse_tauri_version(tdir), "2.5.1")
 
+    def test_tauri_build_rs_uses_tauri_build_crate(self):
+        build_rs = (REPO_DIR / "apps" / "tauri" / "build.rs").read_text(encoding="utf-8")
+        self.assertIn("tauri_build::build()", build_rs)
+
+    def test_probe_neu_version_skips_ascii_art(self):
+        ascii_art = "_   _            _             _ _             _\nneu CLI: v11.3.1\n"
+        fake_res = mock.Mock(stdout=ascii_art, stderr="", returncode=0)
+        with mock.patch.object(h2h.shutil, "which", return_value="/usr/bin/neu"), mock.patch.object(
+            h2h, "_run_cmd", return_value=fake_res
+        ):
+            self.assertEqual(h2h._probe_neu_version(), "neu CLI: v11.3.1")
+
 
 class SettledGuiTreeTests(unittest.TestCase):
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux /proc test")
