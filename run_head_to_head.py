@@ -6,6 +6,7 @@ Wails v2, Electron, and Neutralinojs on the exact same host:
   - Clean release build time (`clean_build_s`)
   - Incremental rebuild time after a 1-line comment edit (`incremental_rebuild_s`)
   - Stripped binary and shippable distribution sizes (`binary_size_bytes`, `distribution_size_bytes`)
+  - Real dev workspace disk usage after clean release build (`dev_workspace_bytes`, `dev_breakdown_bytes`)
   - Live GUI process-tree PSS/RSS after settling 3s (`live_webview_tree_pss_kib`, `live_webview_tree_rss_kib`, `process_count`)
   - Live WebView end-to-end IPC RTT (`e2e_ipc_rtt_p50_us`, `e2e_ipc_rtt_p95_us`, `e2e_ipc_ops_per_sec`)
 
@@ -116,13 +117,84 @@ def _touched_comment(source_file: Path, comment_line: str) -> Iterator[None]:
 
 
 def _dir_size_bytes(path: Path) -> int:
+    if not path.exists() or path.is_symlink():
+        return 0
     if path.is_file():
         return path.stat().st_size
     total = 0
-    for item in path.rglob("*"):
-        if item.is_file() and not item.is_symlink():
-            total += item.stat().st_size
+    stack = [path]
+    while stack:
+        cur = stack.pop()
+        try:
+            with os.scandir(cur) as it:
+                for entry in it:
+                    if entry.name == ".git" or entry.is_symlink():
+                        continue
+                    if entry.is_dir(follow_symlinks=False):
+                        stack.append(Path(entry.path))
+                    elif entry.is_file(follow_symlinks=False):
+                        total += entry.stat(follow_symlinks=False).st_size
+        except OSError:
+            continue
     return total
+
+
+def measure_workspace_disk_usage(
+    workspace_dir: Path,
+    *,
+    build_subdirs: tuple[str, ...] = ("target",),
+    cache_dirs: list[Path] | None = None,
+    extra_build_files: list[Path] | None = None,
+) -> dict[str, Any]:
+    """Measure real dev workspace bytes after clean release build (excluding .git and symlinks)."""
+    target_or_build_cache = 0
+    node_modules = 0
+    sources_and_assets = 0
+
+    build_set = set(build_subdirs)
+    if workspace_dir.exists() and not workspace_dir.is_symlink():
+        stack: list[tuple[Path, str]] = [(workspace_dir, "sources")]
+        while stack:
+            cur, bucket = stack.pop()
+            try:
+                with os.scandir(cur) as it:
+                    for entry in it:
+                        if entry.name == ".git" or entry.is_symlink():
+                            continue
+                        if entry.is_dir(follow_symlinks=False):
+                            next_bucket = bucket
+                            if bucket == "sources":
+                                if entry.name == "node_modules":
+                                    next_bucket = "node_modules"
+                                elif entry.name in build_set:
+                                    next_bucket = "build"
+                            stack.append((Path(entry.path), next_bucket))
+                        elif entry.is_file(follow_symlinks=False):
+                            sz = entry.stat(follow_symlinks=False).st_size
+                            if bucket == "build":
+                                target_or_build_cache += sz
+                            elif bucket == "node_modules":
+                                node_modules += sz
+                            else:
+                                sources_and_assets += sz
+            except OSError:
+                continue
+
+    for cdir in cache_dirs or []:
+        target_or_build_cache += _dir_size_bytes(cdir)
+    for bfile in extra_build_files or []:
+        if bfile.exists() and not bfile.is_symlink() and bfile.is_file():
+            target_or_build_cache += bfile.stat().st_size
+
+    total = target_or_build_cache + node_modules + sources_and_assets
+    return {
+        "dev_workspace_bytes": total,
+        "dev_breakdown_bytes": {
+            "target_or_build_cache": target_or_build_cache,
+            "node_modules": node_modules,
+            "sources_and_assets": sources_and_assets,
+        },
+    }
 
 
 def _git_describe(repo: Path | None) -> str | None:
@@ -469,6 +541,8 @@ def _skipped_entry(
     clean_build_s: float | None = None,
     binary_size_bytes: int | None = None,
     distribution_size_bytes: int | None = None,
+    dev_workspace_bytes: int | None = None,
+    dev_breakdown_bytes: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     return {
         "id": fid,
@@ -484,6 +558,8 @@ def _skipped_entry(
         "incremental_rebuild_s": None,
         "binary_size_bytes": binary_size_bytes,
         "distribution_size_bytes": distribution_size_bytes,
+        "dev_workspace_bytes": dev_workspace_bytes,
+        "dev_breakdown_bytes": dev_breakdown_bytes,
         "live_webview_tree_pss_kib": None,
         "live_webview_tree_rss_kib": None,
         "process_count": None,
@@ -495,6 +571,84 @@ def _skipped_entry(
     }
 
 
+def _stage_vulpi_minimal_workspace(
+    examples_dir: Path,
+    vulpi_dir: Path,
+    tmp_dir: Path,
+) -> tuple[Path, Path, Path, Path]:
+    """Create an isolated Vulpi project workspace for examples/minimal with v.mod and caches."""
+    vulpi_ws = tmp_dir / "vulpi-minimal-ws"
+    if vulpi_ws.exists():
+        shutil.rmtree(vulpi_ws)
+    vulpi_ws.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(examples_dir / "minimal" / "main.v", vulpi_ws / "main.v")
+    (vulpi_ws / "v.mod").write_text(
+        "Module {\n"
+        "\tname: 'vulpi_minimal'\n"
+        "\tdescription: 'Minimal Vulpi benchmark target'\n"
+        "\tversion: '0.16.3'\n"
+        "\tlicense: 'MIT'\n"
+        "\tdependencies: []\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    vmodules_dir = tmp_dir / "vulpi-vmodules"
+    vmodules_dir.mkdir(parents=True, exist_ok=True)
+    vulpi_link = vmodules_dir / "vulpi"
+    if vulpi_link.is_symlink() or vulpi_link.exists():
+        vulpi_link.unlink()
+    vulpi_link.symlink_to(vulpi_dir)
+
+    vtmp_dir = tmp_dir / "vulpi-vtmp"
+    vcache_dir = tmp_dir / "vulpi-vcache"
+    vtmp_dir.mkdir(parents=True, exist_ok=True)
+    vcache_dir.mkdir(parents=True, exist_ok=True)
+    return vulpi_ws, vmodules_dir, vtmp_dir, vcache_dir
+
+
+def _resolve_vulpi_cli(
+    vulpi_dir: Path,
+    tmp_dir: Path,
+    env: dict[str, str],
+    vulpi_bin: Path | None = None,
+) -> str:
+    """Return path to the vulpi CLI binary, compiling ./cmd/vulpi into tmp_dir if needed."""
+    if vulpi_bin is not None:
+        resolved = vulpi_bin.resolve()
+        if resolved.is_file():
+            return str(resolved)
+        raise RuntimeError(f"--vulpi-bin not found at {vulpi_bin}")
+
+    on_path = shutil.which("vulpi")
+    if on_path:
+        return on_path
+
+    cli_out = tmp_dir / "vulpi-cli"
+    if not cli_out.is_file():
+        build_env = env.copy()
+        build_env.setdefault("VJOBS", "1")
+        res = _run_cmd(
+            [
+                "v",
+                "-no-parallel",
+                "-cc",
+                "gcc",
+                "-prod",
+                "-path",
+                f"{vulpi_dir.parent}|@vlib|@vmodules",
+                "-o",
+                str(cli_out),
+                str(vulpi_dir / "cmd" / "vulpi"),
+            ],
+            env=build_env,
+            timeout=300,
+        )
+        if res.returncode != 0 or not cli_out.is_file():
+            raise RuntimeError(f"failed to compile vulpi CLI: {_format_cmd_error(res)}")
+    return str(cli_out)
+
+
 def _bench_vulpi(
     *,
     vulpi_dir: Path | None,
@@ -503,6 +657,7 @@ def _bench_vulpi(
     env: dict[str, str],
     rss_runs: int,
     settle_ms: int,
+    vulpi_bin: Path | None = None,
 ) -> dict[str, Any]:
     fid = "vulpi"
     name = "Vulpi (examples/minimal)"
@@ -529,51 +684,46 @@ def _bench_vulpi(
             reason="vulpi-apps/examples checkout not found (set EXAMPLES_DIR or clone ../examples)",
         )
 
-    minimal_dir = examples_dir / "minimal"
-    main_v = minimal_dir / "main.v"
-    out_bin = tmp_dir / "vulpi-minimal"
-    build_cmd = [
-        "v",
-        "-no-parallel",
-        "-cc",
-        "gcc",
-        "-prod",
-        "-cflags",
-        "-Os -ffunction-sections -fdata-sections -fno-lto",
-        "-ldflags",
-        "-Wl,--gc-sections",
-        "-path",
-        f"{vulpi_dir.parent}|@vlib|@vmodules",
-        "-o",
-        str(out_bin),
-        str(minimal_dir),
-    ]
+    vulpi_ws, vmodules_dir, vtmp_dir, vcache_dir = _stage_vulpi_minimal_workspace(
+        examples_dir, vulpi_dir, tmp_dir
+    )
+    vulpi_cli = _resolve_vulpi_cli(vulpi_dir, tmp_dir, env, vulpi_bin=vulpi_bin)
+    main_v = vulpi_ws / "main.v"
+    out_bin = vulpi_ws / "target" / "release" / "vulpi_minimal"
+    build_cmd = [vulpi_cli, "build", "--profile", "release", "."]
     build_cmd_str = (
-        'v -no-parallel -cc gcc -prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" '
-        '-ldflags "-Wl,--gc-sections" examples/minimal && strip --strip-all'
+        'vulpi build --profile release (v -prod -cflags "-Os -ffunction-sections '
+        '-fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections" && strip --strip-all)'
     )
 
     build_env = env.copy()
     build_env.setdefault("VJOBS", "1")
+    build_env["VMODULES"] = str(vmodules_dir)
+    build_env["VTMP"] = str(vtmp_dir)
+    build_env["VCACHE"] = str(vcache_dir)
 
     t0 = time.perf_counter()
-    res = _run_cmd(build_cmd, env=build_env, timeout=300)
-    if res.returncode != 0:
+    res = _run_cmd(build_cmd, cwd=vulpi_ws, env=build_env, timeout=300)
+    if res.returncode != 0 or not out_bin.is_file():
         return _skipped_entry(
             fid=fid, name=name, framework="vulpi", version=version,
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str,
             reason=f"vulpi clean build failed: {_format_cmd_error(res)}",
         )
-    _strip_binary(out_bin)
     clean_build_s = round(time.perf_counter() - t0, 3)
+
+    disk = measure_workspace_disk_usage(
+        vulpi_ws,
+        cache_dirs=[vtmp_dir, vcache_dir],
+        build_subdirs=("target",),
+    )
 
     with _touched_comment(main_v, "// bench incremental rebuild touch"):
         t1 = time.perf_counter()
-        inc_res = _run_cmd(build_cmd, env=build_env, timeout=300)
-        if inc_res.returncode != 0:
+        inc_res = _run_cmd(build_cmd, cwd=vulpi_ws, env=build_env, timeout=300)
+        if inc_res.returncode != 0 or not out_bin.is_file():
             raise RuntimeError(f"vulpi incremental rebuild failed: {_format_cmd_error(inc_res)}")
-        _strip_binary(out_bin)
         incremental_rebuild_s = round(time.perf_counter() - t1, 3)
 
     bin_size = out_bin.stat().st_size
@@ -584,6 +734,8 @@ def _bench_vulpi(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason="display unavailable (DISPLAY/WAYLAND_DISPLAY unset)",
         )
 
@@ -596,6 +748,8 @@ def _bench_vulpi(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason=mem.get("reason", "GUI memory measurement failed"),
         )
 
@@ -654,6 +808,8 @@ def _bench_vulpi(
         "incremental_rebuild_s": incremental_rebuild_s,
         "binary_size_bytes": bin_size,
         "distribution_size_bytes": bin_size,
+        "dev_workspace_bytes": disk["dev_workspace_bytes"],
+        "dev_breakdown_bytes": disk["dev_breakdown_bytes"],
         "live_webview_tree_pss_kib": mem["live_webview_tree_pss_kib"],
         "live_webview_tree_rss_kib": mem["live_webview_tree_rss_kib"],
         "process_count": mem["process_count"],
@@ -711,6 +867,8 @@ def _bench_tauri(
         )
     clean_build_s = round(clean_s, 3)
 
+    disk = measure_workspace_disk_usage(app_dir, build_subdirs=("target",))
+
     main_rs = app_dir / "src" / "main.rs"
     with _touched_comment(main_rs, "// bench incremental rebuild touch"):
         inc_s, inc_res = _timed_cmd(["cargo", "build", "--release"], cwd=app_dir, env=env, timeout=300)
@@ -727,6 +885,8 @@ def _bench_tauri(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason="display unavailable (DISPLAY/WAYLAND_DISPLAY unset)",
         )
 
@@ -739,6 +899,8 @@ def _bench_tauri(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason=mem.get("reason", "GUI memory measurement failed"),
         )
 
@@ -785,6 +947,8 @@ def _bench_tauri(
         "incremental_rebuild_s": incremental_rebuild_s,
         "binary_size_bytes": bin_size,
         "distribution_size_bytes": bin_size,
+        "dev_workspace_bytes": disk["dev_workspace_bytes"],
+        "dev_breakdown_bytes": disk["dev_breakdown_bytes"],
         "live_webview_tree_pss_kib": mem["live_webview_tree_pss_kib"],
         "live_webview_tree_rss_kib": mem["live_webview_tree_rss_kib"],
         "process_count": mem["process_count"],
@@ -860,6 +1024,13 @@ def _bench_wails(
     _strip_binary(out_bin)
     clean_build_s = round(time.perf_counter() - t0, 3)
 
+    disk = measure_workspace_disk_usage(
+        app_dir,
+        build_subdirs=("build",),
+        cache_dirs=[gocache],
+        extra_build_files=[out_bin],
+    )
+
     main_go = app_dir / "main.go"
     with _touched_comment(main_go, "// bench incremental rebuild touch"):
         t1 = time.perf_counter()
@@ -877,6 +1048,8 @@ def _bench_wails(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason="display unavailable (DISPLAY/WAYLAND_DISPLAY unset)",
         )
 
@@ -889,6 +1062,8 @@ def _bench_wails(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=bin_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason=mem.get("reason", "GUI memory measurement failed"),
         )
 
@@ -906,6 +1081,8 @@ def _bench_wails(
         "incremental_rebuild_s": incremental_rebuild_s,
         "binary_size_bytes": bin_size,
         "distribution_size_bytes": bin_size,
+        "dev_workspace_bytes": disk["dev_workspace_bytes"],
+        "dev_breakdown_bytes": disk["dev_breakdown_bytes"],
         "live_webview_tree_pss_kib": mem["live_webview_tree_pss_kib"],
         "live_webview_tree_rss_kib": mem["live_webview_tree_rss_kib"],
         "process_count": mem["process_count"],
@@ -970,6 +1147,7 @@ def _bench_electron(
         if (app_dir / fname).exists()
     )
     dist_size = _dir_size_bytes(app_dir / "node_modules" / "electron" / "dist") + app_files_size
+    disk = measure_workspace_disk_usage(app_dir, build_subdirs=())
 
     if not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):
         return _skipped_entry(
@@ -977,6 +1155,8 @@ def _bench_electron(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=dist_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason="display unavailable (DISPLAY/WAYLAND_DISPLAY unset)",
         )
 
@@ -995,6 +1175,8 @@ def _bench_electron(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=dist_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason=mem.get("reason", "GUI memory measurement failed"),
         )
 
@@ -1042,6 +1224,8 @@ def _bench_electron(
         "incremental_rebuild_s": None,
         "binary_size_bytes": bin_size,
         "distribution_size_bytes": dist_size,
+        "dev_workspace_bytes": disk["dev_workspace_bytes"],
+        "dev_breakdown_bytes": disk["dev_breakdown_bytes"],
         "live_webview_tree_pss_kib": mem["live_webview_tree_pss_kib"],
         "live_webview_tree_rss_kib": mem["live_webview_tree_rss_kib"],
         "process_count": mem["process_count"],
@@ -1076,6 +1260,11 @@ def _bench_neutralinojs(
             build_command=build_cmd_str, reason="missing toolchain: neu",
         )
 
+    for stale_dir in ("bin", "dist", ".storage", ".tmp"):
+        stale_path = app_dir / stale_dir
+        if stale_path.exists():
+            shutil.rmtree(stale_path)
+
     upd_res = _run_cmd(["neu", "update"], cwd=app_dir, env=env, timeout=300)
     if upd_res.returncode != 0:
         return _skipped_entry(
@@ -1107,6 +1296,9 @@ def _bench_neutralinojs(
 
     bin_size = bin_path.stat().st_size
     dist_size = _dir_size_bytes(dist_dir)
+    disk = measure_workspace_disk_usage(
+        app_dir, build_subdirs=("bin", "dist", ".storage", ".tmp")
+    )
 
     # Check shared library compatibility (Ubuntu 24.04 lacks libwebkit2gtk-4.0.so.37).
     ldd_bin = shutil.which("ldd")
@@ -1123,6 +1315,8 @@ def _bench_neutralinojs(
                 core_language=core_language, webview_engine=webview_engine,
                 build_command=build_cmd_str, clean_build_s=clean_build_s,
                 binary_size_bytes=bin_size, distribution_size_bytes=dist_size,
+                dev_workspace_bytes=disk["dev_workspace_bytes"],
+                dev_breakdown_bytes=disk["dev_breakdown_bytes"],
                 reason=f"incompatible with host shared libraries on ubuntu-24.04: {'; '.join(missing_libs)}",
             )
 
@@ -1132,6 +1326,8 @@ def _bench_neutralinojs(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=dist_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason="display unavailable (DISPLAY/WAYLAND_DISPLAY unset)",
         )
 
@@ -1144,6 +1340,8 @@ def _bench_neutralinojs(
             core_language=core_language, webview_engine=webview_engine,
             build_command=build_cmd_str, clean_build_s=clean_build_s,
             binary_size_bytes=bin_size, distribution_size_bytes=dist_size,
+            dev_workspace_bytes=disk["dev_workspace_bytes"],
+            dev_breakdown_bytes=disk["dev_breakdown_bytes"],
             reason=mem.get("reason", "Neutralinojs GUI failed to run on host"),
         )
 
@@ -1161,6 +1359,8 @@ def _bench_neutralinojs(
         "incremental_rebuild_s": None,
         "binary_size_bytes": bin_size,
         "distribution_size_bytes": dist_size,
+        "dev_workspace_bytes": disk["dev_workspace_bytes"],
+        "dev_breakdown_bytes": disk["dev_breakdown_bytes"],
         "live_webview_tree_pss_kib": mem["live_webview_tree_pss_kib"],
         "live_webview_tree_rss_kib": mem["live_webview_tree_rss_kib"],
         "process_count": mem["process_count"],
@@ -1181,6 +1381,7 @@ def run_head_to_head(
     frameworks: list[str] | None = None,
     vulpi_dir: Path | None = None,
     examples_dir: Path | None = None,
+    vulpi_bin: Path | None = None,
     apps_dir: Path = APPS_DIR,
     rss_runs: int = 3,
     settle_ms: int = 3000,
@@ -1216,6 +1417,7 @@ def run_head_to_head(
                     env=disp_env,
                     rss_runs=rss_runs,
                     settle_ms=settle_ms,
+                    vulpi_bin=vulpi_bin,
                 )
             elif fid == "tauri":
                 entry = _bench_tauri(
@@ -1265,10 +1467,11 @@ def run_head_to_head(
         "frameworks": results,
         "methodology_notes": [
             "All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.",
-            "Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) compiled with `-prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\"` + `strip --strip-all`.",
+            "Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\"` + `strip --strip-all`).",
             "Tauri v2 uses its official recommended size-optimized release profile (`opt-level = \"s\"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = \"abort\"`).",
             "Wails v2 uses `-tags \"desktop,production,webkit2_41\" -ldflags \"-s -w\"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.",
             "Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.",
+            "Real dev workspace disk usage (`dev_workspace_bytes` and `dev_breakdown_bytes`) is measured immediately after clean release build (excluding `.git` and symlinks): Vulpi sums `target/`, isolated `VTMP`/`VCACHE`, and `main.v`+`v.mod`; Tauri sums `apps/tauri/target/` and Rust/HTML sources; Wails sums isolated `GOCACHE` + output binary and Go/frontend sources; Electron sums `apps/electron/node_modules/` and JS/HTML sources; Neutralinojs sums `apps/neutralinojs/{bin,dist,.storage,.tmp}/` and app resources.",
             "Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS summed across the full descendant process tree after the window remains open and settled for 3 seconds (excluding `Xvfb` itself).",
             "Any framework whose toolchain, build, or OS shared library dependency is unavailable on the runner is recorded honestly as `skipped` with its exact error.",
         ],
@@ -1306,8 +1509,8 @@ def render_head_to_head_markdown(report: dict[str, Any]) -> str:
         [
             f"- **Versions:** Vulpi `{vers.get('vulpi') or 'n/a'}` · V `{vers.get('v') or 'n/a'}` · Rust `{vers.get('rustc') or 'n/a'}` (Tauri `{vers.get('tauri') or 'n/a'}`) · Go `{vers.get('go') or 'n/a'}` (Wails `{vers.get('wails') or 'n/a'}`) · Node `{vers.get('node') or 'n/a'}` (Electron `{vers.get('electron') or 'n/a'}`) · Neutralinojs CLI `{vers.get('neutralinojs_cli') or 'n/a'}`",
             "",
-            "| Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |",
-            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for fw in report.get("frameworks", []):
@@ -1321,9 +1524,29 @@ def render_head_to_head_markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"| `{fw['name']}` | `{fw['status']}` | {clean_s} | {inc_s} | "
             f"{_fmt_mib(fw.get('binary_size_bytes'))} | {_fmt_mib(fw.get('distribution_size_bytes'))} | "
+            f"{_fmt_mib(fw.get('dev_workspace_bytes'))} | "
             f"{_fmt_kib_as_mib(fw.get('live_webview_tree_pss_kib'))} | "
             f"{_fmt_kib_as_mib(fw.get('live_webview_tree_rss_kib'))} | {procs} | {ipc_str} | {ops_str} |"
         )
+
+    if any(fw.get("dev_workspace_bytes") is not None for fw in report.get("frameworks", [])):
+        lines.extend(
+            [
+                "",
+                "## Dev Workspace Disk Usage (After Clean Release Build)",
+                "",
+                "| Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |",
+                "|---|---:|---:|---:|---:|",
+            ]
+        )
+        for fw in report.get("frameworks", []):
+            bd = fw.get("dev_breakdown_bytes") or {}
+            lines.append(
+                f"| `{fw['name']}` | {_fmt_mib(fw.get('dev_workspace_bytes'))} | "
+                f"{_fmt_mib(bd.get('target_or_build_cache'))} | "
+                f"{_fmt_mib(bd.get('node_modules'))} | "
+                f"{_fmt_mib(bd.get('sources_and_assets'))} |"
+            )
 
     skips = [fw for fw in report.get("frameworks", []) if fw.get("status") != "ok"]
     if skips:
@@ -1348,6 +1571,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--vulpi-dir", default=None, help="Path to vulpi checkout (default ../vulpi)")
     ap.add_argument("--examples-dir", default=None, help="Path to examples checkout (default ../examples)")
+    ap.add_argument("--vulpi-bin", default=None, help="Path to prebuilt vulpi CLI binary (default: discover or build)")
     ap.add_argument("--rss-runs", type=int, default=3, help="Settled GUI process-tree measurement runs")
     ap.add_argument("--settle-ms", type=int, default=3000, help="GUI settle window in ms before sampling PSS/RSS")
     ap.add_argument("--reuse-electron", action="store_true", help="Reuse existing apps/electron/node_modules if present")
@@ -1359,6 +1583,7 @@ def main(argv: list[str] | None = None) -> int:
         frameworks=args.frameworks,
         vulpi_dir=Path(args.vulpi_dir) if args.vulpi_dir else None,
         examples_dir=Path(args.examples_dir) if args.examples_dir else None,
+        vulpi_bin=Path(args.vulpi_bin) if args.vulpi_bin else None,
         rss_runs=args.rss_runs,
         settle_ms=args.settle_ms,
         reuse_electron=args.reuse_electron,

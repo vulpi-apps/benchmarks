@@ -18,11 +18,11 @@ jobs:
           path: benchmarks
           persist-credentials: false
 
-      - name: Checkout vulpi v0.16.2
+      - name: Checkout vulpi v0.16.3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
-          ref: v0.16.2
+          ref: v0.16.3
           path: vulpi
           persist-credentials: false
 
@@ -77,6 +77,17 @@ jobs:
       - name: Install Neutralinojs CLI (best-effort)
         run: |
           npm install -g @neutralinojs/neu || echo "neu install failed; runner will mark neutralinojs skipped"
+
+      - name: Build Vulpi v0.16.3 CLI
+        env:
+          VJOBS: "1"
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" ~/.vmodules
+          ln -sfn "$PWD/vulpi" ~/.vmodules/vulpi
+          v -no-parallel -cc gcc -prod -path "$PWD|@vlib|@vmodules" \
+            -o "$RUNNER_TEMP/bin/vulpi" ./vulpi/cmd/vulpi
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/vulpi" --version
 
       - name: Run sequential head-to-head benchmark suite
         env:
