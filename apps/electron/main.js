@@ -14,7 +14,15 @@ function createWindow() {
 		},
 	});
 
-	win.loadFile(path.join(__dirname, "index.html"));
+	const iters = Number(process.env.BENCH_IPC_ITERS || "0");
+	const warmup = Number(process.env.BENCH_IPC_WARMUP || "100");
+	if (iters > 0) {
+		win.loadFile(path.join(__dirname, "index.html"), {
+			search: `iters=${iters}&warmup=${warmup}`,
+		});
+	} else {
+		win.loadFile(path.join(__dirname, "index.html"));
+	}
 
 	if (process.env.BENCH_AUTO_EXIT === "1") {
 		win.webContents.once("did-finish-load", () => {

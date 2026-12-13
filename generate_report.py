@@ -16,9 +16,11 @@ from pathlib import Path
 from typing import Any
 
 import bench
+import run_head_to_head as h2h
 
 REPO_DIR = Path(__file__).resolve().parent
 SCHEMA_VERSION = bench.SCHEMA_VERSION
+DEFAULT_HEAD_TO_HEAD_JSON = REPO_DIR / "results" / "head_to_head.json"
 
 
 def _git_short_rev(repo: Path) -> str | None:
@@ -163,8 +165,11 @@ def build_latest_report(
     }
 
 
-def render_benchmarks_markdown(report: dict[str, Any]) -> str:
-    """Render `BENCHMARKS.md` deterministically from `results/latest.json`."""
+def render_benchmarks_markdown(
+    report: dict[str, Any],
+    head_to_head: dict[str, Any] | None = None,
+) -> str:
+    """Render `BENCHMARKS.md` deterministically from `results/latest.json` (and `results/head_to_head.json` when present)."""
     env = report["environment"]
     disp = env.get("display", {})
     lines = [
@@ -344,6 +349,19 @@ def render_benchmarks_markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"| `{fw['id']}` | `{fw['status']}` | {note} |"
         )
+
+    h2h_data = head_to_head
+    if h2h_data is None and DEFAULT_HEAD_TO_HEAD_JSON.exists():
+        h2h_data = _load_json(DEFAULT_HEAD_TO_HEAD_JSON)
+    if h2h_data is not None:
+        h2h_md = h2h.render_head_to_head_markdown(h2h_data).splitlines()
+        if h2h_md and h2h_md[0].startswith("# "):
+            h2h_md[0] = "## " + h2h_md[0][2:]
+        demoted = [
+            "### " + line[3:] if line.startswith("## ") else line
+            for line in h2h_md
+        ]
+        lines.extend(["", *demoted])
 
     lines.extend(["", "## Methodology Notes", ""])
     for note in report.get("methodology_notes", []):
