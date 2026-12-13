@@ -31,6 +31,7 @@ jobs:
           python3 generate_report.py --check
           bash -n run-ipc-bench.sh
           bash -n run-e2e-ipc-bench.sh
+          bash -n run-binary-ipc-bench.sh
 
       - name: Bench.py schema v3 smoke test
         run: |
@@ -76,7 +77,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
-          ref: v0.14.0
+          ref: v0.15.0
           path: vulpi
           persist-credentials: false
 
@@ -143,6 +144,23 @@ jobs:
           assert d["schema_version"] == "3.0.0"
           assert d["iterations"] == 50
           assert d["rtt_us"]["p50_us"] > 0
+          '
+
+      - name: Run binary-ipc-bench and 1 GiB streaming smoke
+        env:
+          CI: "true"
+          OUTPUT: /tmp/vulpi-binary-ipc-smoke.json
+        run: |
+          bash -n benchmarks/run-binary-ipc-bench.sh
+          ./benchmarks/run-binary-ipc-bench.sh
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/vulpi-binary-ipc-smoke.json").read_text())
+          assert d["schema_version"] == "3.0.0"
+          assert [p["label"] for p in d["payload_comparison"]] == ["4KiB", "64KiB", "1MiB", "16MiB"]
+          assert d["large_asset_streaming"]["fixture_size_bytes"] == 1073741824
+          assert d["large_asset_streaming"]["rss_hwm_kb"] < 262144
           '
 
   ci-gate:

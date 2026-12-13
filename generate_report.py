@@ -87,6 +87,7 @@ def build_latest_report(
     webview_runs: list[dict[str, Any]],
     ipc_in_process: dict[str, Any],
     ipc_e2e_webview: dict[str, Any],
+    ipc_binary_and_streaming: dict[str, Any],
     competitor_probe: dict[str, Any],
 ) -> dict[str, Any]:
     """Build schema v3.0.0 consolidated report from measured JSON records."""
@@ -117,7 +118,7 @@ def build_latest_report(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": env["timestamp_utc"],
-        "vulpi_version": _git_tag_exact(vulpi_dir) or "v0.14.0",
+        "vulpi_version": _git_tag_exact(vulpi_dir) or "v0.15.0",
         "vulpi_commit": _git_short_rev(vulpi_dir),
         "examples_commit": _git_short_rev(examples_dir),
         "ci_pinned_v_sha": "60dc7622e6bc12996707172281b0e2dc8ee8445a",
@@ -146,14 +147,17 @@ def build_latest_report(
             ],
             "ipc_in_process": ipc_in_process,
             "ipc_e2e_webview": ipc_e2e_webview,
+            "ipc_binary_and_streaming": ipc_binary_and_streaming,
         },
         "competitors": competitors,
         "methodology_notes": [
             "All measurements collected sequentially on a single workstation with zero concurrent V builds or benchmark contention.",
             "Compilations ran serialized under `flock` + 2 GiB memory limit (`-no-parallel -cc gcc -prod -cflags -fno-lto`); compilation time is excluded from runtime metrics.",
             "Webview memory uses real Linux `/proc/<pid>/smaps_rollup` PSS summed across the full descendant process tree (app + WebKitWebProcess + WebKitNetworkProcess).",
-            "Binaries importing `vulpi.runtime` dynamically link GTK 3 / WebKitGTK 4.1 (`libwebkit2gtk-4.1.so.0`), which adds ~43-170 ms dynamic loader / constructor overhead even in `--smoke` runs compared to `vulpi` CLI (~1.06 ms).",
+            "Binaries importing `vulpi.runtime` dynamically link GTK 3 / WebKitGTK 4.1 (`libwebkit2gtk-4.1.so.0`), which adds dynamic loader / constructor overhead even in `--smoke` runs compared to `vulpi` CLI.",
             "E2E webview IPC RTT measures live WebKitGTK 4.1 `window.__vulpi__.invoke` -> `vulpi.ipc.Router` -> Promise resolve in 50 batches of 100 sequential calls with V monotonic nanosecond timing (avoiding WebKitGTK's 1 ms `performance.now()` timer clamping).",
+            "Binary IPC compares `ipc.BinaryStore` (`vulpi://ipc-bin/<id>` raw `[]u8`) against JSON+base64 (`BinaryEnvelope`) across 4 KiB, 64 KiB, 1 MiB, and 16 MiB payloads.",
+            "Large asset streaming registers a 1 GiB (1,073,741,824 B) sparse disk fixture via `ProtocolRegistry.register_file_asset` and reads 256 x 256 KiB `206 Partial Content` Range slices across the full 1 GiB span while tracking `/proc/self/status` `VmRSS`/`VmHWM`.",
             "Unavailable competitor runtimes (`electron`, `tauri`, `wails`, `neutralinojs`) are marked `skipped` with explicit reasons; zero competitor figures are fabricated or imported.",
         ],
     }
@@ -279,6 +283,48 @@ def render_benchmarks_markdown(report: dict[str, Any]) -> str:
             f"| max | {rtt['max_us']:.3f} |",
             f"| mean | {rtt['mean_us']:.3f} |",
             f"| stdev | {rtt['stdev_us']:.3f} |",
+        ]
+    )
+
+    bin_stream = report["benchmarks"].get("ipc_binary_and_streaming")
+    if bin_stream:
+        lines.extend(
+            [
+                "",
+                "### Binary IPC (`ipc.BinaryStore` `vulpi://ipc-bin/` vs JSON+Base64)",
+                "",
+                "| Payload | `BinaryStore` mean (µs) | `BinaryStore` (MiB/s) | JSON+Base64 mean (µs) | JSON+Base64 (MiB/s) | Wire Size (`BinaryStore` vs JSON+B64) | Speedup |",
+                "|---|---:|---:|---:|---:|---|---:|",
+            ]
+        )
+        for row in bin_stream.get("payload_comparison", []):
+            bs = row["binary_store"]
+            jb = row["json_base64"]
+            lines.append(
+                f"| `{row['label']}` | {bs['mean_us']:.3f} | {bs['throughput_mib_s']:.2f} | "
+                f"{jb['mean_us']:.3f} | {jb['throughput_mib_s']:.2f} | "
+                f"{bs['wire_bytes']:,} B vs {jb['wire_bytes']:,} B | **{row['speedup_binary_store_over_json_base64']:.2f}x** |"
+            )
+
+        ls = bin_stream.get("large_asset_streaming", {})
+        if ls:
+            lines.extend(
+                [
+                    "",
+                    "### Disk-Backed `206 Range` Asset Streaming (`1 GiB` Fixture)",
+                    "",
+                    "| Metric | Measured Value |",
+                    "|---|---:|",
+                    f"| Fixture size | {ls['fixture_size_bytes']:,} B ({ls['fixture_size_gib']:.1f} GiB) |",
+                    f"| Chunks streamed | {ls['chunks_streamed']} × {ls['chunk_size_bytes'] // 1024} KiB ({ls['bytes_streamed'] // (1024 * 1024)} MiB across full 1 GiB span) |",
+                    f"| Elapsed / Throughput | {ls['elapsed_ms']:.3f} ms · **{ls['throughput_mib_s']:.2f} MiB/s** |",
+                    f"| RSS before -> after | {ls['rss_before_kb']:,} KiB -> {ls['rss_after_kb']:,} KiB (delta +{ls['rss_delta_kb']:,} KiB) |",
+                    f"| Peak process RSS (`VmHWM`) | {ls['rss_hwm_kb']:,} KiB ({ls['rss_hwm_kb'] / 1024.0:.2f} MiB) |",
+                ]
+            )
+
+    lines.extend(
+        [
             "",
             "## Competitor Probe Status (Same Host)",
             "",
@@ -336,26 +382,26 @@ def main(argv: list[str] | None = None) -> int:
     artifacts = [
         _artifact_pair(
             "vulpi-cli",
-            Path("/tmp/vulpi-cli-v0140"),
-            Path("/tmp/vulpi-cli-v0140-stripped"),
+            Path("/tmp/vulpi-cli-v0150"),
+            Path("/tmp/vulpi-cli-v0150-stripped"),
             "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/cmd/vulpi",
         ),
         _artifact_pair(
             "vulpi-headless-minimal",
-            Path("/tmp/vulpi-headless-minimal-v0140"),
-            Path("/tmp/vulpi-headless-minimal-v0140-stripped"),
+            Path("/tmp/vulpi-headless-minimal-v0150"),
+            Path("/tmp/vulpi-headless-minimal-v0150-stripped"),
             "v -no-parallel -cc gcc -prod -cflags -fno-lto ./vulpi/examples/minimal",
         ),
         _artifact_pair(
             "examples-minimal",
-            Path("/tmp/vulpi-ex-minimal-v0140"),
-            Path("/tmp/vulpi-ex-minimal-v0140-stripped"),
+            Path("/tmp/vulpi-ex-minimal-v0150"),
+            Path("/tmp/vulpi-ex-minimal-v0150-stripped"),
             "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/minimal",
         ),
         _artifact_pair(
             "examples-desktop-notes-studio",
-            Path("/tmp/vulpi-ex-studio-v0140"),
-            Path("/tmp/vulpi-ex-studio-v0140-stripped"),
+            Path("/tmp/vulpi-ex-studio-v0150"),
+            Path("/tmp/vulpi-ex-studio-v0150-stripped"),
             "v -no-parallel -cc gcc -prod -cflags -fno-lto examples/desktop-notes-studio",
         ),
     ]
@@ -371,6 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     ipc_in = _load_json(Path("/tmp/vulpi-ipc.json"))
     ipc_e2e = _load_json(Path("/tmp/vulpi-e2e-ipc.json"))
+    ipc_bin = _load_json(Path("/tmp/vulpi-binary-ipc.json"))
     comp_probe = _load_json(Path("/tmp/m5-competitors.json"))
 
     report = build_latest_report(
@@ -381,6 +428,7 @@ def main(argv: list[str] | None = None) -> int:
         webview_runs=webview_runs,
         ipc_in_process=ipc_in,
         ipc_e2e_webview=ipc_e2e,
+        ipc_binary_and_streaming=ipc_bin,
         competitor_probe=comp_probe,
     )
     latest_path.parent.mkdir(parents=True, exist_ok=True)

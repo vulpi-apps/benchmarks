@@ -258,13 +258,18 @@ class LatestReportTests(unittest.TestCase):
         data = json.loads(latest_path.read_text(encoding="utf-8"))
         json.dumps(data, allow_nan=False)
         self.assertEqual(data["schema_version"], "3.0.0")
-        self.assertEqual(data["vulpi_version"], "v0.14.0")
+        self.assertEqual(data["vulpi_version"], "v0.15.0")
         self.assertIn("environment", data)
         self.assertIn("artifacts", data)
         self.assertGreaterEqual(len(data["artifacts"]), 3)
         self.assertIn("benchmarks", data)
         self.assertGreaterEqual(len(data["benchmarks"]["webview_process_tree_pss"]), 1)
         self.assertGreater(data["benchmarks"]["ipc_e2e_webview"]["rtt_us"]["p50_us"], 0)
+        bin_stream = data["benchmarks"]["ipc_binary_and_streaming"]
+        labels = [p["label"] for p in bin_stream["payload_comparison"]]
+        self.assertEqual(labels, ["4KiB", "64KiB", "1MiB", "16MiB"])
+        self.assertEqual(bin_stream["large_asset_streaming"]["fixture_size_bytes"], 1073741824)
+        self.assertLess(bin_stream["large_asset_streaming"]["rss_hwm_kb"], 131072)
 
         for fw in data.get("competitors", []):
             if fw["status"] == "skipped":
