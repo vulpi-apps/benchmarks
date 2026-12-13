@@ -116,13 +116,13 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 - **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49145044200
 - **Versions:** Vulpi `v0.16.2` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
-| Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 43.76 | 19.79 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | 285.76 MiB (292,619 KiB) | 452.10 MiB (462,948 KiB) | 3 | 116.4 / 133.6 | 9,020.9 |
-| `Tauri v2` | `ok` | 115.98 | 41.25 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | 284.71 MiB (291,542 KiB) | 444.29 MiB (454,948 KiB) | 3 | 167.5 / 193.2 | 5,933.6 |
-| `Wails v2` | `ok` | 33.79 | 0.56 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 204.09 MiB (208,987 KiB) | 361.57 MiB (370,252 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 4.16 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 259.69 MiB (265,921 KiB) | 566.65 MiB (580,248 KiB) | 6 | 100.0 / 200.0 | 8,071.0 |
-| `Neutralinojs` | `ok` | 0.36 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 275.65 MiB (282,270 KiB) | 439.96 MiB (450,516 KiB) | 3 | n/a | n/a |
+| Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Vulpi (examples/minimal)` | `ok` | 43.76 | 19.79 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | n/a | 285.76 MiB (292,619 KiB) | 452.10 MiB (462,948 KiB) | 3 | 116.4 / 133.6 | 9,020.9 |
+| `Tauri v2` | `ok` | 115.98 | 41.25 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | n/a | 284.71 MiB (291,542 KiB) | 444.29 MiB (454,948 KiB) | 3 | 167.5 / 193.2 | 5,933.6 |
+| `Wails v2` | `ok` | 33.79 | 0.56 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | n/a | 204.09 MiB (208,987 KiB) | 361.57 MiB (370,252 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 4.16 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | n/a | 259.69 MiB (265,921 KiB) | 566.65 MiB (580,248 KiB) | 6 | 100.0 / 200.0 | 8,071.0 |
+| `Neutralinojs` | `ok` | 0.36 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | n/a | 275.65 MiB (282,270 KiB) | 439.96 MiB (450,516 KiB) | 3 | n/a | n/a |
 
 ### Methodology Notes
 
