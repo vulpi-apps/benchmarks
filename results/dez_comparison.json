@@ -1,0 +1,371 @@
+{
+  "schema_version": "3.0.0",
+  "generated_at": "2026-12-14T10:12:58.401198+00:00",
+  "environment": {
+    "timestamp_utc": "2026-12-14T10:12:58.401198+00:00",
+    "hostname": "runnervmdxvd2",
+    "os": "Linux",
+    "os_release": "7.0.0-1020-azure",
+    "kernel": "Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "cpu_count": 4,
+    "ram_total_bytes": 16760320000,
+    "ram_total_mib": 15983.9,
+    "python": "3.12.3",
+    "gnu_time_present": true,
+    "display": {
+      "available": true,
+      "kind": "x11",
+      "display": ":99",
+      "wayland_display": null,
+      "xdg_session_type": null,
+      "xvfb_run_available": true
+    },
+    "toolchains": {
+      "v": "V 0.5.3",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "go": "go version go1.26.11 linux/amd64",
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "electron": null,
+      "wails": null,
+      "neu": null
+    },
+    "build_flags": [],
+    "sample_sizes": {
+      "gui_rss_runs": 3,
+      "gui_settle_ms": 3000,
+      "ipc_warmup": 20,
+      "ipc_iterations": 200
+    },
+    "versions": {
+      "v": "V 0.5.3",
+      "vulpi": "v0.16.9",
+      "vulpi_commit": "0b37240",
+      "dez_tauri_ref": "baseline-tauri-v0.61.0",
+      "dez_tauri_commit": "7e9f4a0",
+      "dez_vulpi_ref": "83f0dab",
+      "dez_vulpi_commit": "83f0dab",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "node": "v24.22.3",
+      "npm": "11.19.1",
+      "tauri_driver": "Error: unused arguments left: [\"--version\"]",
+      "webkit_webdriver": "Usage: WebKitWebDriver options"
+    },
+    "github_actions": {
+      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49262315401",
+      "run_id": "49262315401",
+      "run_number": "1",
+      "workflow": "Dez Real-App Benchmarks (Vulpi vs Tauri v2)",
+      "repository": "vulpi-apps/benchmarks",
+      "ref": "refs/heads/main",
+      "sha": "9f22871e57c27ee6ac8ebec30f40b69c471582b0"
+    }
+  },
+  "targets": [
+    {
+      "id": "dez-tauri",
+      "name": "Dez (Tauri v2 baseline)",
+      "framework": "tauri",
+      "ref": "baseline-tauri-v0.61.0",
+      "commit": "7e9f4a0",
+      "status": "ok",
+      "skip_reason": null,
+      "clean_build_s": 293.533,
+      "incremental_rebuild_s": 92.303,
+      "debug_build_s": 155.34,
+      "raw_binary_size_bytes": 26134896,
+      "binary_size_bytes": 17558080,
+      "bundle_format": "deb",
+      "bundle_size_bytes": 164406144,
+      "bundle_skip_reason": null,
+      "clean_release_dev_workspace_bytes": 2716364038,
+      "clean_release_breakdown": {
+        "rust_target_bytes": 2192665846,
+        "node_modules_bytes": 186322798,
+        "bundled_sidecars_and_resources_bytes": 317229378,
+        "sources_and_dist_bytes": 20146016
+      },
+      "dev_and_release_workspace_bytes": 7667610316,
+      "dev_and_release_breakdown": {
+        "rust_target_bytes": 7143912124,
+        "node_modules_bytes": 186322798,
+        "bundled_sidecars_and_resources_bytes": 317229378,
+        "sources_and_dist_bytes": 20146016
+      },
+      "startup_to_visible_ms": 817.288,
+      "live_webview_tree_pss_kib": 406171,
+      "live_webview_tree_rss_kib": 577052,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 22191,
+          "ppid": 7227,
+          "comm": "dez",
+          "pss_kb": 109429,
+          "rss_kb": 183048,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 42344,
+          "pss_file_kb": 64705,
+          "pss_shmem_kb": 2380
+        },
+        {
+          "pid": 22202,
+          "ppid": 22191,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 20534,
+          "rss_kb": 49444,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 7488,
+          "pss_file_kb": 13046,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 22229,
+          "ppid": 22191,
+          "comm": "WebKitWebProces",
+          "pss_kb": 300889,
+          "rss_kb": 376504,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 195920,
+          "pss_file_kb": 103781,
+          "pss_shmem_kb": 1188
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 406171,
+        "live_webview_tree_rss_kib": 577052,
+        "peak_pss_kib": 430852,
+        "peak_rss_kib": 608996,
+        "pss_samples_kib": [
+          430852,
+          406171,
+          405647
+        ],
+        "rss_samples_kib": [
+          608996,
+          577052,
+          576004
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 22191,
+            "ppid": 7227,
+            "comm": "dez",
+            "pss_kb": 109429,
+            "rss_kb": 183048,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 42344,
+            "pss_file_kb": 64705,
+            "pss_shmem_kb": 2380
+          },
+          {
+            "pid": 22202,
+            "ppid": 22191,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 20534,
+            "rss_kb": 49444,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 7488,
+            "pss_file_kb": 13046,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 22229,
+            "ppid": 22191,
+            "comm": "WebKitWebProces",
+            "pss_kb": 300889,
+            "rss_kb": 376504,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 195920,
+            "pss_file_kb": 103781,
+            "pss_shmem_kb": 1188
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": 1000.0,
+      "e2e_ipc_rtt_p95_us": 1000.0,
+      "e2e_ipc_ops_per_sec": 1612.9,
+      "e2e_ipc_details": {
+        "status": "ok",
+        "skip_reason": null,
+        "unit": "us_per_webdriver_invoke",
+        "iterations": 200,
+        "elapsed_ms": 124.0,
+        "p50_us": 1000.0,
+        "p95_us": 1000.0,
+        "min_us": 0.0,
+        "max_us": 7000.0,
+        "mean_us": 620.0,
+        "ops_per_sec": 1612.9,
+        "warmup": 20,
+        "command": "get_app_dir"
+      }
+    },
+    {
+      "id": "dez-vulpi",
+      "name": "Dez (Vulpi)",
+      "framework": "vulpi",
+      "ref": "83f0dab",
+      "commit": "83f0dab",
+      "status": "ok",
+      "skip_reason": null,
+      "clean_build_s": 85.736,
+      "incremental_rebuild_s": 66.639,
+      "debug_build_s": 38.883,
+      "raw_binary_size_bytes": 6301272,
+      "binary_size_bytes": 6301272,
+      "bundle_format": "deb",
+      "bundle_size_bytes": 2160962,
+      "bundle_skip_reason": null,
+      "clean_release_dev_workspace_bytes": 523869768,
+      "clean_release_breakdown": {
+        "vulpi_build_bytes": 18805232,
+        "node_modules_bytes": 169146205,
+        "bundled_sidecars_and_resources_bytes": 317229378,
+        "sources_and_dist_bytes": 18688953
+      },
+      "dev_and_release_workspace_bytes": 545871410,
+      "dev_and_release_breakdown": {
+        "vulpi_build_bytes": 40806874,
+        "node_modules_bytes": 169146205,
+        "bundled_sidecars_and_resources_bytes": 317229378,
+        "sources_and_dist_bytes": 18688953
+      },
+      "startup_to_visible_ms": 743.329,
+      "live_webview_tree_pss_kib": 403841,
+      "live_webview_tree_rss_kib": 578712,
+      "process_count": 3,
+      "processes": [
+        {
+          "pid": 23969,
+          "ppid": 7227,
+          "comm": "dez",
+          "pss_kb": 106381,
+          "rss_kb": 181636,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 46968,
+          "pss_file_kb": 57033,
+          "pss_shmem_kb": 2380
+        },
+        {
+          "pid": 24000,
+          "ppid": 23969,
+          "comm": "WebKitNetworkPr",
+          "pss_kb": 25469,
+          "rss_kb": 56468,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 7540,
+          "pss_file_kb": 17929,
+          "pss_shmem_kb": 0
+        },
+        {
+          "pid": 24003,
+          "ppid": 23969,
+          "comm": "WebKitWebProces",
+          "pss_kb": 287915,
+          "rss_kb": 363104,
+          "source": "smaps_rollup",
+          "pss_anon_kb": 188300,
+          "pss_file_kb": 98427,
+          "pss_shmem_kb": 1188
+        }
+      ],
+      "process_tree_details": {
+        "status": "ok",
+        "method": "linux_proc_smaps_rollup",
+        "settle_ms": 3000,
+        "runs_observed": 3,
+        "pss_complete": true,
+        "live_webview_tree_pss_kib": 403841,
+        "live_webview_tree_rss_kib": 578712,
+        "peak_pss_kib": 419765,
+        "peak_rss_kib": 601208,
+        "pss_samples_kib": [
+          419765,
+          402409,
+          403841
+        ],
+        "rss_samples_kib": [
+          601208,
+          575100,
+          578712
+        ],
+        "process_count": 3,
+        "processes": [
+          {
+            "pid": 23969,
+            "ppid": 7227,
+            "comm": "dez",
+            "pss_kb": 106381,
+            "rss_kb": 181636,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 46968,
+            "pss_file_kb": 57033,
+            "pss_shmem_kb": 2380
+          },
+          {
+            "pid": 24000,
+            "ppid": 23969,
+            "comm": "WebKitNetworkPr",
+            "pss_kb": 25469,
+            "rss_kb": 56468,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 7540,
+            "pss_file_kb": 17929,
+            "pss_shmem_kb": 0
+          },
+          {
+            "pid": 24003,
+            "ppid": 23969,
+            "comm": "WebKitWebProces",
+            "pss_kb": 287915,
+            "rss_kb": 363104,
+            "source": "smaps_rollup",
+            "pss_anon_kb": 188300,
+            "pss_file_kb": 98427,
+            "pss_shmem_kb": 1188
+          }
+        ]
+      },
+      "e2e_ipc_rtt_p50_us": 1000.0,
+      "e2e_ipc_rtt_p95_us": 1000.0,
+      "e2e_ipc_ops_per_sec": 1694.9,
+      "e2e_ipc_details": {
+        "status": "ok",
+        "skip_reason": null,
+        "unit": "us_per_webdriver_invoke",
+        "iterations": 200,
+        "elapsed_ms": 118.0,
+        "p50_us": 1000.0,
+        "p95_us": 1000.0,
+        "min_us": 0.0,
+        "max_us": 16000.0,
+        "mean_us": 585.0,
+        "ops_per_sec": 1694.9,
+        "warmup": 20,
+        "command": "get_app_dir"
+      }
+    }
+  ],
+  "methodology_notes": [
+    "Both Dez targets (`baseline-tauri-v0.61.0` `src-tauri/` vs `main` `src-vulpi/`) were built and measured sequentially on the exact same host.",
+    "Clean release build times exclude prior `npm ci`, `fetch-programs.js`, and `cargo fetch` network downloads; incremental rebuilds touch a single comment line in `src-tauri/src/main.rs` or `src-vulpi/main.v`.",
+    "Clean-release workspace disk usage (`clean_release_dev_workspace_bytes`) is measured immediately after the release build (`npx tauri build --no-bundle` vs `npx vulpi build --profile release`); combined dev+release disk usage (`dev_and_release_workspace_bytes`) is measured after also running the debug/dev build (`npx tauri build --debug --no-bundle` vs `npx vulpi build --profile dev`).",
+    "All disk breakdowns exclude `.git` and symlinks and report shared bundled sidecars/fonts/libs separately from `rust_target_bytes` (`src-tauri/target/`) and `vulpi_build_bytes` (`target/` + isolated `VTMP`/`VCACHE`).",
+    "Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS across the full descendant process tree after settling 3 seconds under Xvfb with isolated temp `HOME`.",
+    "Dez WebDriver startup (`startup_to_visible_ms`) and E2E IPC RTT (`get_app_dir`, 20 warmup + 200 timed calls) use `tauri-driver` + `WebKitWebDriver` on Tauri and `WebKitWebDriver` + `VULPI_WEBVIEW_AUTOMATION=1` on Vulpi; unavailable or incompatible drivers are marked `skipped`."
+  ]
+}

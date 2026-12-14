@@ -110,25 +110,25 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Head-to-Head Competitor Benchmarks (Same Host)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-14T04:06:24.327108+00:00`
+- **Generated (UTC):** `2026-12-14T09:34:08.471332+00:00`
 - **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`) · `Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)`
-- **CPU / RAM:** `AMD EPYC 9V45 96-Core Processor` (4 cores) · `15983.9 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49209709814
-- **Versions:** Vulpi `v0.16.6` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
+- **CPU / RAM:** `AMD EPYC 7763 64-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49255246576
+- **Versions:** Vulpi `v0.16.9` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
 | Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 47.72 | 18.60 | 2.38 MiB (2,495,744 B) | 2.38 MiB (2,495,744 B) | 11.93 MiB (12,511,903 B) | 285.53 MiB (292,383 KiB) | 450.77 MiB (461,592 KiB) | 3 | 104.1 / 139.8 | 9,095.4 |
-| `Tauri v2` | `ok` | 112.39 | 37.77 | 3.43 MiB (3,596,040 B) | 3.43 MiB (3,596,040 B) | 982.43 MiB (1,030,153,990 B) | 282.19 MiB (288,966 KiB) | 440.61 MiB (451,188 KiB) | 3 | 191.5 / 222.4 | 5,086.8 |
-| `Wails v2` | `ok` | 34.30 | 0.54 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 203.63 MiB (208,521 KiB) | 359.80 MiB (368,440 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 3.51 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.90 MiB (266,142 KiB) | 565.28 MiB (578,844 KiB) | 6 | 100.0 / 200.0 | 10,834.2 |
-| `Neutralinojs` | `ok` | 0.30 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.72 MiB (282,342 KiB) | 438.47 MiB (448,996 KiB) | 3 | n/a | n/a |
+| `Vulpi (examples/minimal)` | `ok` | 16.61 | 13.80 | 0.81 MiB (847,896 B) | 0.81 MiB (847,896 B) | 1.48 MiB (1,546,922 B) | 287.48 MiB (294,376 KiB) | 453.71 MiB (464,600 KiB) | 3 | 225.9 / 247.8 | 4,285.0 |
+| `Tauri v2` | `ok` | 144.74 | 46.65 | 3.43 MiB (3,596,040 B) | 3.43 MiB (3,596,040 B) | 982.43 MiB (1,030,153,990 B) | 284.47 MiB (291,299 KiB) | 443.83 MiB (454,484 KiB) | 3 | 349.9 / 371.6 | 2,811.6 |
+| `Wails v2` | `ok` | 46.74 | 0.71 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.37 MiB (209,273 KiB) | 361.17 MiB (369,836 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 4.41 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 257.89 MiB (264,075 KiB) | 564.07 MiB (577,608 KiB) | 6 | 200.0 / 300.0 | 4,387.9 |
+| `Neutralinojs` | `ok` | 0.45 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.51 MiB (282,120 KiB) | 438.27 MiB (448,792 KiB) | 3 | n/a | n/a |
 
 ### Dev Workspace Disk Usage (After Clean Release Build)
 
 | Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |
 |---|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | 11.93 MiB (12,511,903 B) | 11.93 MiB (12,507,400 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
+| `Vulpi (examples/minimal)` | 1.48 MiB (1,546,922 B) | 1.47 MiB (1,542,419 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
 | `Tauri v2` | 982.43 MiB (1,030,153,990 B) | 982.03 MiB (1,029,737,399 B) | 0.00 MiB (0 B) | 0.40 MiB (416,591 B) |
 | `Wails v2` | 127.13 MiB (133,305,954 B) | 127.12 MiB (133,296,103 B) | 0.00 MiB (0 B) | 0.01 MiB (9,851 B) |
 | `Electron` | 279.88 MiB (293,480,539 B) | 0.00 MiB (0 B) | 279.85 MiB (293,446,656 B) | 0.03 MiB (33,883 B) |
@@ -144,6 +144,38 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 - Real dev workspace disk usage (`dev_workspace_bytes` and `dev_breakdown_bytes`) is measured immediately after clean release build (excluding `.git` and symlinks): Vulpi sums `target/`, isolated `VTMP`/`VCACHE`, and `main.v`+`v.mod`; Tauri sums `apps/tauri/target/` and Rust/HTML sources; Wails sums isolated `GOCACHE` + output binary and Go/frontend sources; Electron sums `apps/electron/node_modules/` and JS/HTML sources; Neutralinojs sums `apps/neutralinojs/{bin,dist,.storage,.tmp}/` and app resources.
 - Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS summed across the full descendant process tree after the window remains open and settled for 3 seconds (excluding `Xvfb` itself).
 - Any framework whose toolchain, build, or OS shared library dependency is unavailable on the runner is recorded honestly as `skipped` with its exact error.
+
+### Dez Real-App Comparison (`Vulpi` vs `Tauri v2`)
+
+- **Schema version:** `3.0.0`
+- **Generated (UTC):** `2026-12-14T10:12:58.401198+00:00`
+- **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`)
+- **CPU / RAM:** `AMD EPYC 7763 64-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49262315401
+- **Revisions:** Tauri baseline `baseline-tauri-v0.61.0` (`7e9f4a0`) · Vulpi `main` `83f0dab` (`83f0dab`) · Vulpi `v0.16.9`
+
+| Target | Status | Clean Release (s) | Incr Rebuild (s) | Stripped Binary | `.deb` Bundle | Clean Release Workspace | Dev+Release Workspace | Live Tree PSS (3s) | Procs | Startup Visible (ms) | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Dez (Tauri v2 baseline)` | `ok` | 293.53 | 92.30 | 16.74 MiB (17,558,080 B) | 156.79 MiB (164,406,144 B) | 2.53 GiB (2,716,364,038 B) | 7.14 GiB (7,667,610,316 B) | 396.65 MiB (406,171 KiB) | 3 | 817.3 | 1000.0 / 1000.0 | 1,612.9 |
+| `Dez (Vulpi)` | `ok` | 85.74 | 66.64 | 6.01 MiB (6,301,272 B) | 2.06 MiB (2,160,962 B) | 499.60 MiB (523,869,768 B) | 520.58 MiB (545,871,410 B) | 394.38 MiB (403,841 KiB) | 3 | 743.3 | 1000.0 / 1000.0 | 1,694.9 |
+
+### Dez Disk Usage Breakdown (Clean Release vs Combined Dev+Release)
+
+| Target | Mode | Total Workspace | Backend Target / Build Cache | `node_modules` | Shared Sidecars & Fonts | Sources & `dist/` |
+|---|---|---:|---:|---:|---:|---:|
+| `Dez (Tauri v2 baseline)` | Clean Release | 2.53 GiB (2,716,364,038 B) | 2.04 GiB (2,192,665,846 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
+| `Dez (Tauri v2 baseline)` | Dev + Release | 7.14 GiB (7,667,610,316 B) | 6.65 GiB (7,143,912,124 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
+| `Dez (Vulpi)` | Clean Release | 499.60 MiB (523,869,768 B) | 17.93 MiB (18,805,232 B) | 161.31 MiB (169,146,205 B) | 302.53 MiB (317,229,378 B) | 17.82 MiB (18,688,953 B) |
+| `Dez (Vulpi)` | Dev + Release | 520.58 MiB (545,871,410 B) | 38.92 MiB (40,806,874 B) | 161.31 MiB (169,146,205 B) | 302.53 MiB (317,229,378 B) | 17.82 MiB (18,688,953 B) |
+
+### Methodology Notes
+
+- Both Dez targets (`baseline-tauri-v0.61.0` `src-tauri/` vs `main` `src-vulpi/`) were built and measured sequentially on the exact same host.
+- Clean release build times exclude prior `npm ci`, `fetch-programs.js`, and `cargo fetch` network downloads; incremental rebuilds touch a single comment line in `src-tauri/src/main.rs` or `src-vulpi/main.v`.
+- Clean-release workspace disk usage (`clean_release_dev_workspace_bytes`) is measured immediately after the release build (`npx tauri build --no-bundle` vs `npx vulpi build --profile release`); combined dev+release disk usage (`dev_and_release_workspace_bytes`) is measured after also running the debug/dev build (`npx tauri build --debug --no-bundle` vs `npx vulpi build --profile dev`).
+- All disk breakdowns exclude `.git` and symlinks and report shared bundled sidecars/fonts/libs separately from `rust_target_bytes` (`src-tauri/target/`) and `vulpi_build_bytes` (`target/` + isolated `VTMP`/`VCACHE`).
+- Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS across the full descendant process tree after settling 3 seconds under Xvfb with isolated temp `HOME`.
+- Dez WebDriver startup (`startup_to_visible_ms`) and E2E IPC RTT (`get_app_dir`, 20 warmup + 200 timed calls) use `tauri-driver` + `WebKitWebDriver` on Tauri and `WebKitWebDriver` + `VULPI_WEBVIEW_AUTOMATION=1` on Vulpi; unavailable or incompatible drivers are marked `skipped`.
 
 ## Methodology Notes
 
