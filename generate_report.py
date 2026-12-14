@@ -16,11 +16,13 @@ from pathlib import Path
 from typing import Any
 
 import bench
+import bench_dez
 import run_head_to_head as h2h
 
 REPO_DIR = Path(__file__).resolve().parent
 SCHEMA_VERSION = bench.SCHEMA_VERSION
 DEFAULT_HEAD_TO_HEAD_JSON = REPO_DIR / "results" / "head_to_head.json"
+DEFAULT_DEZ_COMPARISON_JSON = REPO_DIR / "results" / "dez_comparison.json"
 
 
 def _git_short_rev(repo: Path) -> str | None:
@@ -168,6 +170,7 @@ def build_latest_report(
 def render_benchmarks_markdown(
     report: dict[str, Any],
     head_to_head: dict[str, Any] | None = None,
+    dez_comparison: dict[str, Any] | None = None,
 ) -> str:
     """Render `BENCHMARKS.md` deterministically from `results/latest.json` (and `results/head_to_head.json` when present)."""
     env = report["environment"]
@@ -362,6 +365,19 @@ def render_benchmarks_markdown(
             for line in h2h_md
         ]
         lines.extend(["", *demoted])
+
+    dez_data = dez_comparison
+    if dez_data is None and DEFAULT_DEZ_COMPARISON_JSON.exists():
+        dez_data = _load_json(DEFAULT_DEZ_COMPARISON_JSON)
+    if dez_data is not None:
+        dez_md = bench_dez.render_dez_comparison_markdown(dez_data).splitlines()
+        if dez_md and dez_md[0].startswith("# "):
+            dez_md[0] = "## " + dez_md[0][2:]
+        demoted_dez = [
+            "### " + line[3:] if line.startswith("## ") else line
+            for line in dez_md
+        ]
+        lines.extend(["", *demoted_dez])
 
     lines.extend(["", "## Methodology Notes", ""])
     for note in report.get("methodology_notes", []):
