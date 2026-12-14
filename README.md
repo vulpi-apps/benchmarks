@@ -60,6 +60,7 @@ so it is an in-process dispatch floor, not end-to-end webview IPC latency.
 3. **Per-OS results, never merged.** Linux/WebKitGTK, macOS/WKWebView, and Windows/WebView2 differ in system-webview accounting and are never averaged across OSes.
 4. **No fabricated numbers.** Missing toolchains, dependencies, or displays produce `status: "skipped"` with an explicit `skip_reason`.
 5. **Same host, raw samples preserved.** Keep raw `samples_ms` and environment metadata in every JSON output.
+6. **Production compiler parity in CI.** Head-to-head and Dez CI workflows rebuild the V compiler with `v -prod self` after `Setup V` so V runs as a release-optimized compiler alongside `rustc` and `go` using all available runner vCPUs.
 
 ## Running Unit Tests
 

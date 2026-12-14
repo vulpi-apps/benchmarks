@@ -923,7 +923,7 @@ def run_dez_comparison(
         "targets": targets,
         "methodology_notes": [
             "Both Dez targets (`baseline-tauri-v0.61.0` `src-tauri/` vs `main` `src-vulpi/`) were built and measured sequentially on the exact same host.",
-            "Clean release build times exclude prior `npm ci`, `fetch-programs.js`, and `cargo fetch` network downloads; incremental rebuilds touch a single comment line in `src-tauri/src/main.rs` or `src-vulpi/main.v`.",
+            "Clean release build times exclude prior `npm ci`, `fetch-programs.js`, and `cargo fetch` network downloads; CI builds V in production mode (`v -prod self`) before timing `npx vulpi build --profile release`, and incremental rebuilds touch a single comment line in `src-tauri/src/main.rs` or `src-vulpi/main.v`.",
             "Clean-release workspace disk usage (`clean_release_dev_workspace_bytes`) is measured immediately after the release build (`npx tauri build --no-bundle` vs `npx vulpi build --profile release`); combined dev+release disk usage (`dev_and_release_workspace_bytes`) is measured after also running the debug/dev build (`npx tauri build --debug --no-bundle` vs `npx vulpi build --profile dev`).",
             "All disk breakdowns exclude `.git` and symlinks and report shared bundled sidecars/fonts/libs separately from `rust_target_bytes` (`src-tauri/target/`) and `vulpi_build_bytes` (`target/` + isolated `VTMP`/`VCACHE`).",
             "Live GUI memory uses `/proc/<pid>/smaps_rollup` PSS/RSS across the full descendant process tree after settling 3 seconds under Xvfb with isolated temp `HOME`.",

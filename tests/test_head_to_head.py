@@ -327,6 +327,14 @@ class HeadToHeadReportTests(unittest.TestCase):
         self.assertIn("## Dev Workspace Disk Usage (After Clean Release Build)", md)
         self.assertIn("5.00 MiB (5,242,880 B)", md)
 
+    def test_ci_benchmark_workflows_use_vprod_self_and_no_throttling(self):
+        for wf_name in ("competitors-benchmark.yml", "dez-benchmark.yml"):
+            wf = (REPO_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+            self.assertIn("v -prod self", wf)
+            self.assertNotIn("systemd-run", wf)
+            self.assertNotIn("VJOBS", wf)
+            self.assertNotIn("-no-parallel", wf)
+
 
 if __name__ == "__main__":
     unittest.main()
