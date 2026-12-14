@@ -110,26 +110,26 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Head-to-Head Competitor Benchmarks (Same Host)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-13T19:39:57.172642+00:00`
-- **OS / Kernel:** `Linux 7.0.0-1018-aws` (`x86_64`) · `Linux 7.0.0-1018-aws (#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026)`
-- **CPU / RAM:** `Intel(R) Xeon(R) 6975P-C` (4 cores) · `15701.6 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49154432361
-- **Versions:** Vulpi `v0.16.3` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
+- **Generated (UTC):** `2026-12-14T01:02:55.171489+00:00`
+- **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`) · `Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)`
+- **CPU / RAM:** `AMD EPYC 7763 64-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49188808391
+- **Versions:** Vulpi `v0.16.5` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
 | Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 38.68 | 18.27 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | 11.93 MiB (12,511,806 B) | 285.83 MiB (292,692 KiB) | 451.79 MiB (462,628 KiB) | 3 | 109.8 / 131.4 | 9,555.9 |
-| `Tauri v2` | `ok` | 105.36 | 37.80 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | 982.44 MiB (1,030,163,400 B) | 282.52 MiB (289,303 KiB) | 440.98 MiB (451,568 KiB) | 3 | 146.4 / 188.0 | 6,509.5 |
-| `Wails v2` | `ok` | 31.07 | 0.50 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.19 MiB (209,087 KiB) | 361.82 MiB (370,508 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 3.64 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.90 MiB (266,134 KiB) | 566.19 MiB (579,776 KiB) | 6 | 100.0 / 200.0 | 9,478.7 |
-| `Neutralinojs` | `ok` | 0.33 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 276.05 MiB (282,678 KiB) | 440.13 MiB (450,692 KiB) | 3 | n/a | n/a |
+| `Vulpi (examples/minimal)` | `ok` | 57.19 | 24.38 | 2.38 MiB (2,495,616 B) | 2.38 MiB (2,495,616 B) | 11.93 MiB (12,511,277 B) | 285.65 MiB (292,504 KiB) | 449.71 MiB (460,500 KiB) | 3 | 215.2 / 241.8 | 4,475.3 |
+| `Tauri v2` | `ok` | 137.30 | 45.82 | 3.43 MiB (3,596,408 B) | 3.43 MiB (3,596,408 B) | 982.44 MiB (1,030,163,399 B) | 281.26 MiB (288,009 KiB) | 439.44 MiB (449,984 KiB) | 3 | 342.5 / 361.1 | 2,873.7 |
+| `Wails v2` | `ok` | 46.20 | 0.71 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.22 MiB (209,119 KiB) | 361.93 MiB (370,616 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 5.00 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.50 MiB (265,730 KiB) | 566.34 MiB (579,932 KiB) | 6 | 200.0 / 300.0 | 4,761.9 |
+| `Neutralinojs` | `ok` | 0.45 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.50 MiB (282,111 KiB) | 439.10 MiB (449,636 KiB) | 3 | n/a | n/a |
 
 ### Dev Workspace Disk Usage (After Clean Release Build)
 
 | Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |
 |---|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | 11.93 MiB (12,511,806 B) | 11.93 MiB (12,507,287 B) | 0.00 MiB (0 B) | 0.00 MiB (4,519 B) |
-| `Tauri v2` | 982.44 MiB (1,030,163,400 B) | 982.04 MiB (1,029,746,809 B) | 0.00 MiB (0 B) | 0.40 MiB (416,591 B) |
+| `Vulpi (examples/minimal)` | 11.93 MiB (12,511,277 B) | 11.93 MiB (12,506,774 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
+| `Tauri v2` | 982.44 MiB (1,030,163,399 B) | 982.04 MiB (1,029,746,808 B) | 0.00 MiB (0 B) | 0.40 MiB (416,591 B) |
 | `Wails v2` | 127.13 MiB (133,305,954 B) | 127.12 MiB (133,296,103 B) | 0.00 MiB (0 B) | 0.01 MiB (9,851 B) |
 | `Electron` | 279.88 MiB (293,480,539 B) | 0.00 MiB (0 B) | 279.85 MiB (293,446,656 B) | 0.03 MiB (33,883 B) |
 | `Neutralinojs` | 42.81 MiB (44,893,432 B) | 42.78 MiB (44,852,911 B) | 0.00 MiB (0 B) | 0.04 MiB (40,521 B) |
