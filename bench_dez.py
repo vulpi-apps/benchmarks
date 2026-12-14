@@ -730,7 +730,6 @@ def _bench_dez_vulpi(
             shutil.rmtree(sp)
 
     build_env = env.copy()
-    build_env.setdefault("VJOBS", "1")
     build_env["VMODULES"] = str(vmodules_dir)
     build_env["VTMP"] = str(vtmp_dir)
     build_env["VCACHE"] = str(vcache_dir)

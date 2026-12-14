@@ -299,6 +299,80 @@ class DezComparisonRunnerTests(unittest.TestCase):
         self.assertIn("## Dez Real-App Comparison (`Vulpi` vs `Tauri v2`)", rendered)
         self.assertIn("### Dez Disk Usage Breakdown (Clean Release vs Combined Dev+Release)", rendered)
 
+    def test_bench_dez_vulpi_does_not_force_vjobs_when_unset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            vulpi_dez_dir = root / "dez-vulpi"
+            (vulpi_dez_dir / "src-vulpi").mkdir(parents=True)
+            (vulpi_dez_dir / "package.json").write_text('{"name":"dez"}', encoding="utf-8")
+            (vulpi_dez_dir / "v.mod").write_text("Module { name: 'dez' }\n", encoding="utf-8")
+            (vulpi_dez_dir / "src-vulpi" / "main.v").write_text("fn main() {}\n", encoding="utf-8")
+
+            vulpi_dir = root / "vulpi"
+            (vulpi_dir / "webview").mkdir(parents=True)
+            (vulpi_dir / "v.mod").write_text("Module { name: 'vulpi' }\n", encoding="utf-8")
+            (vulpi_dir / "webview" / "webview.v").write_text("module webview\n", encoding="utf-8")
+
+            seen_vulpi_envs: list[dict[str, str]] = []
+
+            def fake_run_cmd(cmd, *, cwd=None, env=None, timeout=900):
+                cwd_p = Path(cwd) if cwd else root
+                if cmd[:4] == ["npx", "vulpi", "build", "--profile"]:
+                    seen_vulpi_envs.append(dict(env or {}))
+                    profile = cmd[4]
+                    out = cwd_p / "target" / ("release" if profile == "release" else "debug") / "dez"
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_bytes(b"V" * 1000)
+                return mock.Mock(returncode=0, stdout="", stderr="")
+
+            fake_mem = {
+                "status": "ok",
+                "method": "linux_proc_smaps_rollup",
+                "settle_ms": 100,
+                "runs_observed": 1,
+                "pss_complete": True,
+                "live_webview_tree_pss_kib": 100000,
+                "live_webview_tree_rss_kib": 200000,
+                "process_count": 3,
+                "processes": [],
+            }
+            fake_wd = {
+                "startup_to_visible_ms": 300.0,
+                "e2e_ipc_details": {"status": "skipped", "skip_reason": "mocked"},
+            }
+
+            with mock.patch.object(bd.shutil, "which", side_effect=lambda name: f"/usr/bin/{name}"), \
+                 mock.patch.object(bd.h2h, "_run_cmd", side_effect=fake_run_cmd), \
+                 mock.patch.object(bd.h2h, "measure_settled_gui_tree", return_value=fake_mem), \
+                 mock.patch.object(bd, "measure_dez_webdriver_ipc_and_startup", return_value=fake_wd):
+                bd._bench_dez_vulpi(
+                    vulpi_dez_dir=vulpi_dez_dir,
+                    vulpi_dir=vulpi_dir,
+                    tmp_dir=root / "tmp1",
+                    env={"DISPLAY": ":99"},
+                    rss_runs=1,
+                    settle_ms=100,
+                    ipc_warmup=1,
+                    ipc_iters=1,
+                    skip_bundle=True,
+                )
+                self.assertGreaterEqual(len(seen_vulpi_envs), 3)
+                self.assertTrue(all("VJOBS" not in e for e in seen_vulpi_envs))
+
+                seen_vulpi_envs.clear()
+                bd._bench_dez_vulpi(
+                    vulpi_dez_dir=vulpi_dez_dir,
+                    vulpi_dir=vulpi_dir,
+                    tmp_dir=root / "tmp2",
+                    env={"DISPLAY": ":99", "VJOBS": "2"},
+                    rss_runs=1,
+                    settle_ms=100,
+                    ipc_warmup=1,
+                    ipc_iters=1,
+                    skip_bundle=True,
+                )
+                self.assertTrue(all(e.get("VJOBS") == "2" for e in seen_vulpi_envs))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -627,11 +627,9 @@ def _resolve_vulpi_cli(
     cli_out = tmp_dir / "vulpi-cli"
     if not cli_out.is_file():
         build_env = env.copy()
-        build_env.setdefault("VJOBS", "1")
         res = _run_cmd(
             [
                 "v",
-                "-no-parallel",
                 "-cc",
                 "gcc",
                 "-prod",
@@ -697,7 +695,6 @@ def _bench_vulpi(
     )
 
     build_env = env.copy()
-    build_env.setdefault("VJOBS", "1")
     build_env["VMODULES"] = str(vmodules_dir)
     build_env["VTMP"] = str(vtmp_dir)
     build_env["VCACHE"] = str(vcache_dir)
