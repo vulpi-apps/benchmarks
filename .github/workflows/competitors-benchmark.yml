@@ -5,6 +5,12 @@ permissions:
 
 on:
   workflow_dispatch:
+    inputs:
+      vulpi_ref:
+        description: "Optional vulpi-apps/vulpi git ref or release tag (defaults to latest release)"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   head-to-head:
@@ -18,11 +24,30 @@ jobs:
           path: benchmarks
           persist-credentials: false
 
-      - name: Checkout vulpi v0.16.3
+      - name: Resolve Vulpi target ref
+        id: resolve_vulpi
+        env:
+          INPUT_REF: ${{ inputs.vulpi_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REF" ]]; then
+            REF="$INPUT_REF"
+          else
+            REF="$(gh release view --repo vulpi-apps/vulpi --json tagName -q .tagName)"
+          fi
+          if [[ -z "$REF" ]]; then
+            echo "::error::Failed to resolve vulpi-apps/vulpi release tag" >&2
+            exit 1
+          fi
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "Resolved vulpi-apps/vulpi ref: $REF"
+
+      - name: Checkout vulpi (${{ steps.resolve_vulpi.outputs.ref }})
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
-          ref: v0.16.3
+          ref: ${{ steps.resolve_vulpi.outputs.ref }}
           path: vulpi
           persist-credentials: false
 
@@ -78,7 +103,7 @@ jobs:
         run: |
           npm install -g @neutralinojs/neu || echo "neu install failed; runner will mark neutralinojs skipped"
 
-      - name: Build Vulpi v0.16.3 CLI
+      - name: Build Vulpi CLI (${{ steps.resolve_vulpi.outputs.ref }})
         env:
           VJOBS: "1"
         run: |
