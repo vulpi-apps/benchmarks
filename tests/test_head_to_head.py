@@ -197,10 +197,12 @@ class HeadToHeadReportTests(unittest.TestCase):
             tmp_dir.mkdir()
 
             seen_cmds: list[list[str]] = []
+            seen_envs: list[dict[str, str]] = []
 
             def fake_run_cmd(cmd, *, cwd=None, env=None, timeout=900):
                 seen_cmds.append(list(cmd))
                 if cmd and cmd[0] == str(fake_vulpi_cli):
+                    seen_envs.append(dict(env or {}))
                     out_bin = Path(cwd) / "target" / "release" / "vulpi_minimal"
                     out_bin.parent.mkdir(parents=True, exist_ok=True)
                     out_bin.write_bytes(b"ELF" + b"\x00" * 997)
@@ -272,8 +274,24 @@ class HeadToHeadReportTests(unittest.TestCase):
             cli_calls = [c for c in seen_cmds if c and c[0] == str(fake_vulpi_cli)]
             self.assertEqual(len(cli_calls), 2)
             self.assertEqual(cli_calls[0], [str(fake_vulpi_cli), "build", "--profile", "release", "."])
+            self.assertEqual(len(seen_envs), 2)
+            self.assertNotIn("VJOBS", seen_envs[0])
             # Original examples/minimal/main.v must remain untouched.
             self.assertEqual((examples_dir / "minimal" / "main.v").read_text(encoding="utf-8"), orig_main)
+
+            with mock.patch.object(h2h.shutil, "which", return_value="/usr/bin/v"), \
+                 mock.patch.object(h2h, "_run_cmd", side_effect=fake_run_cmd), \
+                 mock.patch.object(h2h, "measure_settled_gui_tree", return_value=fake_mem):
+                h2h._bench_vulpi(
+                    vulpi_dir=vulpi_dir,
+                    examples_dir=examples_dir,
+                    tmp_dir=tmp_dir,
+                    env={"DISPLAY": ":99", "VJOBS": "2"},
+                    rss_runs=1,
+                    settle_ms=100,
+                    vulpi_bin=fake_vulpi_cli,
+                )
+            self.assertEqual(seen_envs[-1].get("VJOBS"), "2")
 
     def test_render_head_to_head_markdown_includes_disk_breakdown_table(self):
         report = {

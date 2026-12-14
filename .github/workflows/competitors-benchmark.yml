@@ -104,12 +104,10 @@ jobs:
           npm install -g @neutralinojs/neu || echo "neu install failed; runner will mark neutralinojs skipped"
 
       - name: Build Vulpi CLI (${{ steps.resolve_vulpi.outputs.ref }})
-        env:
-          VJOBS: "1"
         run: |
           mkdir -p "$RUNNER_TEMP/bin" ~/.vmodules
           ln -sfn "$PWD/vulpi" ~/.vmodules/vulpi
-          v -no-parallel -cc gcc -prod -path "$PWD|@vlib|@vmodules" \
+          v -cc gcc -prod -path "$PWD|@vlib|@vmodules" \
             -o "$RUNNER_TEMP/bin/vulpi" ./vulpi/cmd/vulpi
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/bin/vulpi" --version
@@ -117,7 +115,6 @@ jobs:
       - name: Run sequential head-to-head benchmark suite
         env:
           CI: "true"
-          VJOBS: "1"
         run: |
           xvfb-run -a -s "-screen 0 1280x800x24" \
             python3 benchmarks/run_head_to_head.py \

@@ -117,7 +117,6 @@ jobs:
       - name: Run sequential Dez comparison (Tauri baseline vs Vulpi)
         env:
           CI: "true"
-          VJOBS: "1"
           DEZ_E2E_NATIVE_DRIVER: /usr/bin/WebKitWebDriver
         run: |
           dbus-run-session -- xvfb-run -a -s "-screen 0 1280x800x24" \
