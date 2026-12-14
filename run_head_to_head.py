@@ -1464,7 +1464,7 @@ def run_head_to_head(
         "frameworks": results,
         "methodology_notes": [
             "All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.",
-            "Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\"` + `strip --strip-all`).",
+            "Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags \"-Os -ffunction-sections -fdata-sections -fno-lto\" -ldflags \"-Wl,--gc-sections\"` + `strip --strip-all`), using the production-compiled V compiler (`v -prod self` in CI, matching release-built `rustc`/`go`).",
             "Tauri v2 uses its official recommended size-optimized release profile (`opt-level = \"s\"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = \"abort\"`).",
             "Wails v2 uses `-tags \"desktop,production,webkit2_41\" -ldflags \"-s -w\"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.",
             "Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.",
