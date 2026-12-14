@@ -335,6 +335,12 @@ class HeadToHeadReportTests(unittest.TestCase):
             self.assertNotIn("VJOBS", wf)
             self.assertNotIn("-no-parallel", wf)
 
+    def test_ci_workflow_dynamically_resolves_vulpi_release(self):
+        ci_wf = (REPO_DIR / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("gh release view --repo vulpi-apps/vulpi --json tagName -q .tagName", ci_wf)
+        self.assertIn("ref: ${{ steps.resolve_vulpi.outputs.ref }}", ci_wf)
+        self.assertNotRegex(ci_wf, r"ref:\s*v0\.")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -73,11 +73,25 @@ jobs:
           path: benchmarks
           persist-credentials: false
 
-      - name: Checkout vulpi
+      - name: Resolve latest vulpi release tag
+        id: resolve_vulpi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REF="$(gh release view --repo vulpi-apps/vulpi --json tagName -q .tagName)"
+          if [[ -z "$REF" ]]; then
+            echo "::error::Failed to resolve vulpi-apps/vulpi release tag" >&2
+            exit 1
+          fi
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "Resolved vulpi-apps/vulpi ref: $REF"
+
+      - name: Checkout vulpi (${{ steps.resolve_vulpi.outputs.ref }})
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vulpi-apps/vulpi
-          ref: v0.16.2
+          ref: ${{ steps.resolve_vulpi.outputs.ref }}
           path: vulpi
           persist-credentials: false
 
