@@ -158,5 +158,41 @@ class ProbeTests(unittest.TestCase):
         self.assertIn("not implemented", gb.PROBES["wayland"]().available())
 
 
+class FailClosedTests(unittest.TestCase):
+    def test_summarize_runs_counts_successes(self):
+        r = gb.summarize_runs([0.1, 0.2], [0.3, 0.4], 1)
+        self.assertEqual(r["successful_runs"], 2)
+        self.assertEqual(r["failed_runs"], 1)
+
+    def test_all_launches_failing_reports_failed(self):
+        import os, tempfile
+
+        with tempfile.TemporaryDirectory() as d:
+            exe = os.path.join(d, "app")
+            with open(exe, "w") as f:
+                f.write("#!/bin/sh\nexit 1\n")
+            os.chmod(exe, 0o755)
+
+            class Probe:
+                def available(self):
+                    return None
+
+                def find_window(self, pids):
+                    return None
+
+                def frame_hash(self, wid):
+                    return None
+
+            orig = gb.PROBES["x11"]
+            gb.PROBES["x11"] = Probe
+            try:
+                if not sys.platform.startswith("linux"):
+                    self.skipTest("linux only")
+                rep = gb.run_gui_benchmark(exe, [], runs=1, cold_runs=1, idle_seconds=0)
+            finally:
+                gb.PROBES["x11"] = orig
+            self.assertEqual(rep["status"], "failed")
+
+
 if __name__ == "__main__":
     unittest.main()

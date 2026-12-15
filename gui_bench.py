@@ -211,6 +211,7 @@ def summarize_runs(
     return {
         "time_to_window_mapped": bench.summarize_latencies(mapped_s),
         "time_to_content_stable": bench.summarize_latencies(stable_s),
+        "successful_runs": len(mapped_s),
         "failed_runs": failures,
     }
 
@@ -533,7 +534,7 @@ def run_gui_benchmark(
                         continue
                     mapped.append(res["mapped_s"])
                     stable.append(res["stable_s"])
-                    if i == 0 and mode == "warm" and idle_seconds > 0:
+                    if mode == "warm" and not idle and idle_seconds > 0:
                         idle = sample_idle_and_memory(res["proc"], idle_seconds)
                     terminate(res["proc"])
                 finally:
@@ -549,7 +550,7 @@ def run_gui_benchmark(
                 "per_run": evictions,
             }
 
-    report["status"] = "ok"
+    report["status"] = "ok" if any(m["successful_runs"] for m in modes.values()) else "failed"
     report["startup"] = modes
     report["idle"] = idle
     if ipc_cmd:
@@ -594,7 +595,7 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(a.output)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text + "\n", encoding="utf-8")
-    return 0
+    return 1 if report.get("status") == "failed" else 0
 
 
 if __name__ == "__main__":
