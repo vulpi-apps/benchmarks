@@ -27,6 +27,40 @@ python3 run_competitors.py --build --runs 10 --json-out results/competitors.json
 See [`apps/README.md`](apps/README.md) for the equivalent-app specs
 (`vulpi-minimal`, `electron`, `tauri`, `wails`, `neutralinojs`).
 
+### GUI benchmark mode (`gui_bench.py`)
+
+`bench.py` measures spawn-to-exit, which cannot time an app that keeps running.
+`gui_bench.py` targets windowed apps (the examples in `apps/` and the competitor
+examples) and records, per target:
+
+| Metric | How |
+|---|---|
+| Time to window mapped | spawn until `xdotool search --onlyvisible --pid` finds a window of the process tree |
+| Time to content stable | ImageMagick `import` frame hashes polled until one hash is unchanged for `--stable-ms`; reports when the final content first appeared |
+| Idle CPU | process-tree `utime+stime` from `/proc` sampled over `--idle-seconds` (30-60 s recommended), percent of one core |
+| PSS/RSS over time | `bench.collect_linux_process_tree` sampled during the idle window; median, p95, peak and the raw series |
+| Cold vs warm | cold: fresh profile dir plus `posix_fadvise(DONTNEED)` on the binary and its `ldd` libraries; warm: reused profile after an unmeasured priming launch |
+| Statistics | `bench.summarize_latencies` (median, p95 via `bench.percentile`, raw samples) |
+| IPC round trip | optional `--ipc-cmd` that prints `ipc_rtt_us=<float>` lines for each page -> native -> page round trip |
+
+```bash
+xvfb-run -a python3 gui_bench.py /path/to/app --runs 10 --cold-runs 3 \
+  --idle-seconds 30 --label my-app --output results/my-app-gui.json
+```
+
+Requires `xdotool` and ImageMagick `import`. Without a display or tools the
+report is `status: "skipped"` with a `skip_reason`. `--display-server wayland`
+is a registered hook that currently reports `skipped`; add a probe to
+`gui_bench.PROBES` to implement it.
+
+Caveats (also stored in each report under `caveats`):
+
+- Software rendering under Xvfb: no GPU compositing, not representative of a hardware-accelerated desktop.
+- Shared system WebKit libraries are charged fully in PSS when only one process maps them, so system-webview vs bundled-engine PSS is not like for like.
+- Cache eviction via `posix_fadvise(DONTNEED)` is not a full cache drop (no `drop_caches`; dentries, inodes and other mappings stay cached).
+- Small samples: with n < 20, p95 is close to the maximum; keep raw samples.
+- Content stability is quantised to the poll interval and includes capture overhead.
+
 ### IPC dispatch benchmark
 
 ```bash
