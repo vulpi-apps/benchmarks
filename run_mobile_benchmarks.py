@@ -318,6 +318,17 @@ def find_android_ndk_root(sdk_root: Path | None, env: dict[str, str] | None = No
     return None
 
 
+def find_android_adb(sdk_root: Path | None) -> str | None:
+    on_path = shutil.which("adb")
+    if on_path:
+        return on_path
+    if sdk_root is not None:
+        cand = sdk_root / "platform-tools" / "adb"
+        if cand.is_file() and os.access(cand, os.X_OK):
+            return str(cand)
+    return None
+
+
 def find_android_build_tool(sdk_root: Path | None, tool: str) -> Path | None:
     if sdk_root is None or not (sdk_root / "build-tools").is_dir():
         return None
@@ -809,7 +820,7 @@ def _bench_vulpi_mobile(
             art,
             package_id="dev.vulpi.mobilebench",
             activity_name="dev.vulpi.runtime.VulpiActivity",
-            adb_bin=shutil.which("adb"),
+            adb_bin=find_android_adb(sdk_root),
             samples=samples,
             env=build_env,
         )
@@ -988,7 +999,7 @@ def _bench_tauri_mobile(
             art,
             package_id="dev.vulpi.mobilebench.tauri",
             activity_name=".MainActivity",
-            adb_bin=shutil.which("adb"),
+            adb_bin=find_android_adb(sdk_root),
             samples=samples,
             env=build_env,
         )
@@ -1152,7 +1163,7 @@ def _bench_capacitor_mobile(
             art,
             package_id="dev.vulpi.mobilebench.capacitor",
             activity_name=".MainActivity",
-            adb_bin=shutil.which("adb"),
+            adb_bin=find_android_adb(sdk_root),
             samples=samples,
             env=build_env,
         )
@@ -1348,7 +1359,7 @@ def _bench_react_native_mobile(
             art,
             package_id="com.vulpimobilebenchrn",
             activity_name=".MainActivity",
-            adb_bin=shutil.which("adb"),
+            adb_bin=find_android_adb(sdk_root),
             samples=samples,
             env=build_env,
         )
@@ -1500,7 +1511,7 @@ def _bench_flutter_mobile(
             art,
             package_id="dev.vulpi.bench.vulpi_mobile_bench_flutter",
             activity_name=".MainActivity",
-            adb_bin=shutil.which("adb"),
+            adb_bin=find_android_adb(sdk_root),
             samples=samples,
             env=build_env,
         )
