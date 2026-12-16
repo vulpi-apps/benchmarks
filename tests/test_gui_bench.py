@@ -154,8 +154,102 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(h1, p.frame_hash("22"))
         self.assertEqual(calls, ["xdotool", "import", "import"])
 
-    def test_wayland_is_skipped(self):
-        self.assertIn("not implemented", gb.PROBES["wayland"]().available())
+    def test_wayland_skips_cleanly_when_display_or_tools_missing(self):
+        p_no_disp = gb.WaylandProbe(env={}, which_fn=lambda name: f"/usr/bin/{name}")
+        reason = p_no_disp.available()
+        self.assertIsNotNone(reason)
+        self.assertIn("WAYLAND_DISPLAY", reason)
+
+        p_no_capture = gb.WaylandProbe(
+            env={"WAYLAND_DISPLAY": "wayland-1"},
+            which_fn=lambda name: "/usr/bin/swaymsg" if name == "swaymsg" else None,
+        )
+        self.assertIn("grim", p_no_capture.available())
+
+        p_no_comp = gb.WaylandProbe(
+            env={"WAYLAND_DISPLAY": "wayland-1"},
+            which_fn=lambda name: "/usr/bin/grim" if name == "grim" else None,
+        )
+        self.assertIn("swaymsg", p_no_comp.available())
+
+        # Default PROBES['wayland'] inside run_gui_benchmark returns status=skipped cleanly when unavailable.
+        orig_wayland = gb.PROBES["wayland"]
+        gb.PROBES["wayland"] = lambda: gb.WaylandProbe(env={})
+        try:
+            rep = gb.run_gui_benchmark("/bin/true", [], runs=1, cold_runs=1, idle_seconds=0, display_server="wayland")
+            self.assertEqual(rep["status"], "skipped")
+            self.assertEqual(rep["display_server"], "wayland")
+            self.assertIn("WAYLAND_DISPLAY", rep["skip_reason"])
+        finally:
+            gb.PROBES["wayland"] = orig_wayland
+
+    def test_wayland_probe_swaymsg_and_grim(self):
+        import json
+        import subprocess
+
+        calls = []
+        tree = {
+            "id": 1,
+            "nodes": [
+                {
+                    "id": 42,
+                    "pid": 999,
+                    "visible": True,
+                    "rect": {"x": 10, "y": 20, "width": 800, "height": 600},
+                }
+            ],
+        }
+
+        def which(name):
+            return f"/usr/bin/{name}" if name in ("swaymsg", "grim") else None
+
+        def runner(cmd):
+            calls.append(cmd)
+            if cmd[0] == "swaymsg":
+                return subprocess.CompletedProcess(cmd, 0, json.dumps(tree).encode("utf-8"), b"")
+            return subprocess.CompletedProcess(cmd, 0, b"P6\n1 1\n255\n\x00\x00\x00", b"")
+
+        p = gb.WaylandProbe(
+            runner=runner,
+            env={"WAYLAND_DISPLAY": "wayland-1"},
+            which_fn=which,
+        )
+        self.assertIsNone(p.available())
+        wid = p.find_window([999])
+        self.assertEqual(wid, "sway:42")
+        h1 = p.frame_hash(wid)
+        self.assertIsNotNone(h1)
+        self.assertEqual(h1, p.frame_hash(wid))
+        self.assertEqual(calls[0], ["swaymsg", "-t", "get_tree"])
+        self.assertEqual(calls[1], ["grim", "-g", "10,20 800x600", "-t", "ppm", "-"])
+
+    def test_wayland_probe_hyprctl_and_generic_headless(self):
+        import json
+        import subprocess
+
+        clients = [{"address": "0xabc", "pid": 555, "mapped": True, "at": [0, 0], "size": [400, 300]}]
+        p_hypr = gb.WaylandProbe(
+            runner=lambda cmd: subprocess.CompletedProcess(
+                cmd, 0, json.dumps(clients).encode("utf-8") if cmd[0] == "hyprctl" else b"frame", b""
+            ),
+            env={"WAYLAND_DISPLAY": "wayland-1"},
+            which_fn=lambda name: f"/usr/bin/{name}" if name in ("hyprctl", "grim") else None,
+        )
+        self.assertIsNone(p_hypr.available())
+        wid = p_hypr.find_window([555])
+        self.assertEqual(wid, "hypr:0xabc")
+        self.assertIsNotNone(p_hypr.frame_hash(wid))
+
+        p_generic = gb.WaylandProbe(
+            runner=lambda cmd: subprocess.CompletedProcess(cmd, 0, b"ok", b""),
+            env={"WAYLAND_DISPLAY": "wayland-0"},
+            which_fn=lambda name: f"/usr/bin/{name}" if name in ("wayland-info", "grim") else None,
+            pid_exists_fn=lambda pid: pid == 777,
+        )
+        self.assertIsNone(p_generic.available())
+        self.assertIsNone(p_generic.find_window([888]))
+        self.assertEqual(p_generic.find_window([777]), "wayland-output")
+        self.assertIsNotNone(p_generic.frame_hash("wayland-output"))
 
 
 class FailClosedTests(unittest.TestCase):

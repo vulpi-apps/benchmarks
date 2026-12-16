@@ -26,7 +26,7 @@ jobs:
 
       - name: Syntax & unit tests
         run: |
-          python3 -m py_compile bench.py run_competitors.py run_head_to_head.py generate_report.py tests/test_bench.py tests/test_head_to_head.py
+          python3 -m py_compile bench.py gui_bench.py run_competitors.py run_head_to_head.py run_mobile_benchmarks.py scripts/merge_mobile_results.py generate_report.py tests/test_bench.py tests/test_gui_bench.py tests/test_head_to_head.py tests/test_mobile_bench.py
           python3 -m unittest discover -s tests -v
           python3 generate_report.py --check
           bash -n run-ipc-bench.sh
@@ -60,6 +60,26 @@ jobs:
           ids = [f["id"] for f in d["frameworks"]]
           assert ids == ["vulpi-minimal", "electron", "tauri", "wails", "neutralinojs"]
           assert all(f["status"] == "skipped" for f in d["frameworks"])
+          '
+
+      - name: Mobile benchmark probe & merge smoke test
+        run: |
+          python3 run_mobile_benchmarks.py --platform android --probe-only \
+            --output /tmp/mobile-android-probe.json --md-out /tmp/mobile-android-probe.md
+          python3 run_mobile_benchmarks.py --platform ios --probe-only \
+            --output /tmp/mobile-ios-probe.json --md-out /tmp/mobile-ios-probe.md
+          python3 scripts/merge_mobile_results.py \
+            --android /tmp/mobile-android-probe.json \
+            --ios /tmp/mobile-ios-probe.json \
+            --output /tmp/mobile-merged-probe.json \
+            --md-out /tmp/mobile-merged-probe.md
+          python3 -c '
+          import json
+          from pathlib import Path
+          d = json.loads(Path("/tmp/mobile-merged-probe.json").read_text())
+          assert d["schema_version"] == "3.0.0"
+          assert len(d["platforms"]["android"]["frameworks"]) == 5
+          assert len(d["platforms"]["ios"]["frameworks"]) == 5
           '
 
   ipc-bench-smoke:
