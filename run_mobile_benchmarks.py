@@ -297,6 +297,27 @@ def parse_simctl_launch_pid(output: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def discover_xcode_scheme(xcodeproj: Path, env: dict[str, str] | None = None) -> str:
+    """Discover the iOS Xcode scheme name from `xcodebuild -list -json`."""
+    res = _run_cmd(
+        ["xcodebuild", "-list", "-json", "-project", str(xcodeproj)],
+        env=env,
+        timeout=60,
+    )
+    if res.returncode == 0 and res.stdout.strip():
+        try:
+            data = json.loads(res.stdout)
+            schemes = [str(s) for s in (data.get("project", {}).get("schemes") or []) if s]
+            for s in schemes:
+                if s.endswith("_iOS") or "iOS" in s:
+                    return s
+            if schemes:
+                return schemes[0]
+        except (ValueError, TypeError, AttributeError):
+            pass
+    return xcodeproj.stem
+
+
 def find_android_sdk_root(env: dict[str, str] | None = None) -> Path | None:
     environ = env if env is not None else os.environ
     for cand in (
@@ -947,7 +968,7 @@ def _bench_tauri_mobile(
         if xcodeproj is None:
             xcodeproj = next((p for p in (ws / "gen" / "apple").glob("*.xcodeproj") if p.is_dir()), None)
         if xcodeproj is not None:
-            scheme = xcodeproj.stem
+            scheme = discover_xcode_scheme(xcodeproj, env=build_env)
             xc_cmd = [
                 "xcodebuild",
                 "-project",
@@ -1477,8 +1498,8 @@ def _bench_flutter_mobile(
         build_cmd = ["flutter", "build", "apk", "--release", "--target-platform", "android-arm64"]
         build_cmd_str = "flutter build apk --release --target-platform android-arm64"
     else:
-        build_cmd = ["flutter", "build", "ios", "--simulator", "--release", "--no-codesign"]
-        build_cmd_str = "flutter build ios --simulator --release --no-codesign"
+        build_cmd = ["flutter", "build", "ios", "--release", "--no-codesign"]
+        build_cmd_str = "flutter build ios --release --no-codesign"
 
     clean_s, res = _timed_cmd(build_cmd, cwd=ws, env=build_env, timeout=1200)
     if res.returncode != 0:
@@ -1524,24 +1545,33 @@ def _bench_flutter_mobile(
             env=build_env,
         )
     else:
-        art = _find_first_file(
-            ws / "build" / "ios" / "iphonesimulator",
-            ("*.app",),
-        ) or _find_first_file(ws / "build" / "ios" / "Release-iphonesimulator", ("*.app",))
+        art = (
+            _find_first_file(ws / "build" / "ios" / "iphoneos", ("*.app",))
+            or _find_first_file(ws / "build" / "ios" / "Release-iphoneos", ("*.app",))
+            or _find_first_file(ws / "build" / "ios" / "iphonesimulator", ("*.app",))
+            or _find_first_file(ws / "build" / "ios" / "Release-iphonesimulator", ("*.app",))
+        )
         art_type = "app"
         if art is None:
             purged = purge_framework_caches(ws, extra_cache_dirs=[gradle_home], remove_workspace=True)
             entry = make_skipped_mobile_entry(
                 fid=fid, platform_name=platform_name, version=version, build_command=build_cmd_str,
-                reason="Flutter iOS Simulator .app not found",
+                reason="Flutter iOS .app not found",
             )
             entry["disk_purged_bytes"] = purged
             return entry
         art_bytes = _bundle_size_bytes(art)
-        variants["ios_sim_app"] = art_bytes
-        runtime_res = _measure_ios_simulator_runtime(
-            art, bundle_id="dev.vulpi.bench.vulpiMobileBenchFlutter", samples=samples, env=build_env
-        )
+        if "simulator" in str(art).lower():
+            variants["ios_sim_app"] = art_bytes
+            runtime_res = _measure_ios_simulator_runtime(
+                art, bundle_id="dev.vulpi.bench.vulpiMobileBenchFlutter", samples=samples, env=build_env
+            )
+        else:
+            variants["ios_device_app"] = art_bytes
+            runtime_res = {
+                "runtime_status": "skipped",
+                "runtime_skip_reason": "Flutter release --no-codesign targets iphoneos (Flutter CLI disallows --release for simulators)",
+            }
 
     purged = purge_framework_caches(ws, extra_cache_dirs=[gradle_home], remove_workspace=True)
     return _ok_mobile_entry(
