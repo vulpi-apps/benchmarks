@@ -12,8 +12,8 @@ running after its window appears. This module measures what a user perceives:
   - median and p95 via ``bench.percentile`` / ``bench.summarize_latencies``
   - optional page-level IPC round-trip micro benchmark (line protocol, see below)
 
-Stdlib only. Window probing is pluggable; X11 (run under Xvfb) is implemented and
-Wayland is a stub that reports ``skipped`` until a probe is added.
+Stdlib only. Window probing is pluggable; X11 (run under Xvfb) and Wayland
+(swaymsg/hyprctl/wayland-info + grim/weston-screenshooter) are implemented.
 
 Usage:
     xvfb-run -a python3 gui_bench.py /path/to/app --runs 10 --idle-seconds 30 \\
@@ -334,17 +334,178 @@ class X11Probe:
 
 
 class WaylandProbe:
-    """Placeholder hook: register a real implementation here later."""
+    """Window probe for Wayland sessions (``swaymsg``/``hyprctl``/``wayland-info`` + ``grim``).
+
+    Supports compositor-specific window geometry discovery via ``swaymsg`` or
+    ``hyprctl`` paired with ``grim -g``, and headless single-app compositor
+    sessions (e.g. ``weston --backend=headless-backend.so``, ``labwc``, ``cage``)
+    via ``wayland-info``/``weston-info``/``wlr-randr`` + full-output ``grim``.
+    Reports a clean skip reason whenever ``WAYLAND_DISPLAY`` or required tools
+    are unavailable.
+    """
 
     name = "wayland"
 
-    def available(self) -> str | None:
-        return "wayland window probing is not implemented yet"
+    def __init__(
+        self,
+        runner: Runner = _default_runner,
+        env: dict[str, str] | None = None,
+        which_fn: Callable[[str], str | None] = shutil.which,
+        pid_exists_fn: Callable[[int], bool] | None = None,
+    ):
+        self._run = runner
+        self._env = env
+        self._which = which_fn
+        self._pid_exists = pid_exists_fn or (lambda pid: (Path("/proc") / str(pid)).exists())
+        self._window_geoms: dict[str, str] = {}
 
-    def find_window(self, pids: list[int]) -> str | None:  # pragma: no cover
+    def _environ(self) -> dict[str, str]:
+        return self._env if self._env is not None else dict(os.environ)
+
+    def _compositor_tool(self) -> str | None:
+        for tool in ("swaymsg", "hyprctl", "wayland-info", "weston-info", "wlr-randr"):
+            if self._which(tool) is not None:
+                return tool
         return None
 
-    def frame_hash(self, window_id: str) -> str | None:  # pragma: no cover
+    def _capture_tool(self) -> str | None:
+        for tool in ("grim", "weston-screenshooter"):
+            if self._which(tool) is not None:
+                return tool
+        return None
+
+    def available(self) -> str | None:
+        env = self._environ()
+        wd = env.get("WAYLAND_DISPLAY", "").strip()
+        if not wd:
+            return (
+                "WAYLAND_DISPLAY is not set (launch under a Wayland compositor such as "
+                "weston --backend=headless-backend.so, labwc, or sway)"
+            )
+        xdg_runtime = env.get("XDG_RUNTIME_DIR", "").strip()
+        if xdg_runtime and Path(xdg_runtime).is_dir() and not Path(wd).is_absolute():
+            if not (Path(xdg_runtime) / wd).exists():
+                return f"Wayland socket {wd!r} does not exist under XDG_RUNTIME_DIR={xdg_runtime}"
+        if self._capture_tool() is None:
+            return "required Wayland capture tool not found on PATH: grim (or weston-screenshooter)"
+        if self._compositor_tool() is None:
+            return (
+                "required Wayland compositor query tool not found on PATH: "
+                "swaymsg, hyprctl, wayland-info, weston-info, or wlr-randr"
+            )
+        return None
+
+    @staticmethod
+    def _find_sway_node(node: dict[str, Any], pid_set: set[int]) -> dict[str, Any] | None:
+        pid = node.get("pid")
+        rect = node.get("rect") or {}
+        if (
+            isinstance(pid, int)
+            and pid in pid_set
+            and (node.get("visible") is True or (rect.get("width", 0) > 0 and rect.get("height", 0) > 0))
+        ):
+            return node
+        for key in ("nodes", "floating_nodes"):
+            for child in node.get(key) or []:
+                if isinstance(child, dict):
+                    found = WaylandProbe._find_sway_node(child, pid_set)
+                    if found is not None:
+                        return found
+        return None
+
+    def find_window(self, pids: list[int]) -> str | None:
+        pid_set = set(pids)
+        if self._which("swaymsg") is not None:
+            try:
+                res = self._run(["swaymsg", "-t", "get_tree"])
+            except (OSError, subprocess.SubprocessError):
+                return None
+            if res.returncode == 0 and res.stdout:
+                try:
+                    tree = json.loads(res.stdout.decode("utf-8", "replace"))
+                    node = self._find_sway_node(tree, pid_set)
+                    if node is not None:
+                        rect = node.get("rect") or {}
+                        wid = f"sway:{node.get('id', node.get('pid'))}"
+                        w, h = int(rect.get("width", 0)), int(rect.get("height", 0))
+                        if w > 0 and h > 0:
+                            self._window_geoms[wid] = f"{int(rect.get('x', 0))},{int(rect.get('y', 0))} {w}x{h}"
+                        return wid
+                except (ValueError, TypeError):
+                    return None
+            return None
+
+        if self._which("hyprctl") is not None:
+            try:
+                res = self._run(["hyprctl", "clients", "-j"])
+            except (OSError, subprocess.SubprocessError):
+                return None
+            if res.returncode == 0 and res.stdout:
+                try:
+                    clients = json.loads(res.stdout.decode("utf-8", "replace"))
+                    for client in clients:
+                        if not isinstance(client, dict):
+                            continue
+                        if client.get("pid") in pid_set and client.get("mapped", True):
+                            size = client.get("size") or [0, 0]
+                            at = client.get("at") or [0, 0]
+                            if len(size) >= 2 and size[0] > 0 and size[1] > 0:
+                                wid = f"hypr:{client.get('address', client.get('pid'))}"
+                                self._window_geoms[wid] = f"{int(at[0])},{int(at[1])} {int(size[0])}x{int(size[1])}"
+                                return wid
+                except (ValueError, TypeError):
+                    return None
+            return None
+
+        info_tool = self._compositor_tool()
+        if info_tool is None:
+            return None
+        try:
+            res = self._run([info_tool])
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if res.returncode != 0:
+            return None
+        if any(self._pid_exists(pid) for pid in pids):
+            return "wayland-output"
+        return None
+
+    def frame_hash(self, window_id: str) -> str | None:
+        if self._which("grim") is not None:
+            cmd = ["grim"]
+            geom = self._window_geoms.get(window_id)
+            if geom:
+                cmd.extend(["-g", geom])
+            cmd.extend(["-t", "ppm", "-"])
+            try:
+                res = self._run(cmd)
+            except (OSError, subprocess.SubprocessError):
+                return None
+            if res.returncode != 0 or not res.stdout:
+                return None
+            return hashlib.sha256(res.stdout).hexdigest()
+
+        if self._which("weston-screenshooter") is not None:
+            try:
+                with tempfile.TemporaryDirectory(prefix="wayland-shot-") as tmp_dir:
+                    shot_env = self._environ()
+                    shot_env["XDG_PICTURES_DIR"] = tmp_dir
+                    proc = subprocess.run(
+                        ["weston-screenshooter"],
+                        cwd=tmp_dir,
+                        env=shot_env,
+                        capture_output=True,
+                        timeout=10,
+                        check=False,
+                    )
+                    if proc.returncode != 0:
+                        return None
+                    shots = sorted(Path(tmp_dir).glob("*.png"))
+                    if not shots:
+                        return None
+                    return hashlib.sha256(shots[-1].read_bytes()).hexdigest()
+            except (OSError, subprocess.SubprocessError):
+                return None
         return None
 
 

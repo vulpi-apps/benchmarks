@@ -1,0 +1,6 @@
+{
+  "appId": "dev.vulpi.mobilebench.capacitor",
+  "appName": "Vulpi Mobile Benchmark",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

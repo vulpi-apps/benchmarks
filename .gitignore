@@ -5,3 +5,12 @@ apps/tauri/target/
 apps/wails/build/
 apps/neutralinojs/dist/
 apps/neutralinojs/bin/
+apps/mobile/*/node_modules/
+apps/mobile/*/target/
+apps/mobile/*/.gradle/
+apps/mobile/*/build/
+apps/mobile/*/Pods/
+apps/mobile/*/DerivedData/
+apps/mobile/*/.dart_tool/
+apps/mobile/*/*.xcodeproj/xcuserdata/
+apps/mobile/tauri/gen/

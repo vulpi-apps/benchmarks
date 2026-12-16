@@ -48,10 +48,11 @@ xvfb-run -a python3 gui_bench.py /path/to/app --runs 10 --cold-runs 3 \
   --idle-seconds 30 --label my-app --output results/my-app-gui.json
 ```
 
-Requires `xdotool` and ImageMagick `import`. Without a display or tools the
-report is `status: "skipped"` with a `skip_reason`. `--display-server wayland`
-is a registered hook that currently reports `skipped`; add a probe to
-`gui_bench.PROBES` to implement it.
+Requires `xdotool` and ImageMagick `import` for X11 (`--display-server x11`).
+Wayland (`--display-server wayland`) uses `WaylandProbe` in `gui_bench.PROBES`
+(`swaymsg`/`hyprctl`/`wayland-info`/`weston-info`/`wlr-randr` + `grim` or
+`weston-screenshooter`). Whenever a display, socket, or capture tool is missing,
+the report cleanly records `status: "skipped"` with an explicit `skip_reason`.
 
 Caveats (also stored in each report under `caveats`):
 
@@ -60,6 +61,38 @@ Caveats (also stored in each report under `caveats`):
 - Cache eviction via `posix_fadvise(DONTNEED)` is not a full cache drop (no `drop_caches`; dentries, inodes and other mappings stay cached).
 - Small samples: with n < 20, p95 is close to the maximum; keep raw samples.
 - Content stability is quantised to the poll interval and includes capture overhead.
+
+### Mobile benchmarks (`run_mobile_benchmarks.py` & `scripts/merge_mobile_results.py`)
+
+Equivalent minimal mobile apps under [`apps/mobile/`](apps/mobile/README.md) compare
+**Vulpi**, **Tauri v2**, **Capacitor**, **React Native**, and **Flutter** sequentially on
+single-SKU GitHub Actions runners (`ubuntu-24.04` for Android; `macos-26` for iOS Simulator / `.ipa`):
+
+```bash
+# Probe available mobile toolchains without building
+python3 run_mobile_benchmarks.py --platform android --probe-only --output /tmp/mobile-android.json
+
+# Run Android suite (requires Android SDK/NDK, JDK 17, Rust, Node, Flutter)
+python3 run_mobile_benchmarks.py --platform android --vulpi-dir ../vulpi \
+  --output results/mobile_android.json --md-out results/mobile_android.md
+
+# Run iOS suite on macOS (requires Xcode, xcrun simctl, CocoaPods, Rust, Node, Flutter)
+python3 run_mobile_benchmarks.py --platform ios --vulpi-dir ../vulpi \
+  --output results/mobile_ios.json --md-out results/mobile_ios.md
+
+# Merge Android + iOS reports into Schema 3.0.0 results/mobile_head_to_head.json
+python3 scripts/merge_mobile_results.py \
+  --android results/mobile_android.json \
+  --ios results/mobile_ios.json \
+  --output results/mobile_head_to_head.json \
+  --md-out results/mobile_head_to_head.md
+```
+
+Mobile methodology invariants:
+
+- **Per-platform separation:** `platforms.android` (`ubuntu-24.04`) and `platforms.ios` (`macos-26`) are never averaged across OSes.
+- **Disk hygiene:** `dev_workspace_bytes` (breakdown: `target_or_build_cache`, `node_modules`, `pods_or_dart_tool`, `sources_and_assets`) is recorded immediately after each framework's build, and intermediate caches (`target/`, `.gradle/`, `DerivedData/`, `.dart_tool/`, `Pods/`, `node_modules/`) are purged before building the next framework (`disk_purged_bytes`).
+- **Best-effort runtime probes:** Cold launch (`adb shell am start -W` / `xcrun simctl launch`) and memory (`dumpsys meminfo` / `ps` + `footprint`) are measured when an emulator/simulator is available, or cleanly marked `runtime_status: "skipped"` with an explicit `runtime_skip_reason` (zero fabricated numbers).
 
 ### IPC dispatch benchmark
 

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vulpi Mobile Benchmark</title>
+</head>
+<body>
+<main>
+  <h1>Vulpi Mobile Benchmark</h1>
+  <p id="status">ready</p>
+</main>
+<script>
+window.addEventListener("load", async function () {
+  var el = document.getElementById("status");
+  if (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke) {
+    try {
+      var res = await window.__TAURI_INTERNALS__.invoke("ping", {});
+      if (el) el.textContent = String(res);
+    } catch (_e) {}
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://vulpi-apps.github.io/schemas/v1/vulpi.config.schema.json",
+  "app_id": "dev.vulpi.mobilebench",
+  "name": "vulpi_mobile_bench",
+  "version": "0.1.0",
+  "description": "Minimal Vulpi mobile benchmark target",
+  "entry": "main.v",
+  "window": {
+    "id": "main",
+    "title": "Vulpi Mobile Benchmark",
+    "width": 420,
+    "height": 840,
+    "url": "vulpi://app/index.html"
+  },
+  "capabilities": {
+    "allow": [
+      {
+        "window": "main",
+        "command": "ping",
+        "origins": ["vulpi://app"]
+      }
+    ]
+  },
+  "mobile": {
+    "bundle_id": "dev.vulpi.mobilebench",
+    "orientation": "portrait",
+    "android": {
+      "min_sdk": 24,
+      "target_sdk": 34,
+      "application_id": "dev.vulpi.mobilebench",
+      "abis": ["arm64-v8a"]
+    },
+    "ios": {
+      "deployment_target": "15.0",
+      "bundle_id": "dev.vulpi.mobilebench"
+    }
+  }
+}

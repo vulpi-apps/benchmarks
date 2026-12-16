@@ -1,0 +1,139 @@
+name: iOS Mobile Benchmarks
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      vulpi_ref:
+        description: "Optional vulpi-apps/vulpi git ref or release tag (defaults to latest release)"
+        required: false
+        default: ""
+        type: string
+      frameworks:
+        description: "Optional space/comma-separated framework subset (default: all 5)"
+        required: false
+        default: ""
+        type: string
+  schedule:
+    - cron: "0 7 * * 1"
+
+env:
+  V_PIN: 4446856e74ef128041009d756a0edbf8967a7130
+
+jobs:
+  ios-benchmarks:
+    name: iOS Simulator & IPA Benchmarks (macos-26)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Checkout benchmarks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: benchmarks
+          persist-credentials: false
+
+      - name: Resolve Vulpi target ref
+        id: resolve_vulpi
+        env:
+          INPUT_REF: ${{ inputs.vulpi_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REF" ]]; then
+            REF="$INPUT_REF"
+          else
+            REF="$(gh release view --repo vulpi-apps/vulpi --json tagName -q .tagName)"
+          fi
+          if [[ -z "$REF" ]]; then
+            echo "::error::Failed to resolve vulpi-apps/vulpi release tag" >&2
+            exit 1
+          fi
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "Resolved vulpi-apps/vulpi ref: $REF"
+
+      - name: Checkout vulpi (${{ steps.resolve_vulpi.outputs.ref }})
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vulpi-apps/vulpi
+          ref: ${{ steps.resolve_vulpi.outputs.ref }}
+          path: vulpi
+          persist-credentials: false
+
+      - name: Setup V
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: ${{ env.V_PIN }}
+
+      - name: Build production V compiler (v -prod self)
+        run: v -prod self
+
+      - name: Setup Rust (with iOS targets)
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - name: Install Tauri CLI (best-effort)
+        run: |
+          cargo install tauri-cli --version "^2" --locked || echo "tauri-cli install failed; runner will mark tauri skipped"
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Setup Flutter SDK (best-effort)
+        continue-on-error: true
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: false
+
+      - name: Build Vulpi CLI (${{ steps.resolve_vulpi.outputs.ref }})
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" ~/.vmodules
+          ln -sfn "$PWD/vulpi" ~/.vmodules/vulpi
+          v -cc clang -prod -path "$PWD|@vlib|@vmodules" \
+            -o "$RUNNER_TEMP/bin/vulpi" ./vulpi/cmd/vulpi
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/vulpi" --version
+
+      - name: Run sequential iOS mobile benchmarks
+        shell: bash
+        env:
+          CI: "true"
+          FRAMEWORKS_INPUT: ${{ inputs.frameworks }}
+        run: |
+          set -euo pipefail
+          extra_args=()
+          if [[ -n "$FRAMEWORKS_INPUT" ]]; then
+            extra_args+=(--frameworks "$FRAMEWORKS_INPUT")
+          fi
+          python3 benchmarks/run_mobile_benchmarks.py \
+            --platform ios \
+            --vulpi-dir ./vulpi \
+            --vulpi-bin "$RUNNER_TEMP/bin/vulpi" \
+            --samples 3 \
+            "${extra_args[@]}" \
+            --output benchmarks/results/mobile_ios.json \
+            --md-out benchmarks/results/mobile_ios.md
+          python3 benchmarks/scripts/merge_mobile_results.py \
+            --ios benchmarks/results/mobile_ios.json \
+            --existing benchmarks/results/mobile_head_to_head.json \
+            --output benchmarks/results/mobile_head_to_head.json \
+            --md-out benchmarks/results/mobile_head_to_head.md
+          cat benchmarks/results/mobile_ios.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload iOS mobile benchmark artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mobile-ios-results
+          path: |
+            benchmarks/results/mobile_ios.json
+            benchmarks/results/mobile_ios.md
+            benchmarks/results/mobile_head_to_head.json
+            benchmarks/results/mobile_head_to_head.md
+          if-no-files-found: error
