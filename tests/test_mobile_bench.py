@@ -120,6 +120,10 @@ class MobileParsersAndDiskHygieneTests(unittest.TestCase):
         self.assertEqual(rmb.select_ios_simulator_udid(runtimes, devices), "IPHONE-UDID")
         self.assertEqual(rmb.parse_simctl_launch_pid("dev.vulpi.mobilebench: 43210\n"), 43210)
 
+        xcode_list = json.dumps({"project": {"schemes": ["vulpi-mobile-bench-tauri_macOS", "vulpi-mobile-bench-tauri_iOS"]}})
+        with mock.patch.object(rmb, "_run_cmd", return_value=mock.Mock(returncode=0, stdout=xcode_list, stderr="")):
+            self.assertEqual(rmb.discover_xcode_scheme(Path("vulpi-mobile-bench-tauri.xcodeproj")), "vulpi-mobile-bench-tauri_iOS")
+
 
 class MobileRunnerSchemaAndSkipTests(unittest.TestCase):
     def test_probe_only_emits_schema_v3_with_explicit_skips(self):
