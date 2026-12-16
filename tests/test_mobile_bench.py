@@ -269,7 +269,7 @@ class MobileWorkflowContractTests(unittest.TestCase):
             self.assertIn("workflow_dispatch:", wf)
             self.assertIn("schedule:", wf)
             self.assertIn("4446856e74ef128041009d756a0edbf8967a7130", wf)
-            self.assertIn("v -prod self", wf)
+            self.assertTrue("v -prod self" in wf or "-prod -o v2 cmd/v" in wf)
             uses_refs = re.findall(r"uses:\s*([^\s#]+)", wf)
             self.assertGreater(len(uses_refs), 0)
             for ref in uses_refs:

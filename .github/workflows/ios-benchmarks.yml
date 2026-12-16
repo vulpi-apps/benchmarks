@@ -85,7 +85,7 @@ jobs:
           persist-credentials: false
           path: _v_bootstrap/vc
 
-      - name: Build production V compiler (v -prod self)
+      - name: Build production V compiler (-prod -cc clang)
         shell: bash
         run: |
           set -euo pipefail
@@ -95,7 +95,8 @@ jobs:
           cd "$v_dir"
           cc -std=c99 -w -o v1 vc/v.c -lm -lpthread
           ./v1 -no-parallel -o v cmd/v
-          ./v -prod self
+          ./v -cc clang -prod -o v2 cmd/v
+          mv v2 v
           echo "$v_dir" >> "$GITHUB_PATH"
           ./v version
 
