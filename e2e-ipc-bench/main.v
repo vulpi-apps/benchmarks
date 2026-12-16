@@ -87,7 +87,7 @@ mut:
 	total_end_ns    i64
 }
 
-fn build_html(batches int, batch_size int, warmup int) string {
+fn build_html() string {
 	return '<!doctype html>
 <html lang="en">
 <head>
@@ -97,8 +97,13 @@ fn build_html(batches int, batch_size int, warmup int) string {
 <body>
 <h1>Vulpi E2E IPC Benchmark</h1>
 <pre id="status">Running...</pre>
-<script>
-window.addEventListener("load", async () => {
+<script src="/bench.js"></script>
+</body>
+</html>'
+}
+
+fn build_script(batches int, batch_size int, warmup int) string {
+	return 'window.addEventListener("load", async () => {
   const warmup = ${warmup};
   const batches = ${batches};
   const batchSize = ${batch_size};
@@ -122,10 +127,7 @@ window.addEventListener("load", async () => {
     statusEl.textContent = "ERROR: " + err.message;
     await window.__vulpi__.invoke("bench.complete", "error:" + String(err));
   }
-});
-</script>
-</body>
-</html>'
+});'
 }
 
 fn format_report(state &BenchState) string {
@@ -227,7 +229,8 @@ fn main() {
 		visible:                    true
 		exit_on_last_window_closed: true
 		assets:                     {
-			'index.html': build_html(batches, batch_size, warmup).bytes()
+			'index.html': build_html().bytes()
+			'bench.js':   build_script(batches, batch_size, warmup).bytes()
 		}
 	}) or { panic(err) }
 
