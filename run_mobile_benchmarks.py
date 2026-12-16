@@ -64,15 +64,23 @@ def _run_cmd(
     env: dict[str, str] | None = None,
     timeout: int = 1200,
 ) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        cmd,
-        cwd=str(cwd) if cwd else None,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        check=False,
-    )
+    try:
+        return subprocess.run(
+            cmd,
+            cwd=str(cwd) if cwd else None,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        err = exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+        msg = f"command timed out after {timeout}s: {' '.join(cmd)}"
+        return subprocess.CompletedProcess(cmd, 124, out, f"{err}\n{msg}".strip())
+    except OSError as exc:
+        return subprocess.CompletedProcess(cmd, 127, "", str(exc))
 
 
 def _timed_cmd(
@@ -381,7 +389,7 @@ def probe_mobile_environment(
     if sys.platform == "darwin" and shutil.which("xcodebuild"):
         xcode_ver = bench._probe_cmd_version(["xcodebuild", "-version"])
         if shutil.which("xcrun"):
-            sc_res = _run_cmd(["xcrun", "simctl", "help"], env=environ, timeout=10)
+            sc_res = _run_cmd(["xcrun", "simctl", "help"], env=environ, timeout=60)
             simctl_ver = "available" if sc_res.returncode == 0 else None
 
     mobile_toolchains: dict[str, Any] = {
@@ -620,8 +628,8 @@ def _measure_ios_simulator_runtime(
             "runtime_status": "skipped",
             "runtime_skip_reason": "iOS Simulator runtime requires macOS with xcrun simctl",
         }
-    rt_res = _run_cmd(["xcrun", "simctl", "list", "-j", "runtimes"], env=env, timeout=20)
-    dev_res = _run_cmd(["xcrun", "simctl", "list", "-j", "devices", "available"], env=env, timeout=20)
+    rt_res = _run_cmd(["xcrun", "simctl", "list", "-j", "runtimes"], env=env, timeout=60)
+    dev_res = _run_cmd(["xcrun", "simctl", "list", "-j", "devices", "available"], env=env, timeout=60)
     udid = select_ios_simulator_udid(rt_res.stdout, dev_res.stdout)
     if not udid:
         return {

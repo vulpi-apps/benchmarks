@@ -151,6 +151,18 @@ class MobileRunnerSchemaAndSkipTests(unittest.TestCase):
             self.assertEqual(fw["status"], "skipped")
             self.assertTrue(fw["skip_reason"])
 
+    def test_run_cmd_handles_timeout_expired_gracefully(self):
+        import subprocess
+
+        with mock.patch.object(
+            rmb.subprocess,
+            "run",
+            side_effect=subprocess.TimeoutExpired(cmd=["xcrun", "simctl", "help"], timeout=60),
+        ):
+            res = rmb._run_cmd(["xcrun", "simctl", "help"], timeout=60)
+        self.assertEqual(res.returncode, 124)
+        self.assertIn("timed out after 60s", res.stderr)
+
     def test_bench_vulpi_android_mocked_records_disk_and_purges_workspace(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
