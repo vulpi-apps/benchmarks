@@ -155,16 +155,12 @@ jobs:
           FRAMEWORKS_INPUT: ${{ inputs.frameworks }}
         run: |
           set -euo pipefail
-          extra_args=()
-          if [[ -n "$FRAMEWORKS_INPUT" ]]; then
-            extra_args+=(--frameworks "$FRAMEWORKS_INPUT")
-          fi
           python3 benchmarks/run_mobile_benchmarks.py \
             --platform android \
             --vulpi-dir ./vulpi \
             --vulpi-bin "$RUNNER_TEMP/bin/vulpi" \
             --samples 3 \
-            "${extra_args[@]}" \
+            ${FRAMEWORKS_INPUT:+--frameworks "$FRAMEWORKS_INPUT"} \
             --output benchmarks/results/mobile_android.json \
             --md-out benchmarks/results/mobile_android.md
           python3 benchmarks/scripts/merge_mobile_results.py \
