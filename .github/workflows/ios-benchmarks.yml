@@ -69,13 +69,35 @@ jobs:
           path: vulpi
           persist-credentials: false
 
-      - name: Setup V
-        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+      - name: Checkout pinned V compiler source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          version: ${{ env.V_PIN }}
+          repository: vlang/v
+          ref: 4446856e74ef128041009d756a0edbf8967a7130
+          persist-credentials: false
+          path: _v_bootstrap
+
+      - name: Checkout matching V bootstrap C source (vlang/vc)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/vc
+          ref: 143a0a8649a3703c8495b11e4ab15ca4c92b359c
+          persist-credentials: false
+          path: _v_bootstrap/vc
 
       - name: Build production V compiler (v -prod self)
-        run: v -prod self
+        shell: bash
+        run: |
+          set -euo pipefail
+          v_dir="$RUNNER_TEMP/v"
+          rm -rf "$v_dir"
+          mv _v_bootstrap "$v_dir"
+          cd "$v_dir"
+          cc -std=c99 -w -o v1 vc/v.c -lm -lpthread
+          ./v1 -no-parallel -o v cmd/v
+          ./v -prod self
+          echo "$v_dir" >> "$GITHUB_PATH"
+          ./v version
 
       - name: Setup Rust (with iOS targets)
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
