@@ -16,6 +16,14 @@ on:
         required: false
         default: ""
         type: string
+      runner:
+        description: "macOS runner SKU (defaults to macos-26; macos-15 fallback if macos-26 is queued)"
+        required: false
+        default: "macos-26"
+        type: choice
+        options:
+          - macos-26
+          - macos-15
   schedule:
     - cron: "0 7 * * 1"
 
@@ -24,8 +32,8 @@ env:
 
 jobs:
   ios-benchmarks:
-    name: iOS Simulator & IPA Benchmarks (macos-26)
-    runs-on: macos-26
+    name: iOS Simulator & IPA Benchmarks (${{ inputs.runner || 'macos-26' }})
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 60
     steps:
       - name: Checkout benchmarks

@@ -263,7 +263,8 @@ class MobileWorkflowContractTests(unittest.TestCase):
         ios_wf = (REPO_DIR / ".github" / "workflows" / "ios-benchmarks.yml").read_text(encoding="utf-8")
 
         self.assertIn("runs-on: ubuntu-24.04", android_wf)
-        self.assertIn("runs-on: macos-26", ios_wf)
+        self.assertIn("macos-26", ios_wf)
+        self.assertIn("runs-on:", ios_wf)
         for wf in (android_wf, ios_wf):
             self.assertIn("workflow_dispatch:", wf)
             self.assertIn("schedule:", wf)
