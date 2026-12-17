@@ -110,26 +110,26 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Head-to-Head Competitor Benchmarks (Same Host)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-16T07:59:12.602421+00:00`
+- **Generated (UTC):** `2026-12-17T00:14:08.489262+00:00`
 - **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`) · `Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)`
-- **CPU / RAM:** `AMD EPYC 7763 64-Core Processor` (4 cores) · `15983.9 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49747273502
-- **Versions:** Vulpi `v0.17.1` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
+- **CPU / RAM:** `AMD EPYC 9V74 80-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49938036065
+- **Versions:** Vulpi `v0.19.0` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
 | Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 12.98 | 10.73 | 1.02 MiB (1,073,464 B) | 1.02 MiB (1,073,464 B) | 1.72 MiB (1,800,770 B) | 287.55 MiB (294,452 KiB) | 453.70 MiB (464,584 KiB) | 3 | 178.6 / 228.1 | 5,425.1 |
-| `Tauri v2` | `ok` | 156.31 | 49.08 | 3.43 MiB (3,593,912 B) | 3.43 MiB (3,593,912 B) | 983.60 MiB (1,031,382,039 B) | 284.48 MiB (291,309 KiB) | 444.11 MiB (454,768 KiB) | 3 | 354.5 / 369.8 | 2,773.5 |
-| `Wails v2` | `ok` | 49.87 | 0.79 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.10 MiB (209,001 KiB) | 361.29 MiB (369,960 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 4.95 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.13 MiB (265,347 KiB) | 564.85 MiB (578,408 KiB) | 6 | 200.0 / 300.0 | 4,488.3 |
-| `Neutralinojs` | `ok` | 0.52 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.54 MiB (282,151 KiB) | 438.49 MiB (449,016 KiB) | 3 | n/a | n/a |
+| `Vulpi (examples/minimal)` | `ok` | 10.35 | 8.56 | 1.03 MiB (1,077,624 B) | 1.03 MiB (1,077,624 B) | 1.72 MiB (1,805,189 B) | 287.23 MiB (294,128 KiB) | 453.84 MiB (464,728 KiB) | 3 | 115.9 / 151.5 | 8,206.4 |
+| `Tauri v2` | `ok` | 116.05 | 38.31 | 3.43 MiB (3,596,568 B) | 3.43 MiB (3,596,568 B) | 983.48 MiB (1,031,254,429 B) | 283.04 MiB (289,832 KiB) | 443.82 MiB (454,476 KiB) | 3 | 260.7 / 279.6 | 3,780.6 |
+| `Wails v2` | `ok` | 37.72 | 0.69 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.12 MiB (209,015 KiB) | 360.46 MiB (369,116 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 3.91 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 257.14 MiB (263,312 KiB) | 561.51 MiB (574,988 KiB) | 6 | 100.0 / 200.0 | 7,204.6 |
+| `Neutralinojs` | `ok` | 0.37 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.49 MiB (282,098 KiB) | 438.62 MiB (449,152 KiB) | 3 | n/a | n/a |
 
 ### Dev Workspace Disk Usage (After Clean Release Build)
 
 | Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |
 |---|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | 1.72 MiB (1,800,770 B) | 1.71 MiB (1,796,267 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
-| `Tauri v2` | 983.60 MiB (1,031,382,039 B) | 983.21 MiB (1,030,965,447 B) | 0.00 MiB (0 B) | 0.40 MiB (416,592 B) |
+| `Vulpi (examples/minimal)` | 1.72 MiB (1,805,189 B) | 1.72 MiB (1,800,686 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
+| `Tauri v2` | 983.48 MiB (1,031,254,429 B) | 983.08 MiB (1,030,837,837 B) | 0.00 MiB (0 B) | 0.40 MiB (416,592 B) |
 | `Wails v2` | 127.13 MiB (133,305,954 B) | 127.12 MiB (133,296,103 B) | 0.00 MiB (0 B) | 0.01 MiB (9,851 B) |
 | `Electron` | 279.88 MiB (293,480,539 B) | 0.00 MiB (0 B) | 279.85 MiB (293,446,656 B) | 0.03 MiB (33,883 B) |
 | `Neutralinojs` | 42.81 MiB (44,893,432 B) | 42.78 MiB (44,852,911 B) | 0.00 MiB (0 B) | 0.04 MiB (40,521 B) |
@@ -148,25 +148,25 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Dez Real-App Comparison (`Vulpi` vs `Tauri v2`)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-16T07:34:01.512681+00:00`
+- **Generated (UTC):** `2026-12-17T00:13:47.792776+00:00`
 - **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`)
-- **CPU / RAM:** `AMD EPYC 7763 64-Core Processor` (4 cores) · `15983.9 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49743585844
-- **Revisions:** Tauri baseline `baseline-tauri-v0.61.0` (`7e9f4a0`) · Vulpi `main` `17dcc17` (`17dcc17`) · Vulpi `v0.17.1`
+- **CPU / RAM:** `AMD EPYC 9V74 80-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49938041079
+- **Revisions:** Tauri baseline `baseline-tauri-v0.61.0` (`7e9f4a0`) · Vulpi `main` `17dcc17` (`17dcc17`) · Vulpi `v0.19.0`
 
 | Target | Status | Clean Release (s) | Incr Rebuild (s) | Stripped Binary | `.deb` Bundle | Clean Release Workspace | Dev+Release Workspace | Live Tree PSS (3s) | Procs | Startup Visible (ms) | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Dez (Tauri v2 baseline)` | `ok` | 291.39 | 88.66 | 16.74 MiB (17,558,080 B) | 156.79 MiB (164,406,168 B) | 2.53 GiB (2,716,364,038 B) | 7.14 GiB (7,667,610,310 B) | 397.74 MiB (407,284 KiB) | 3 | 787.9 | 1000.0 / 1000.0 | 1,351.4 |
-| `Dez (Vulpi)` | `ok` | 69.66 | 55.40 | 6.14 MiB (6,443,416 B) | 67.17 MiB (70,437,666 B) | 500.57 MiB (524,884,961 B) | 521.75 MiB (547,089,906 B) | 395.55 MiB (405,044 KiB) | 3 | 694.7 | 0.0 / 1000.0 | 2,040.8 |
+| `Dez (Tauri v2 baseline)` | `ok` | 235.25 | 74.69 | 16.74 MiB (17,558,080 B) | 156.79 MiB (164,406,004 B) | 2.53 GiB (2,716,364,035 B) | 7.14 GiB (7,667,610,312 B) | 395.91 MiB (405,407 KiB) | 3 | 641.3 | 1000.0 / 1000.0 | 1,351.4 |
+| `Dez (Vulpi)` | `ok` | 59.14 | 47.02 | 6.34 MiB (6,648,984 B) | 67.22 MiB (70,483,674 B) | 500.77 MiB (525,091,099 B) | 522.46 MiB (547,842,683 B) | 392.69 MiB (402,115 KiB) | 3 | 586.2 | 0.0 / 1000.0 | 3,333.3 |
 
 ### Dez Disk Usage Breakdown (Clean Release vs Combined Dev+Release)
 
 | Target | Mode | Total Workspace | Backend Target / Build Cache | `node_modules` | Shared Sidecars & Fonts | Sources & `dist/` |
 |---|---|---:|---:|---:|---:|---:|
-| `Dez (Tauri v2 baseline)` | Clean Release | 2.53 GiB (2,716,364,038 B) | 2.04 GiB (2,192,665,846 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
-| `Dez (Tauri v2 baseline)` | Dev + Release | 7.14 GiB (7,667,610,310 B) | 6.65 GiB (7,143,912,118 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
-| `Dez (Vulpi)` | Clean Release | 500.57 MiB (524,884,961 B) | 18.30 MiB (19,185,337 B) | 161.85 MiB (169,710,656 B) | 302.53 MiB (317,229,378 B) | 17.89 MiB (18,759,590 B) |
-| `Dez (Vulpi)` | Dev + Release | 521.75 MiB (547,089,906 B) | 39.47 MiB (41,390,282 B) | 161.85 MiB (169,710,656 B) | 302.53 MiB (317,229,378 B) | 17.89 MiB (18,759,590 B) |
+| `Dez (Tauri v2 baseline)` | Clean Release | 2.53 GiB (2,716,364,035 B) | 2.04 GiB (2,192,665,843 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
+| `Dez (Tauri v2 baseline)` | Dev + Release | 7.14 GiB (7,667,610,312 B) | 6.65 GiB (7,143,912,120 B) | 177.69 MiB (186,322,798 B) | 302.53 MiB (317,229,378 B) | 19.21 MiB (20,146,016 B) |
+| `Dez (Vulpi)` | Clean Release | 500.77 MiB (525,091,099 B) | 18.49 MiB (19,391,475 B) | 161.85 MiB (169,710,656 B) | 302.53 MiB (317,229,378 B) | 17.89 MiB (18,759,590 B) |
+| `Dez (Vulpi)` | Dev + Release | 522.46 MiB (547,842,683 B) | 40.19 MiB (42,143,059 B) | 161.85 MiB (169,710,656 B) | 302.53 MiB (317,229,378 B) | 17.89 MiB (18,759,590 B) |
 
 ### Methodology Notes
 
