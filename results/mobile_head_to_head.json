@@ -1,26 +1,26 @@
 {
   "schema_version": "3.0.0",
-  "generated_at": "2026-12-16T19:20:39.145401+00:00",
-  "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49847379769",
-  "run_id": "49847379769",
+  "generated_at": "2026-12-17T00:57:09.669530+00:00",
+  "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936990926",
+  "run_id": "49936990926",
   "run_urls": {
-    "android": "https://github.com/vulpi-apps/benchmarks/actions/runs/49847379769",
-    "ios": "https://github.com/vulpi-apps/benchmarks/actions/runs/49872546505"
+    "android": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936990926",
+    "ios": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936998748"
   },
   "run_ids": {
-    "android": "49847379769",
-    "ios": "49872546505"
+    "android": "49936990926",
+    "ios": "49936998748"
   },
   "environment": {
     "android": {
-      "timestamp_utc": "2026-12-16T16:46:00.538140+00:00",
+      "timestamp_utc": "2026-12-17T00:16:10.264959+00:00",
       "hostname": "runnervmdxvd2",
       "os": "Linux",
       "os_release": "7.0.0-1020-azure",
       "kernel": "Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)",
       "platform": "android",
       "arch": "x86_64",
-      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
       "cpu_count": 4,
       "ram_total_bytes": 16760320000,
       "ram_total_mib": 15983.9,
@@ -52,7 +52,7 @@
       "sample_sizes": {},
       "mobile_toolchains": {
         "v": "V 0.5.3",
-        "vulpi": "v0.17.1",
+        "vulpi": "v0.19.0",
         "vulpi_cli": "/home/runner/work/_temp/bin/vulpi",
         "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
         "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
@@ -79,18 +79,18 @@
         "cocoapods": null
       },
       "github_actions": {
-        "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49847379769",
-        "run_id": "49847379769",
-        "run_number": "2",
+        "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936990926",
+        "run_id": "49936990926",
+        "run_number": "3",
         "workflow": "Android Mobile Benchmarks",
         "repository": "vulpi-apps/benchmarks",
         "ref": "refs/heads/main",
-        "sha": "2b09c1df0aaf42d252813dfe88a16937a4c37b83"
+        "sha": "f2611015eb64e0819e79b281caebdf9ff6cb148f"
       }
     },
     "ios": {
-      "timestamp_utc": "2026-12-16T19:00:01.403279+00:00",
-      "hostname": "iad20-fj924-b1e47aae-b115-48f4-9b36-6c2ed8a7689a-8245C67682FE.local",
+      "timestamp_utc": "2026-12-17T00:29:49.586040+00:00",
+      "hostname": "sjc22-bt150-b3f2db1e-0bb1-45ef-8964-1f67d32e6fd6-F6D741E18444.local",
       "os": "Darwin",
       "os_release": "25.6.0",
       "kernel": "Darwin 25.6.0 (Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE)",
@@ -123,7 +123,7 @@
       "sample_sizes": {},
       "mobile_toolchains": {
         "v": "V 0.5.3 4446856",
-        "vulpi": "v0.17.1",
+        "vulpi": "v0.19.0",
         "vulpi_cli": "/Users/runner/work/_temp/bin/vulpi",
         "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
         "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
@@ -150,13 +150,13 @@
         "cocoapods": "1.17.0"
       },
       "github_actions": {
-        "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49872546505",
-        "run_id": "49872546505",
-        "run_number": "7",
+        "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936998748",
+        "run_id": "49936998748",
+        "run_number": "8",
         "workflow": "iOS Mobile Benchmarks",
         "repository": "vulpi-apps/benchmarks",
         "ref": "refs/heads/main",
-        "sha": "7bb04c58e90526563c70f26219d48932a9c70b16"
+        "sha": "f2611015eb64e0819e79b281caebdf9ff6cb148f"
       }
     }
   },
@@ -165,19 +165,19 @@
       "platform": "android",
       "status": "ok",
       "skip_reason": null,
-      "generated_at": "2026-12-16T16:46:00.538140+00:00",
+      "generated_at": "2026-12-17T00:16:10.264959+00:00",
       "runner_os": "ubuntu-24.04",
-      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49847379769",
-      "run_id": "49847379769",
+      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936990926",
+      "run_id": "49936990926",
       "environment": {
-        "timestamp_utc": "2026-12-16T16:46:00.538140+00:00",
+        "timestamp_utc": "2026-12-17T00:16:10.264959+00:00",
         "hostname": "runnervmdxvd2",
         "os": "Linux",
         "os_release": "7.0.0-1020-azure",
         "kernel": "Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)",
         "platform": "android",
         "arch": "x86_64",
-        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
         "cpu_count": 4,
         "ram_total_bytes": 16760320000,
         "ram_total_mib": 15983.9,
@@ -209,7 +209,7 @@
         "sample_sizes": {},
         "mobile_toolchains": {
           "v": "V 0.5.3",
-          "vulpi": "v0.17.1",
+          "vulpi": "v0.19.0",
           "vulpi_cli": "/home/runner/work/_temp/bin/vulpi",
           "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
           "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
@@ -236,13 +236,13 @@
           "cocoapods": null
         },
         "github_actions": {
-          "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49847379769",
-          "run_id": "49847379769",
-          "run_number": "2",
+          "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936990926",
+          "run_id": "49936990926",
+          "run_number": "3",
           "workflow": "Android Mobile Benchmarks",
           "repository": "vulpi-apps/benchmarks",
           "ref": "refs/heads/main",
-          "sha": "2b09c1df0aaf42d252813dfe88a16937a4c37b83"
+          "sha": "f2611015eb64e0819e79b281caebdf9ff6cb148f"
         }
       },
       "frameworks": [
@@ -251,31 +251,31 @@
           "name": "Vulpi",
           "framework": "vulpi",
           "platform": "android",
-          "version": "v0.17.1",
+          "version": "v0.19.0",
           "core_language": "V",
           "renderer": "android.webkit.WebView (JNI)",
           "status": "ok",
           "skip_reason": null,
           "build_command": "vulpi bundle --format apk .",
-          "clean_build_s": 23.058,
+          "clean_build_s": 39.459,
           "clean_build_samples_s": [
-            23.058
+            39.459
           ],
-          "incremental_rebuild_s": 10.278,
+          "incremental_rebuild_s": 14.05,
           "artifact_path": "vulpi_mobile_bench-release.apk",
           "artifact_type": "apk",
-          "artifact_size_bytes": 614914,
+          "artifact_size_bytes": 643586,
           "artifact_variants": {
-            "apk_arm64_v8a": 614914
+            "apk_arm64_v8a": 643586
           },
-          "dev_workspace_bytes": 7685854,
+          "dev_workspace_bytes": 8020548,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 7682403,
+            "target_or_build_cache": 8017097,
             "node_modules": 0,
             "pods_or_dart_tool": 0,
             "sources_and_assets": 3451
           },
-          "disk_purged_bytes": 7685854,
+          "disk_purged_bytes": 8020548,
           "runtime_status": "skipped",
           "runtime_skip_reason": "no booted Android emulator and /dev/kvm unavailable for headless AVD acceleration",
           "cold_launch_ms": null,
@@ -292,25 +292,25 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "cargo tauri android build --apk --ci --target aarch64",
-          "clean_build_s": 236.147,
+          "clean_build_s": 283.643,
           "clean_build_samples_s": [
-            236.147
+            283.643
           ],
-          "incremental_rebuild_s": 15.045,
+          "incremental_rebuild_s": 18.256,
           "artifact_path": "app-universal-release-unsigned.apk",
           "artifact_type": "apk",
           "artifact_size_bytes": 5729632,
           "artifact_variants": {
             "apk_arm64_v8a": 5729632
           },
-          "dev_workspace_bytes": 2504056674,
+          "dev_workspace_bytes": 2504124147,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 2503958595,
+            "target_or_build_cache": 2504026068,
             "node_modules": 0,
             "pods_or_dart_tool": 0,
             "sources_and_assets": 98079
           },
-          "disk_purged_bytes": 2504768088,
+          "disk_purged_bytes": 2504891055,
           "runtime_status": "skipped",
           "runtime_skip_reason": "no booted Android emulator and /dev/kvm unavailable for headless AVD acceleration",
           "cold_launch_ms": null,
@@ -327,25 +327,25 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "npx cap sync android && ./gradlew assembleRelease --no-daemon",
-          "clean_build_s": 75.125,
+          "clean_build_s": 92.174,
           "clean_build_samples_s": [
-            75.125
+            92.174
           ],
-          "incremental_rebuild_s": 13.388,
+          "incremental_rebuild_s": 17.051,
           "artifact_path": "app-release-unsigned.apk",
           "artifact_type": "apk",
           "artifact_size_bytes": 3107517,
           "artifact_variants": {
             "apk_universal": 3107517
           },
-          "dev_workspace_bytes": 1057646267,
+          "dev_workspace_bytes": 1057646467,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 1014866210,
-            "node_modules": 42449352,
+            "target_or_build_cache": 1014866312,
+            "node_modules": 42449450,
             "pods_or_dart_tool": 0,
             "sources_and_assets": 330705
           },
-          "disk_purged_bytes": 1058308239,
+          "disk_purged_bytes": 1058226049,
           "runtime_status": "skipped",
           "runtime_skip_reason": "no booted Android emulator and /dev/kvm unavailable for headless AVD acceleration",
           "cold_launch_ms": null,
@@ -362,25 +362,25 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "./gradlew assembleRelease --no-daemon",
-          "clean_build_s": 221.104,
+          "clean_build_s": 249.097,
           "clean_build_samples_s": [
-            221.104
+            249.097
           ],
-          "incremental_rebuild_s": 24.555,
+          "incremental_rebuild_s": 27.972,
           "artifact_path": "app-release.apk",
           "artifact_type": "apk",
           "artifact_size_bytes": 54073223,
           "artifact_variants": {
             "apk_universal": 54073223
           },
-          "dev_workspace_bytes": 4288025791,
+          "dev_workspace_bytes": 4288029569,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 4027751600,
-            "node_modules": 259635955,
+            "target_or_build_cache": 4027751567,
+            "node_modules": 259639766,
             "pods_or_dart_tool": 0,
             "sources_and_assets": 638236
           },
-          "disk_purged_bytes": 4288199622,
+          "disk_purged_bytes": 4288203444,
           "runtime_status": "skipped",
           "runtime_skip_reason": "no booted Android emulator and /dev/kvm unavailable for headless AVD acceleration",
           "cold_launch_ms": null,
@@ -397,25 +397,25 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "flutter build apk --release --target-platform android-arm64",
-          "clean_build_s": 125.423,
+          "clean_build_s": 145.66,
           "clean_build_samples_s": [
-            125.423
+            145.66
           ],
-          "incremental_rebuild_s": 8.933,
+          "incremental_rebuild_s": 10.795,
           "artifact_path": "app-release.apk",
           "artifact_type": "apk",
           "artifact_size_bytes": 13596809,
           "artifact_variants": {
             "apk_arm64_v8a": 13596809
           },
-          "dev_workspace_bytes": 2377030446,
+          "dev_workspace_bytes": 2377018145,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 2358967595,
+            "target_or_build_cache": 2358955294,
             "node_modules": 0,
             "pods_or_dart_tool": 17972792,
             "sources_and_assets": 90059
           },
-          "disk_purged_bytes": 2377272885,
+          "disk_purged_bytes": 2377261740,
           "runtime_status": "skipped",
           "runtime_skip_reason": "no booted Android emulator and /dev/kvm unavailable for headless AVD acceleration",
           "cold_launch_ms": null,
@@ -427,13 +427,13 @@
       "platform": "ios",
       "status": "ok",
       "skip_reason": null,
-      "generated_at": "2026-12-16T19:00:01.403279+00:00",
+      "generated_at": "2026-12-17T00:29:49.586040+00:00",
       "runner_os": "macos-26",
-      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49872546505",
-      "run_id": "49872546505",
+      "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936998748",
+      "run_id": "49936998748",
       "environment": {
-        "timestamp_utc": "2026-12-16T19:00:01.403279+00:00",
-        "hostname": "iad20-fj924-b1e47aae-b115-48f4-9b36-6c2ed8a7689a-8245C67682FE.local",
+        "timestamp_utc": "2026-12-17T00:29:49.586040+00:00",
+        "hostname": "sjc22-bt150-b3f2db1e-0bb1-45ef-8964-1f67d32e6fd6-F6D741E18444.local",
         "os": "Darwin",
         "os_release": "25.6.0",
         "kernel": "Darwin 25.6.0 (Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE)",
@@ -466,7 +466,7 @@
         "sample_sizes": {},
         "mobile_toolchains": {
           "v": "V 0.5.3 4446856",
-          "vulpi": "v0.17.1",
+          "vulpi": "v0.19.0",
           "vulpi_cli": "/Users/runner/work/_temp/bin/vulpi",
           "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
           "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
@@ -493,13 +493,13 @@
           "cocoapods": "1.17.0"
         },
         "github_actions": {
-          "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49872546505",
-          "run_id": "49872546505",
-          "run_number": "7",
+          "run_url": "https://github.com/vulpi-apps/benchmarks/actions/runs/49936998748",
+          "run_id": "49936998748",
+          "run_number": "8",
           "workflow": "iOS Mobile Benchmarks",
           "repository": "vulpi-apps/benchmarks",
           "ref": "refs/heads/main",
-          "sha": "7bb04c58e90526563c70f26219d48932a9c70b16"
+          "sha": "f2611015eb64e0819e79b281caebdf9ff6cb148f"
         }
       },
       "frameworks": [
@@ -508,47 +508,47 @@
           "name": "Vulpi",
           "framework": "vulpi",
           "platform": "ios",
-          "version": "v0.17.1",
+          "version": "v0.19.0",
           "core_language": "V",
           "renderer": "UIKit + WKWebView",
           "status": "ok",
           "skip_reason": null,
           "build_command": "vulpi bundle --format ios-app .",
-          "clean_build_s": 16.058,
+          "clean_build_s": 19.498,
           "clean_build_samples_s": [
-            16.058
+            19.498
           ],
-          "incremental_rebuild_s": 14.395,
+          "incremental_rebuild_s": 11.85,
           "artifact_path": "Vulpi_mobile_bench.app",
           "artifact_type": "app",
-          "artifact_size_bytes": 1306223,
+          "artifact_size_bytes": 1352552,
           "artifact_variants": {
-            "ios_sim_app": 1306223,
-            "ipa_unsigned": 512038
+            "ios_sim_app": 1352552,
+            "ipa_unsigned": 526865
           },
-          "dev_workspace_bytes": 7920507,
+          "dev_workspace_bytes": 8156128,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 7917056,
+            "target_or_build_cache": 8152677,
             "node_modules": 0,
             "pods_or_dart_tool": 0,
             "sources_and_assets": 3451
           },
-          "disk_purged_bytes": 14991349,
+          "disk_purged_bytes": 15397441,
           "runtime_status": "ok",
           "runtime_skip_reason": null,
           "cold_launch_ms": {
             "n": 3,
-            "min_ms": 1614.626,
-            "p50_ms": 2295.486,
-            "median_ms": 2295.486,
-            "p95_ms": 2597.204,
-            "max_ms": 2597.204,
-            "mean_ms": 2169.106,
-            "stdev_ms": 503.333,
+            "min_ms": 2290.7,
+            "p50_ms": 6893.385,
+            "median_ms": 6893.385,
+            "p95_ms": 13251.907,
+            "max_ms": 13251.907,
+            "mean_ms": 7478.664,
+            "stdev_ms": 5503.992,
             "samples_ms": [
-              2597.204,
-              2295.486,
-              1614.626
+              13251.907,
+              2290.7,
+              6893.385
             ]
           },
           "memory_kib": {
@@ -561,9 +561,9 @@
               17408
             ],
             "rss_samples_kib": [
-              162432,
-              165184,
-              165648
+              162544,
+              165648,
+              165568
             ]
           }
         },
@@ -587,7 +587,7 @@
           "artifact_variants": {},
           "dev_workspace_bytes": null,
           "dev_breakdown_bytes": null,
-          "disk_purged_bytes": 1000892,
+          "disk_purged_bytes": 1003682,
           "runtime_status": "skipped",
           "runtime_skip_reason": "tauri mobile build failed: Intermediates.noindex/vulpi-mobile-bench-tauri.build/debug-iphonesimulator/vulpi-mobile-bench-tauri_iOS.build/Script-306D1AA5B874265C38932304.sh (in target 'vulpi-mobile-bench-tauri_iOS' from project 'vulpi-mobile-bench-tauri')\n\tBuilding project vulpi-mobile-bench-tauri with scheme vulpi-mobile-bench-tauri_iOS and configuration Release\n(2 failures)",
           "cold_launch_ms": null,
@@ -604,53 +604,53 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "npx cap sync ios && xcodebuild -workspace App.xcworkspace -scheme App -sdk iphonesimulator -configuration Release build",
-          "clean_build_s": 63.152,
+          "clean_build_s": 70.088,
           "clean_build_samples_s": [
-            63.152
+            70.088
           ],
-          "incremental_rebuild_s": 4.276,
+          "incremental_rebuild_s": 3.304,
           "artifact_path": "App.app",
           "artifact_type": "app",
           "artifact_size_bytes": 3763895,
           "artifact_variants": {
             "ios_sim_app": 3763895
           },
-          "dev_workspace_bytes": 388301123,
+          "dev_workspace_bytes": 388309572,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 366733851,
+            "target_or_build_cache": 366742300,
             "node_modules": 21137378,
             "pods_or_dart_tool": 125013,
             "sources_and_assets": 304881
           },
-          "disk_purged_bytes": 388351497,
+          "disk_purged_bytes": 388360196,
           "runtime_status": "ok",
           "runtime_skip_reason": null,
           "cold_launch_ms": {
             "n": 3,
-            "min_ms": 1812.82,
-            "p50_ms": 2419.603,
-            "median_ms": 2419.603,
-            "p95_ms": 17208.063,
-            "max_ms": 17208.063,
-            "mean_ms": 7146.828,
-            "stdev_ms": 8718.565,
+            "min_ms": 1376.319,
+            "p50_ms": 26861.075,
+            "median_ms": 26861.075,
+            "p95_ms": 28760.744,
+            "max_ms": 28760.744,
+            "mean_ms": 18999.379,
+            "stdev_ms": 15291.546,
             "samples_ms": [
-              17208.063,
-              2419.603,
-              1812.82
+              26861.075,
+              28760.744,
+              1376.319
             ]
           },
           "memory_kib": {
             "method": "macos_simctl_ps_footprint",
-            "footprint_kib": 24576,
-            "rss_kib": 226832,
+            "footprint_kib": 26624,
+            "rss_kib": 219744,
             "footprint_samples_kib": [
-              24576,
+              26624,
               24576
             ],
             "rss_samples_kib": [
-              203808,
-              226832
+              131664,
+              219744
             ]
           }
         },
@@ -665,55 +665,53 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "xcodebuild -workspace VulpiMobileBenchRN.xcworkspace -scheme VulpiMobileBenchRN -sdk iphonesimulator -configuration Release build",
-          "clean_build_s": 100.897,
+          "clean_build_s": 128.979,
           "clean_build_samples_s": [
-            100.897
+            128.979
           ],
-          "incremental_rebuild_s": 16.735,
+          "incremental_rebuild_s": 23.616,
           "artifact_path": "VulpiMobileBenchRN.app",
           "artifact_type": "app",
           "artifact_size_bytes": 28249918,
           "artifact_variants": {
             "ios_sim_app": 28249918
           },
-          "dev_workspace_bytes": 1159374345,
+          "dev_workspace_bytes": 1159469279,
           "dev_breakdown_bytes": {
-            "target_or_build_cache": 552843241,
-            "node_modules": 249630530,
+            "target_or_build_cache": 552937604,
+            "node_modules": 249631101,
             "pods_or_dart_tool": 356186823,
             "sources_and_assets": 713751
           },
-          "disk_purged_bytes": 1159452198,
+          "disk_purged_bytes": 1159526652,
           "runtime_status": "ok",
           "runtime_skip_reason": null,
           "cold_launch_ms": {
             "n": 3,
-            "min_ms": 1223.153,
-            "p50_ms": 1611.994,
-            "median_ms": 1611.994,
-            "p95_ms": 2704.573,
-            "max_ms": 2704.573,
-            "mean_ms": 1846.573,
-            "stdev_ms": 768.064,
+            "min_ms": 1540.171,
+            "p50_ms": 1721.257,
+            "median_ms": 1721.257,
+            "p95_ms": 16167.563,
+            "max_ms": 16167.563,
+            "mean_ms": 6476.33,
+            "stdev_ms": 8393.342,
             "samples_ms": [
-              2704.573,
-              1611.994,
-              1223.153
+              16167.563,
+              1721.257,
+              1540.171
             ]
           },
           "memory_kib": {
             "method": "macos_simctl_ps_footprint",
             "footprint_kib": 17408,
-            "rss_kib": 150064,
+            "rss_kib": 150144,
             "footprint_samples_kib": [
               17408,
-              17408,
-              16384
+              17408
             ],
             "rss_samples_kib": [
-              143984,
-              150064,
-              149872
+              148544,
+              150144
             ]
           }
         },
@@ -728,11 +726,11 @@
           "status": "ok",
           "skip_reason": null,
           "build_command": "flutter build ios --release --no-codesign",
-          "clean_build_s": 67.629,
+          "clean_build_s": 93.676,
           "clean_build_samples_s": [
-            67.629
+            93.676
           ],
-          "incremental_rebuild_s": 20.078,
+          "incremental_rebuild_s": 29.134,
           "artifact_path": "Runner.app",
           "artifact_type": "app",
           "artifact_size_bytes": 12765502,
