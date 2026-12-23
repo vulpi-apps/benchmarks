@@ -70,21 +70,27 @@ fn percentile_sorted(sorted []f64, pct int) f64 {
 		return 0.0
 	}
 	k := int(math.ceil(f64(sorted.len * pct) / 100.0))
-	idx := if k < 1 { 0 } else if k > sorted.len { sorted.len - 1 } else { k - 1 }
+	idx := if k < 1 {
+		0
+	} else if k > sorted.len {
+		sorted.len - 1
+	} else {
+		k - 1
+	}
 	return sorted[idx]
 }
 
 struct BenchState {
 mut:
-	sw              time.StopWatch = time.new_stopwatch()
-	batch_start_ns  i64
-	batches         int
-	batch_size      int
-	warmup          int
-	output          string
-	batch_rtt_us    []f64
-	total_start_ns  i64
-	total_end_ns    i64
+	sw             time.StopWatch = time.new_stopwatch()
+	batch_start_ns i64
+	batches        int
+	batch_size     int
+	warmup         int
+	output         string
+	batch_rtt_us   []f64
+	total_start_ns i64
+	total_end_ns   i64
 }
 
 fn build_html() string {

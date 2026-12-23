@@ -155,7 +155,7 @@ jobs:
           FRAMEWORKS_INPUT: ${{ inputs.frameworks }}
         run: |
           set -euo pipefail
-          python3 benchmarks/run_mobile_benchmarks.py \
+          v run benchmarks/run_mobile_benchmarks.vsh \
             --platform android \
             --vulpi-dir ./vulpi \
             --vulpi-bin "$RUNNER_TEMP/bin/vulpi" \
@@ -163,7 +163,7 @@ jobs:
             ${FRAMEWORKS_INPUT:+--frameworks "$FRAMEWORKS_INPUT"} \
             --output benchmarks/results/mobile_android.json \
             --md-out benchmarks/results/mobile_android.md
-          python3 benchmarks/scripts/merge_mobile_results.py \
+          v run benchmarks/scripts/merge_mobile_results.vsh \
             --android benchmarks/results/mobile_android.json \
             --existing benchmarks/results/mobile_head_to_head.json \
             --output benchmarks/results/mobile_head_to_head.json \

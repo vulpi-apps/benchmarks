@@ -14,73 +14,53 @@ on:
     branches: [main]
 
 jobs:
-  python-harness:
-    name: Python Unit Tests & Harness Smoke
+  v-harness:
+    name: Pure V Unit Tests & Harness Smoke
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout benchmarks
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - name: Syntax & unit tests
-        run: |
-          python3 -m py_compile bench.py gui_bench.py run_competitors.py run_head_to_head.py run_mobile_benchmarks.py scripts/merge_mobile_results.py generate_report.py tests/test_bench.py tests/test_gui_bench.py tests/test_head_to_head.py tests/test_mobile_bench.py
-          python3 -m unittest discover -s tests -v
-          python3 generate_report.py --check
-          bash -n run-ipc-bench.sh
-          bash -n run-e2e-ipc-bench.sh
-          bash -n run-binary-ipc-bench.sh
+      - name: Setup V
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: 4446856e74ef128041009d756a0edbf8967a7130
 
-      - name: Bench.py schema v3 smoke test
+      - name: Format, vet, unit tests, and report sync check
         run: |
-          python3 bench.py /bin/true --runs 3 --cold-runs 1 --warmup 1 \
+          v fmt -verify .
+          v vet .
+          v test .
+          v run generate_report.vsh --check
+
+      - name: bench.vsh schema v3 smoke test
+        run: |
+          v run bench.vsh /bin/true --runs 3 --cold-runs 1 --warmup 1 \
             --label ci-smoke --output /tmp/ci-smoke.json --md-out /tmp/ci-smoke.md
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/ci-smoke.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          assert d["startup"]["n"] == 3
-          assert d["startup_cold"]["n"] == 1
-          assert d["environment"]["os"] == "Linux"
-          assert Path("/tmp/ci-smoke.md").exists()
-          '
+          jq -e '.schema_version == "3.0.0" and .startup.n == 3 and .startup_cold.n == 1 and .environment.os == "Linux"' /tmp/ci-smoke.json >/dev/null
+          test -f /tmp/ci-smoke.md
 
       - name: Competitor harness probe smoke test
         run: |
-          python3 run_competitors.py --probe-only \
+          v run run_competitors.vsh --probe-only \
             --json-out /tmp/comp-probe.json --md-out /tmp/comp-probe.md
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/comp-probe.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          ids = [f["id"] for f in d["frameworks"]]
-          assert ids == ["vulpi-minimal", "electron", "tauri", "wails", "neutralinojs"]
-          assert all(f["status"] == "skipped" for f in d["frameworks"])
-          '
+          jq -e '.schema_version == "3.0.0" and ([.frameworks[].id] == ["vulpi-minimal", "electron", "tauri", "wails", "neutralinojs"]) and ([.frameworks[].status] | all(. == "skipped"))' /tmp/comp-probe.json >/dev/null
 
       - name: Mobile benchmark probe & merge smoke test
         run: |
-          python3 run_mobile_benchmarks.py --platform android --probe-only \
+          v run run_mobile_benchmarks.vsh --platform android --probe-only \
             --output /tmp/mobile-android-probe.json --md-out /tmp/mobile-android-probe.md
-          python3 run_mobile_benchmarks.py --platform ios --probe-only \
+          v run run_mobile_benchmarks.vsh --platform ios --probe-only \
             --output /tmp/mobile-ios-probe.json --md-out /tmp/mobile-ios-probe.md
-          python3 scripts/merge_mobile_results.py \
+          v run scripts/merge_mobile_results.vsh \
             --android /tmp/mobile-android-probe.json \
             --ios /tmp/mobile-ios-probe.json \
             --output /tmp/mobile-merged-probe.json \
             --md-out /tmp/mobile-merged-probe.md
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/mobile-merged-probe.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          assert len(d["platforms"]["android"]["frameworks"]) == 5
-          assert len(d["platforms"]["ios"]["frameworks"]) == 5
-          '
+          jq -e '.schema_version == "3.0.0" and (.platforms.android.frameworks | length == 5) and (.platforms.ios.frameworks | length == 5)' /tmp/mobile-merged-probe.json >/dev/null
 
   ipc-bench-smoke:
     name: Vulpi IPC & Minimal Competitor Smoke
@@ -136,31 +116,15 @@ jobs:
           WARMUP: "1000"
           OUTPUT: /tmp/vulpi-ipc-smoke.json
         run: |
-          bash -n benchmarks/run-ipc-bench.sh
-          ./benchmarks/run-ipc-bench.sh
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/vulpi-ipc-smoke.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          assert len(d["scenarios"]) == 2
-          assert all(s["iterations"] == 10000 for s in d["scenarios"])
-          '
+          v run benchmarks/run_ipc_bench.vsh
+          jq -e '.schema_version == "3.0.0" and (.scenarios | length == 2) and ([.scenarios[].iterations] | all(. == 10000))' /tmp/vulpi-ipc-smoke.json >/dev/null
 
       - name: Run vulpi-minimal competitor harness smoke
         run: |
-          python3 benchmarks/run_competitors.py --framework vulpi-minimal --build --runs 3 --cold-runs 1 --warmup 1 \
+          v run benchmarks/run_competitors.vsh --framework vulpi-minimal --build --runs 3 --cold-runs 1 --warmup 1 \
             --vulpi-dir ./vulpi \
             --json-out /tmp/vulpi-comp-smoke.json --md-out /tmp/vulpi-comp-smoke.md
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/vulpi-comp-smoke.json").read_text())
-          by_id = {f["id"]: f for f in d["frameworks"]}
-          assert by_id["vulpi-minimal"]["status"] == "ok"
-          assert by_id["vulpi-minimal"]["measurement"]["startup_warm"]["n"] == 3
-          assert by_id["vulpi-minimal"]["measurement"]["binary_size_bytes"] > 0
-          '
+          jq -e '(.frameworks[] | select(.id == "vulpi-minimal") | .status == "ok" and .measurement.startup_warm.n == 3 and .measurement.binary_size_bytes > 0)' /tmp/vulpi-comp-smoke.json >/dev/null
 
       - name: Run e2e-ipc-bench smoke under Xvfb
         env:
@@ -170,42 +134,26 @@ jobs:
           WARMUP: "5"
           OUTPUT: /tmp/vulpi-e2e-ipc-smoke.json
         run: |
-          xvfb-run -a ./benchmarks/run-e2e-ipc-bench.sh
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/vulpi-e2e-ipc-smoke.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          assert d["iterations"] == 50
-          assert d["rtt_us"]["p50_us"] > 0
-          '
+          xvfb-run -a v run benchmarks/run_e2e_ipc_bench.vsh
+          jq -e '.schema_version == "3.0.0" and .iterations == 50 and .rtt_us.p50_us > 0' /tmp/vulpi-e2e-ipc-smoke.json >/dev/null
 
       - name: Run binary-ipc-bench and 1 GiB streaming smoke
         env:
           CI: "true"
           OUTPUT: /tmp/vulpi-binary-ipc-smoke.json
         run: |
-          bash -n benchmarks/run-binary-ipc-bench.sh
-          ./benchmarks/run-binary-ipc-bench.sh
-          python3 -c '
-          import json
-          from pathlib import Path
-          d = json.loads(Path("/tmp/vulpi-binary-ipc-smoke.json").read_text())
-          assert d["schema_version"] == "3.0.0"
-          assert [p["label"] for p in d["payload_comparison"]] == ["4KiB", "64KiB", "1MiB", "16MiB"]
-          assert d["large_asset_streaming"]["fixture_size_bytes"] == 1073741824
-          assert d["large_asset_streaming"]["rss_hwm_kb"] < 262144
-          '
+          v run benchmarks/run_binary_ipc_bench.vsh
+          jq -e '.schema_version == "3.0.0" and ([.payload_comparison[].label] == ["4KiB", "64KiB", "1MiB", "16MiB"]) and .large_asset_streaming.fixture_size_bytes == 1073741824 and .large_asset_streaming.rss_hwm_kb < 262144' /tmp/vulpi-binary-ipc-smoke.json >/dev/null
 
   ci-gate:
     name: CI Gate
-    needs: [python-harness, ipc-bench-smoke]
+    needs: [v-harness, ipc-bench-smoke]
     if: always()
     runs-on: ubuntu-24.04
     steps:
       - name: Check required jobs
         run: |
-          if [[ "${{ needs.python-harness.result }}" != "success" || "${{ needs.ipc-bench-smoke.result }}" != "success" ]]; then
+          if [[ "${{ needs.v-harness.result }}" != "success" || "${{ needs.ipc-bench-smoke.result }}" != "success" ]]; then
             echo "One or more required jobs failed"
             exit 1
           fi
