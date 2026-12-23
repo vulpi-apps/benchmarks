@@ -1,8 +1,8 @@
 module benchlib
 
-import json2
 import os
 import strings
+import x.json2
 
 pub const default_head_to_head_json = os.join_path(repo_root, 'results', 'head_to_head.json')
 pub const default_dez_comparison_json = os.join_path(repo_root, 'results', 'dez_comparison.json')

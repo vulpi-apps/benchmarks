@@ -1,102 +1,31 @@
 module benchlib
 
+import flag
 import os
 
-pub struct ParsedArgs {
-pub mut:
-	positionals []string
-	extra_args  []string
-	flags       map[string][]string
-	bools       map[string]bool
-}
-
-// parse_cli_args parses GNU-style flags, repeatable options, bool flags, and `--` trailing args.
-pub fn parse_cli_args(raw []string, bool_flags []string, multi_val_flags []string) ParsedArgs {
-	mut res := ParsedArgs{}
-	mut args := raw.clone()
-	dd := args.index('--')
-	if dd >= 0 {
-		res.extra_args = args[dd + 1..].clone()
-		args = args[..dd].clone()
+// new_script_flag_parser configures a standard vlib flag.FlagParser for .vsh entrypoints.
+pub fn new_script_flag_parser(args []string, app string, description string, example string) &flag.FlagParser {
+	mut fp := flag.new_flag_parser(args)
+	fp.skip_executable()
+	fp.application(app)
+	fp.description(description)
+	if example != '' {
+		fp.usage_example(example)
 	}
+	return fp
+}
 
-	mut i := 0
-	for i < args.len {
-		arg := args[i]
-		if arg.starts_with('--') {
-			if arg.contains('=') {
-				k := arg.all_before('=')
-				v := arg.all_after('=')
-				mut list := res.flags[k] or { []string{} }
-				list << v
-				res.flags[k] = list
-				i++
-				continue
-			}
-			if arg in bool_flags {
-				res.bools[arg] = true
-				i++
-				continue
-			}
-			if arg in multi_val_flags {
-				mut list := res.flags[arg] or { []string{} }
-				i++
-				for i < args.len && !args[i].starts_with('--') {
-					list << args[i]
-					i++
-				}
-				res.flags[arg] = list
-				continue
-			}
-			if i + 1 < args.len {
-				mut list := res.flags[arg] or { []string{} }
-				list << args[i + 1]
-				res.flags[arg] = list
-				i += 2
-				continue
-			}
-		}
-		res.positionals << arg
-		i++
+// finalize_flags parses flags with vlib/flag, returning (positionals_before_dashdash, after_dashdash).
+pub fn finalize_flags(mut fp flag.FlagParser) ([]string, []string) {
+	remaining := fp.finalize() or {
+		eprintln(err.msg())
+		eprintln(fp.usage())
+		exit(2)
 	}
-	return res
-}
-
-// get_str returns the last value of flag or fallback.
-pub fn (p ParsedArgs) get_str(flag string, fallback string) string {
-	vals := p.flags[flag] or { return fallback }
-	if vals.len == 0 {
-		return fallback
+	if fp.idx_dashdash >= 0 && fp.all_after_dashdash.len <= remaining.len {
+		return remaining[..remaining.len - fp.all_after_dashdash.len], fp.all_after_dashdash
 	}
-	return vals[vals.len - 1]
-}
-
-// get_int returns the last integer value of flag or fallback.
-pub fn (p ParsedArgs) get_int(flag string, fallback int) int {
-	vals := p.flags[flag] or { return fallback }
-	if vals.len == 0 {
-		return fallback
-	}
-	return vals[vals.len - 1].int()
-}
-
-// get_f64 returns the last float value of flag or fallback.
-pub fn (p ParsedArgs) get_f64(flag string, fallback f64) f64 {
-	vals := p.flags[flag] or { return fallback }
-	if vals.len == 0 {
-		return fallback
-	}
-	return vals[vals.len - 1].f64()
-}
-
-// get_all returns all values supplied for a repeatable flag.
-pub fn (p ParsedArgs) get_all(flag string) []string {
-	return p.flags[flag] or { []string{} }
-}
-
-// has_bool reports whether a boolean flag was provided.
-pub fn (p ParsedArgs) has_bool(flag string) bool {
-	return p.bools[flag] or { false }
+	return remaining, []string{}
 }
 
 // split_shell_words splits a command string respecting simple single/double quotes.

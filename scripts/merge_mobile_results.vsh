@@ -1,23 +1,25 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import json2
-import os
+import x.json2
 
 fn read_json_map(path string) !map[string]json2.Any {
-	txt := os.read_file(path)!
+	txt := read_file(path)!
 	dec := json2.decode[json2.Any](txt)!
 	return dec.as_map()
 }
 
-parsed := benchlib.parse_cli_args(os.args[1..], [], [])
+default_out := join_path(benchlib.repo_root, 'results', 'mobile_head_to_head.json')
 
-android_path := parsed.get_str('--android', '')
-ios_path := parsed.get_str('--ios', '')
-existing_file := parsed.get_str('--existing', '')
-output_path := parsed.get_str('--output', os.join_path(benchlib.repo_root, 'results',
-	'mobile_head_to_head.json'))
-md_out := parsed.get_str('--md-out', '')
+mut fp := benchlib.new_script_flag_parser(arguments(), 'merge_mobile_results.vsh',
+	'Merge Android and iOS mobile benchmark JSON reports into mobile_head_to_head.json.',
+	'[options]')
+android_path := fp.string('android', 0, '', 'Path to Android benchmark JSON')
+ios_path := fp.string('ios', 0, '', 'Path to iOS benchmark JSON')
+existing_file := fp.string('existing', 0, '', 'Optional existing merged JSON to preserve prior platforms')
+output_path := fp.string('output', 0, default_out, 'Output merged JSON path')
+md_out := fp.string('md-out', 0, '', 'Optional Markdown output path')
+benchlib.finalize_flags(mut fp)
 
 if android_path == '' && ios_path == '' {
 	eprintln('error: at least one of --android or --ios is required')
@@ -42,7 +44,7 @@ ios_data := if ios_path != '' {
 	none
 }
 
-existing_data := if existing_file != '' && os.is_file(existing_file) {
+existing_data := if existing_file != '' && is_file(existing_file) {
 	?map[string]json2.Any(read_json_map(existing_file) or {
 		eprintln('merge_mobile_results.vsh: failed to load ${existing_file}: ${err}')
 		exit(1)
@@ -51,7 +53,7 @@ existing_data := if existing_file != '' && os.is_file(existing_file) {
 	none
 }
 
-merged := benchlib.merge_mobile_reports(android_data, ios_data, existing_data, os.environ()) or {
+merged := benchlib.merge_mobile_reports(android_data, ios_data, existing_data, environ()) or {
 	eprintln('merge_mobile_results.vsh: ${err}')
 	exit(1)
 }

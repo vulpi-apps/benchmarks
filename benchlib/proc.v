@@ -1,9 +1,10 @@
 module benchlib
 
-import json2
+import arrays
 import math
 import os
 import time
+import x.json2
 
 $if !windows {
 	#include <sys/resource.h>
@@ -363,22 +364,8 @@ pub fn collect_linux_process_tree(root_pid int, proc_root string) ProcessTreeSna
 		}
 	}
 
-	mut total_pss := ?int(none)
-	if pss_values.len > 0 {
-		mut sum := 0
-		for v in pss_values {
-			sum += v
-		}
-		total_pss = sum
-	}
-	mut total_rss := ?int(none)
-	if rss_values.len > 0 {
-		mut sum := 0
-		for v in rss_values {
-			sum += v
-		}
-		total_rss = sum
-	}
+	total_pss := if pss_values.len > 0 { ?int(arrays.sum(pss_values) or { 0 }) } else { none }
+	total_rss := if rss_values.len > 0 { ?int(arrays.sum(rss_values) or { 0 }) } else { none }
 	pss_complete := pss_values.len == processes.len && fallback_count == 0
 	method := if pss_complete {
 		'linux_proc_smaps_rollup'
@@ -584,22 +571,8 @@ pub fn collect_macos_process_tree(root_pid int) ProcessTreeSnapshot {
 		}
 	}
 
-	mut total_fp := ?int(none)
-	if fp_values.len > 0 {
-		mut sum := 0
-		for v in fp_values {
-			sum += v
-		}
-		total_fp = sum
-	}
-	mut total_rss := ?int(none)
-	if rss_values.len > 0 {
-		mut sum := 0
-		for v in rss_values {
-			sum += v
-		}
-		total_rss = sum
-	}
+	total_fp := if fp_values.len > 0 { ?int(arrays.sum(fp_values) or { 0 }) } else { none }
+	total_rss := if rss_values.len > 0 { ?int(arrays.sum(rss_values) or { 0 }) } else { none }
 	complete := fp_values.len == processes.len && fallback_count == 0
 	return ProcessTreeSnapshot{
 		status:             'ok'

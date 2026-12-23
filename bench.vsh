@@ -1,40 +1,53 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import os
 
-parsed := benchlib.parse_cli_args(os.args[1..], ['--skip-startup'], [])
-if parsed.positionals.len == 0 {
-	eprintln('usage: v run bench.vsh <binary> [--runs 10] [--cold-runs 1] [--warmup 1] [--rss-runs 3] [--settle-ms 150] [--terminate-after-ms 0] [--skip-startup] [--label NAME] [--installer PATH] [--build-flag FLAG] [--output PATH] [--md-out PATH] [-- arg...]')
+mut fp := benchlib.new_script_flag_parser(arguments(), 'bench.vsh', 'Measure binary startup latency, RSS, and artifact sizes (Schema v3.0.0).',
+	'<binary> [options] [-- arg...]')
+runs := fp.int('runs', 0, 10, 'Measured startup runs (default: 10)')
+cold_runs := fp.int('cold-runs', 0, 1, 'Cold startup runs (default: 1)')
+warmup := fp.int('warmup', 0, 1, 'Warmup runs before measurement (default: 1)')
+rss_runs := fp.int('rss-runs', 0, 3, 'RSS measurement runs (default: 3)')
+settle_ms := fp.int('settle-ms', 0, 150, 'GUI settle delay in ms (default: 150)')
+terminate_after_ms := fp.int('terminate-after-ms', 0, 0, 'Terminate process after N ms (default: 0)')
+skip_startup := fp.bool('skip-startup', 0, false, 'Skip startup latency runs')
+label := fp.string('label', 0, '', 'Override target label')
+installers := fp.string_multi('installer', 0, 'Installer or bundle path to measure (repeatable)')
+build_flags := fp.string_multi('build-flag', 0, 'Build flag metadata to record (repeatable)')
+out_path := fp.string('output', 0, '', 'Write JSON report to path')
+md_path := fp.string('md-out', 0, '', 'Write Markdown summary to path')
+positionals, extra_args := benchlib.finalize_flags(mut fp)
+
+if positionals.len == 0 {
+	eprintln(fp.usage())
 	exit(2)
 }
 
-binary := os.real_path(parsed.positionals[0])
-if !os.is_file(binary) || !os.is_executable(binary) {
+binary := real_path(positionals[0])
+if !is_file(binary) || !is_executable(binary) {
 	eprintln('error: binary not executable: ${binary}')
 	exit(2)
 }
 
-installers := parsed.get_all('--installer')
 for inst in installers {
-	if !os.exists(inst) {
+	if !exists(inst) {
 		eprintln('error: installer/bundle path not found: ${inst}')
 		exit(2)
 	}
 }
 
 result := benchlib.run_benchmark(binary,
-	extra_args:         parsed.extra_args
-	runs:               parsed.get_int('--runs', 10)
-	cold_runs:          parsed.get_int('--cold-runs', 1)
-	warmup:             parsed.get_int('--warmup', 1)
-	rss_runs:           parsed.get_int('--rss-runs', 3)
-	settle_ms:          parsed.get_int('--settle-ms', 150)
-	terminate_after_ms: parsed.get_int('--terminate-after-ms', 0)
-	skip_startup:       parsed.has_bool('--skip-startup')
-	label:              parsed.get_str('--label', '')
+	extra_args:         extra_args
+	runs:               runs
+	cold_runs:          cold_runs
+	warmup:             warmup
+	rss_runs:           rss_runs
+	settle_ms:          settle_ms
+	terminate_after_ms: terminate_after_ms
+	skip_startup:       skip_startup
+	label:              label
 	installers:         installers
-	build_flags:        parsed.get_all('--build-flag')
+	build_flags:        build_flags
 ) or {
 	eprintln('bench.vsh: ${err}')
 	exit(1)
@@ -43,7 +56,6 @@ result := benchlib.run_benchmark(binary,
 text := benchlib.encode_pretty_json(result)
 println(text)
 
-out_path := parsed.get_str('--output', '')
 if out_path != '' {
 	benchlib.write_text_file(out_path, text + '\n') or {
 		eprintln('bench.vsh: failed to write ${out_path}: ${err}')
@@ -51,7 +63,6 @@ if out_path != '' {
 	}
 }
 
-md_path := parsed.get_str('--md-out', '')
 if md_path != '' {
 	benchlib.write_text_file(md_path, benchlib.render_bench_markdown(result)) or {
 		eprintln('bench.vsh: failed to write ${md_path}: ${err}')

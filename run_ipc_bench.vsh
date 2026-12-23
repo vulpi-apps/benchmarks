@@ -1,16 +1,15 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import os
 
 fn env_or(key string, fallback string) string {
-	val := os.getenv(key).trim_space()
+	val := getenv(key).trim_space()
 	return if val != '' { val } else { fallback }
 }
 
 iterations := env_or('ITERATIONS', '50000')
 warmup := env_or('WARMUP', '5000')
-output := env_or('OUTPUT', os.join_path(benchlib.repo_root, 'results', 'vulpi-ipc.json'))
+output := env_or('OUTPUT', join_path(benchlib.repo_root, 'results', 'vulpi-ipc.json'))
 binary := env_or('IPC_BENCH_BINARY', '/tmp/vulpi-ipc-bench')
 
 benchlib.build_and_run_vulpi_bench(

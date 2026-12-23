@@ -1,8 +1,9 @@
 module benchlib
 
-import json2
 import math
+import math.stats
 import strings
+import x.json2
 
 pub const schema_version = '3.0.0'
 
@@ -75,11 +76,7 @@ pub fn median(values []f64) !f64 {
 	}
 	mut s := values.clone()
 	s.sort()
-	n := s.len
-	if n % 2 == 1 {
-		return s[n / 2]
-	}
-	return (s[n / 2 - 1] + s[n / 2]) / 2.0
+	return stats.median(s)
 }
 
 // median_int returns the median of integer values rounded to the nearest integer.
@@ -87,12 +84,9 @@ pub fn median_int(values []int) !int {
 	if values.len == 0 {
 		return error('median_int requires at least one value')
 	}
-	mut floats := []f64{cap: values.len}
-	for v in values {
-		floats << f64(v)
-	}
-	m := median(floats)!
-	return int(math.round(m))
+	mut s := values.clone()
+	s.sort()
+	return int(math.round(stats.median(s.map(f64(it)))))
 }
 
 // mean returns the arithmetic mean of a non-empty slice of floats.
@@ -100,11 +94,7 @@ pub fn mean(values []f64) !f64 {
 	if values.len == 0 {
 		return error('mean requires at least one value')
 	}
-	mut total := 0.0
-	for v in values {
-		total += v
-	}
-	return total / f64(values.len)
+	return stats.mean(values)
 }
 
 // stdev returns the sample standard deviation (n - 1 denominator), or 0.0 when n <= 1.
@@ -112,13 +102,7 @@ pub fn stdev(values []f64) f64 {
 	if values.len <= 1 {
 		return 0.0
 	}
-	avg := mean(values) or { return 0.0 }
-	mut ss := 0.0
-	for v in values {
-		d := v - avg
-		ss += d * d
-	}
-	return math.sqrt(ss / f64(values.len - 1))
+	return stats.sample_stddev(values)
 }
 
 // summarize_latencies computes a latency distribution summary in milliseconds.
@@ -129,30 +113,22 @@ pub fn summarize_latencies(values_sec []f64) LatencySummary {
 			samples_ms: []
 		}
 	}
-	mut ms := []f64{cap: values_sec.len}
-	for v in values_sec {
-		ms << v * 1000.0
-	}
-	mut s := ms.clone()
-	s.sort()
+	ms := values_sec.map(it * 1000.0)
+	lo, hi := stats.minmax(ms)
 	med := median(ms) or { 0.0 }
 	p95 := percentile(ms, 95) or { 0.0 }
 	avg := mean(ms) or { 0.0 }
 	sd := stdev(ms)
-	mut rounded_samples := []f64{cap: ms.len}
-	for v in ms {
-		rounded_samples << round_n(v, 3)
-	}
 	return LatencySummary{
 		n:          ms.len
-		min_ms:     round_n(s[0], 3)
+		min_ms:     round_n(lo, 3)
 		p50_ms:     round_n(med, 3)
 		median_ms:  round_n(med, 3)
 		p95_ms:     round_n(p95, 3)
-		max_ms:     round_n(s[s.len - 1], 3)
+		max_ms:     round_n(hi, 3)
 		mean_ms:    round_n(avg, 3)
 		stdev_ms:   round_n(sd, 3)
-		samples_ms: rounded_samples
+		samples_ms: ms.map(round_n(it, 3))
 	}
 }
 
@@ -167,8 +143,7 @@ pub fn summarize_ipc_samples(samples_us []f64, iterations int, elapsed_ms f64, u
 			'ops_per_sec': json2.null
 		}
 	}
-	mut s := samples_us.clone()
-	s.sort()
+	lo, hi := stats.minmax(samples_us)
 	p50 := round_n(median(samples_us) or { 0.0 }, 3)
 	p95 := round_n(percentile(samples_us, 95) or { 0.0 }, 3)
 	avg := round_n(mean(samples_us) or { 0.0 }, 3)
@@ -185,8 +160,8 @@ pub fn summarize_ipc_samples(samples_us []f64, iterations int, elapsed_ms f64, u
 	out['elapsed_ms'] = json2.Any(round_n(elapsed_ms, 3))
 	out['p50_us'] = json2.Any(p50)
 	out['p95_us'] = json2.Any(p95)
-	out['min_us'] = json2.Any(round_n(s[0], 3))
-	out['max_us'] = json2.Any(round_n(s[s.len - 1], 3))
+	out['min_us'] = json2.Any(round_n(lo, 3))
+	out['max_us'] = json2.Any(round_n(hi, 3))
 	out['mean_us'] = json2.Any(avg)
 	out['ops_per_sec'] = json2.Any(ops)
 	for k, v in extra {

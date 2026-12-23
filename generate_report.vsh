@@ -1,23 +1,24 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import json2
-import os
+import x.json2
 
 fn load_json_map(path string) !map[string]json2.Any {
-	txt := os.read_file(path)!
+	txt := read_file(path)!
 	dec := json2.decode[json2.Any](txt)!
 	return dec.as_map()
 }
 
-parsed := benchlib.parse_cli_args(os.args[1..], ['--render-only', '--check'], [])
+default_latest := join_path(benchlib.repo_root, 'results', 'latest.json')
+default_md := join_path(benchlib.repo_root, 'BENCHMARKS.md')
 
-latest_path := parsed.get_str('--latest-json', os.join_path(benchlib.repo_root, 'results',
-	'latest.json'))
-md_path := parsed.get_str('--md-out', os.join_path(benchlib.repo_root, 'BENCHMARKS.md'))
-
-render_only := parsed.has_bool('--render-only')
-check_only := parsed.has_bool('--check')
+mut fp := benchlib.new_script_flag_parser(arguments(), 'generate_report.vsh', 'Generate or verify BENCHMARKS.md from benchmark results.',
+	'[options]')
+latest_path := fp.string('latest-json', 0, default_latest, 'Path to latest.json')
+md_path := fp.string('md-out', 0, default_md, 'Path to BENCHMARKS.md')
+render_only := fp.bool('render-only', 0, false, 'Render Markdown from existing latest.json')
+check_only := fp.bool('check', 0, false, 'Verify BENCHMARKS.md matches latest.json')
+benchlib.finalize_flags(mut fp)
 
 if render_only || check_only {
 	report := load_json_map(latest_path) or {
@@ -26,7 +27,7 @@ if render_only || check_only {
 	}
 	rendered := benchlib.render_benchmarks_markdown(report, none, none)
 	if check_only {
-		current := os.read_file(md_path) or { '' }
+		current := read_file(md_path) or { '' }
 		if current != rendered {
 			eprintln('BENCHMARKS.md is out of sync with results/latest.json')
 			exit(1)
@@ -42,8 +43,8 @@ if render_only || check_only {
 	exit(0)
 }
 
-vulpi_dir := os.join_path(os.home_dir(), '.vmodules', 'vulpi')
-examples_dir := os.join_path(os.dir(benchlib.repo_root), 'examples')
+vulpi_dir := join_path(home_dir(), '.vmodules', 'vulpi')
+examples_dir := join_path(dir(benchlib.repo_root), 'examples')
 
 artifacts := [
 	benchlib.build_artifact_pair('vulpi-cli', '/tmp/vulpi-cli-v0150', '/tmp/vulpi-cli-v0150-stripped',
