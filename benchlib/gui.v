@@ -1,9 +1,9 @@
 module benchlib
 
 import crypto.sha256
-import json2
 import os
 import time
+import x.json2
 
 $if linux {
 	#include <fcntl.h>

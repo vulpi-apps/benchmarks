@@ -1,9 +1,9 @@
 module benchlib
 
-import json2
 import os
 import strings
 import time
+import x.json2
 
 pub const mobile_apps_dir = os.join_path(repo_root, 'apps', 'mobile')
 pub const mobile_framework_ids = ['vulpi', 'tauri', 'capacitor', 'react-native', 'flutter']

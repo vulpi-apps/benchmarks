@@ -1,9 +1,9 @@
 module tests
 
 import benchlib
-import json2
 import os
 import time
+import x.json2
 
 fn test_all_five_mobile_app_directories_and_manifests_exist() {
 	expected := {

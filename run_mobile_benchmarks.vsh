@@ -2,25 +2,36 @@
 
 import benchlib
 import math
-import os
-
-parsed := benchlib.parse_cli_args(os.args[1..], ['--probe-only'], ['--frameworks'])
 
 default_plat := $if macos { 'ios' } $else { 'android' }
-platform_name := parsed.get_str('--platform', default_plat)
+
+mut fp := benchlib.new_script_flag_parser(arguments(), 'run_mobile_benchmarks.vsh',
+	'Build and benchmark mobile cross-platform frameworks on Android and iOS.', '[options]')
+platform_name := fp.string('platform', 0, default_plat, 'Target mobile platform: android or ios')
+framework_flags := fp.string_multi('frameworks', 0, 'Target framework(s), repeatable or comma-separated')
+samples := fp.int('samples', 0, 3, 'Number of samples per benchmark (default: 3)')
+vulpi_dir := fp.string('vulpi-dir', 0, '', 'Path to vulpi repository checkout')
+vulpi_bin := fp.string('vulpi-bin', 0, '', 'Prebuilt vulpi CLI binary path')
+probe_only := fp.bool('probe-only', 0, false, 'Only probe SDK/toolchain availability')
+work_dir := fp.string('work-dir', 0, '', 'Working directory for mobile build artifacts')
+out_path := fp.string('output', 0, '', 'Output JSON path (required)')
+md_out := fp.string('md-out', 0, '', 'Optional Markdown output path')
+extra_frameworks, _ := benchlib.finalize_flags(mut fp)
+
 if platform_name !in benchlib.mobile_valid_platforms {
 	eprintln('error: invalid --platform ${platform_name}; expected android or ios')
 	exit(2)
 }
 
-out_path := parsed.get_str('--output', '')
 if out_path == '' {
 	eprintln('error: --output is required')
 	exit(2)
 }
 
 mut frameworks := []string{}
-for item in parsed.get_all('--frameworks') {
+mut raw_frameworks := framework_flags.clone()
+raw_frameworks << extra_frameworks
+for item in raw_frameworks {
 	for part in item.split(',') {
 		p := part.trim_space()
 		if p != '' {
@@ -32,11 +43,11 @@ for item in parsed.get_all('--frameworks') {
 report := benchlib.run_mobile_benchmarks(
 	platform_name: platform_name
 	frameworks:    frameworks
-	samples:       math.max(1, parsed.get_int('--samples', 3))
-	vulpi_dir:     parsed.get_str('--vulpi-dir', '')
-	vulpi_bin:     parsed.get_str('--vulpi-bin', '')
-	probe_only:    parsed.has_bool('--probe-only')
-	work_dir:      parsed.get_str('--work-dir', '')
+	samples:       math.max(1, samples)
+	vulpi_dir:     vulpi_dir
+	vulpi_bin:     vulpi_bin
+	probe_only:    probe_only
+	work_dir:      work_dir
 ) or {
 	eprintln('run_mobile_benchmarks.vsh: ${err}')
 	exit(1)
@@ -47,7 +58,6 @@ benchlib.write_json_file(out_path, report) or {
 	exit(1)
 }
 
-md_out := parsed.get_str('--md-out', '')
 if md_out != '' {
 	benchlib.write_text_file(md_out, benchlib.render_mobile_platform_markdown(report)) or {
 		eprintln('run_mobile_benchmarks.vsh: failed to write ${md_out}: ${err}')

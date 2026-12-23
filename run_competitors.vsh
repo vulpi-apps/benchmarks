@@ -1,25 +1,35 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import os
 
-parsed := benchlib.parse_cli_args(os.args[1..], ['--probe-only', '--build'], [])
+mut fp := benchlib.new_script_flag_parser(arguments(), 'run_competitors.vsh', 'Probe or benchmark minimal competitor targets alongside Vulpi.',
+	'[options]')
+frameworks := fp.string_multi('framework', 0, 'Target framework to run (repeatable)')
+probe_only := fp.bool('probe-only', 0, false, 'Only probe toolchain availability without building')
+build := fp.bool('build', 0, false, 'Build targets before benchmarking')
+runs := fp.int('runs', 0, 5, 'Measured runs (default: 5)')
+cold_runs := fp.int('cold-runs', 0, 1, 'Cold runs (default: 1)')
+warmup := fp.int('warmup', 0, 1, 'Warmup runs (default: 1)')
+rss_runs := fp.int('rss-runs', 0, 3, 'RSS runs (default: 3)')
+vulpi_dir := fp.string('vulpi-dir', 0, '', 'Path to vulpi repository checkout')
+json_out := fp.string('json-out', 0, '', 'Write JSON output to path')
+md_out := fp.string('md-out', 0, '', 'Write Markdown summary to path')
+benchlib.finalize_flags(mut fp)
 
 report := benchlib.run_competitors(
-	frameworks: parsed.get_all('--framework')
-	probe_only: parsed.has_bool('--probe-only')
-	build:      parsed.has_bool('--build')
-	runs:       parsed.get_int('--runs', 5)
-	cold_runs:  parsed.get_int('--cold-runs', 1)
-	warmup:     parsed.get_int('--warmup', 1)
-	rss_runs:   parsed.get_int('--rss-runs', 3)
-	vulpi_dir:  parsed.get_str('--vulpi-dir', '')
+	frameworks: frameworks
+	probe_only: probe_only
+	build:      build
+	runs:       runs
+	cold_runs:  cold_runs
+	warmup:     warmup
+	rss_runs:   rss_runs
+	vulpi_dir:  vulpi_dir
 )
 
 text := benchlib.encode_pretty_json(report)
 println(text)
 
-json_out := parsed.get_str('--json-out', '')
 if json_out != '' {
 	benchlib.write_text_file(json_out, text + '\n') or {
 		eprintln('run_competitors.vsh: failed to write ${json_out}: ${err}')
@@ -27,7 +37,6 @@ if json_out != '' {
 	}
 }
 
-md_out := parsed.get_str('--md-out', '')
 if md_out != '' {
 	benchlib.write_text_file(md_out, benchlib.render_competitors_markdown(report)) or {
 		eprintln('run_competitors.vsh: failed to write ${md_out}: ${err}')

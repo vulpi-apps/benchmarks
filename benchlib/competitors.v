@@ -1,9 +1,9 @@
 module benchlib
 
-import json2
 import os
 import strings
 import time
+import x.json2
 
 pub const competitor_framework_order = ['vulpi-minimal', 'electron', 'tauri', 'wails', 'neutralinojs']
 

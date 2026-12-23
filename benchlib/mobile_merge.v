@@ -1,8 +1,8 @@
 module benchlib
 
-import json2
 import strings
 import time
+import x.json2
 
 fn validate_platform_report(data map[string]json2.Any, expected_platform string) ! {
 	sv := (data['schema_version'] or { json2.Any('') }).str()

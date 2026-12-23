@@ -1,10 +1,10 @@
 module benchlib
 
-import json2
 import os
 import regex
 import strings
 import time
+import x.json2
 
 pub const h2h_framework_ids = ['vulpi', 'tauri', 'wails', 'electron', 'neutralinojs']
 

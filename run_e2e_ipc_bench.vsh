@@ -1,10 +1,9 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import os
 
 fn env_or(key string, fallback string) string {
-	val := os.getenv(key).trim_space()
+	val := getenv(key).trim_space()
 	return if val != '' { val } else { fallback }
 }
 

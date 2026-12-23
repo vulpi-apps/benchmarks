@@ -1,9 +1,9 @@
 module tests
 
 import benchlib
-import json2
 import os
 import time
+import x.json2
 
 fn test_percentile_nearest_rank() {
 	vals := [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
@@ -324,16 +324,21 @@ fn test_probe_only_emits_schema_v3_with_explicit_skips() {
 	assert md.contains('`skipped`')
 }
 
-fn test_cli_parse_args_and_split_shell_words() {
-	parsed := benchlib.parse_cli_args(['/bin/true', '--runs=5', '--cold-runs', '2', '--skip-startup',
-		'--installer', 'a.deb', '--installer', 'b.deb', '--', '--foo', 'bar'],
-		['--skip-startup'], [])
-	assert parsed.positionals == ['/bin/true']
-	assert parsed.get_int('--runs', 10) == 5
-	assert parsed.get_int('--cold-runs', 1) == 2
-	assert parsed.has_bool('--skip-startup')
-	assert parsed.get_all('--installer') == ['a.deb', 'b.deb']
-	assert parsed.extra_args == ['--foo', 'bar']
+fn test_flag_parser_and_split_shell_words() {
+	mut fp := benchlib.new_script_flag_parser(['bench.vsh', '/bin/true', '--runs=5', '--cold-runs',
+		'2', '--skip-startup', '--installer', 'a.deb', '--installer', 'b.deb', '--', '--foo', 'bar'],
+		'bench.vsh', 'desc', '<binary>')
+	runs := fp.int('runs', 0, 10, '')
+	cold_runs := fp.int('cold-runs', 0, 1, '')
+	skip_startup := fp.bool('skip-startup', 0, false, '')
+	installers := fp.string_multi('installer', 0, '')
+	positionals, extra_args := benchlib.finalize_flags(mut fp)
+	assert positionals == ['/bin/true']
+	assert runs == 5
+	assert cold_runs == 2
+	assert skip_startup
+	assert installers == ['a.deb', 'b.deb']
+	assert extra_args == ['--foo', 'bar']
 	assert benchlib.split_shell_words('echo "hello world" \'foo bar\'') == ['echo', 'hello world',
 		'foo bar']
 }

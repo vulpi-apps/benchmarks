@@ -1,9 +1,9 @@
 module tests
 
 import benchlib
-import json2
 import os
 import time
+import x.json2
 
 fn test_stable_returns_start_of_final_run() {
 	frames := [

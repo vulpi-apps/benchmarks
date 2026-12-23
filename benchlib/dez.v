@@ -1,11 +1,11 @@
 module benchlib
 
-import json2
 import net
 import net.http
 import os
 import strings
 import time
+import x.json2
 
 pub const dez_sidecar_subdirs = ['binaries', 'fonts', 'libs', 'builtin-apps']
 

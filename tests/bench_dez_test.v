@@ -1,10 +1,10 @@
 module tests
 
 import benchlib
-import json2
 import net
 import os
 import time
+import x.json2
 
 fn test_tauri_disk_usage_partitions_target_node_modules_sidecars_and_sources() {
 	tmp := os.join_path(os.temp_dir(), 'vdez_tauri_${os.getpid()}_${time.ticks()}')

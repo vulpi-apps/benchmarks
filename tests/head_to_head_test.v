@@ -1,10 +1,10 @@
 module tests
 
 import benchlib
-import json2
 import os
 import regex
 import time
+import x.json2
 
 fn test_touched_comment_always_restores_original_bytes() {
 	tmp := os.join_path(os.temp_dir(), 'vh2h_touch_${os.getpid()}_${time.ticks()}')
