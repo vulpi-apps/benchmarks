@@ -107,11 +107,14 @@ fn bench_payload_case(c PayloadBenchCase) PayloadResult {
 	mut reg := webview.new_protocol_registry()
 	reg.attach_binary_store(&store)
 	req := webview.ProtocolRequest{
-		uri:    'vulpi://ipc-bin/${payload.id}'
-		scheme: 'vulpi'
-		host:   'ipc-bin'
-		path:   '/${payload.id}'
-		method: 'GET'
+		uri:     'vulpi://ipc-bin/${payload.id}'
+		scheme:  'vulpi'
+		host:    'ipc-bin'
+		path:    '/${payload.id}'
+		method:  'GET'
+		headers: {
+			'Origin': 'vulpi://app'
+		}
 	}
 
 	// Warmup BinaryStore + vulpi://ipc-bin/
