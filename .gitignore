@@ -1,5 +1,3 @@
-__pycache__/
-*.py[cod]
 apps/*/node_modules/
 apps/tauri/target/
 apps/wails/build/

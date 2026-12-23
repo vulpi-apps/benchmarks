@@ -120,7 +120,7 @@ jobs:
           CI: "true"
         run: |
           xvfb-run -a -s "-screen 0 1280x800x24" \
-            python3 benchmarks/run_head_to_head.py \
+            v run benchmarks/run_head_to_head.vsh \
               --vulpi-dir ./vulpi \
               --examples-dir ./examples \
               --rss-runs 3 \

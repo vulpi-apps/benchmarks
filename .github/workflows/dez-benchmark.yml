@@ -123,7 +123,7 @@ jobs:
           DEZ_E2E_NATIVE_DRIVER: /usr/bin/WebKitWebDriver
         run: |
           dbus-run-session -- xvfb-run -a -s "-screen 0 1280x800x24" \
-            python3 benchmarks/bench_dez.py \
+            v run benchmarks/bench_dez.vsh \
               --tauri-dir ./dez-tauri \
               --vulpi-dez-dir ./dez-vulpi \
               --vulpi-dir ./vulpi \
