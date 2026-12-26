@@ -1,10 +1,10 @@
 module benchlib
 
 import arrays
+import json2
 import math
 import os
 import time
-import x.json2
 
 $if !windows {
 	#include <sys/resource.h>
@@ -138,7 +138,7 @@ pub:
 }
 
 fn is_ascii_digits(s string) bool {
-	if s.len == 0 {
+	if s == '' {
 		return false
 	}
 	for b in s.bytes() {

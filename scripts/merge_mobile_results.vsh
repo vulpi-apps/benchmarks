@@ -1,7 +1,7 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import x.json2
+import json2
 
 fn read_json_map(path string) !map[string]json2.Any {
 	txt := read_file(path)!

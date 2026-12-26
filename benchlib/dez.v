@@ -1,13 +1,13 @@
 module benchlib
 
+import json2
 import net
 import net.http
 import os
 import strings
 import time
-import x.json2
 
-pub const dez_sidecar_subdirs = ['binaries', 'fonts', 'libs', 'builtin-apps']
+pub const dez_sidecar_subdirs = ['binaries', 'fonts', 'libs', 'builtin-apps']!
 
 pub struct DezWebDriverResult {
 pub:
@@ -23,7 +23,13 @@ pub type FreePortFn = fn () !int
 
 pub type WaitPortFn = fn (port int, timeout_s f64) bool
 
-pub type SpawnBgFn = fn (cmd []string, cwd string, env map[string]string) !&os.Process
+// SpawnedProcess wraps an optional background process handle for testable WebDriver hooks.
+pub struct SpawnedProcess {
+pub mut:
+	proc ?&os.Process
+}
+
+pub type SpawnBgFn = fn (cmd []string, cwd string, env map[string]string) !SpawnedProcess
 
 pub struct DezHooks {
 pub:
@@ -210,7 +216,7 @@ pub fn resolve_webkit_webdriver(env map[string]string) ?string {
 	return none
 }
 
-fn default_spawn_bg(cmd []string, cwd string, env map[string]string) !&os.Process {
+fn default_spawn_bg(cmd []string, cwd string, env map[string]string) !SpawnedProcess {
 	mut proc := os.new_process(cmd[0])
 	if cmd.len > 1 {
 		proc.set_args(cmd[1..])
@@ -229,7 +235,9 @@ fn default_spawn_bg(cmd []string, cwd string, env map[string]string) !&os.Proces
 		proc.close()
 		return error('failed to start ${cmd[0]}: ${err_msg}')
 	}
-	return proc
+	return SpawnedProcess{
+		proc: proc
+	}
 }
 
 // measure_dez_webdriver_ipc_and_startup measures Dez WebDriver startup-to-visible and E2E get_app_dir IPC RTT.
@@ -334,7 +342,7 @@ pub fn measure_dez_webdriver_ipc_and_startup(mode string, binary string, repo_di
 	driver_env['XDG_CACHE_HOME'] = os.join_path(wd_home, '.cache')
 
 	spawn_fn := hooks.spawn_bg_fn or { default_spawn_bg }
-	mut proc := spawn_fn(driver_cmd, repo_dir, driver_env) or {
+	mut spawned := spawn_fn(driver_cmd, repo_dir, driver_env) or {
 		return DezWebDriverResult{
 			e2e_ipc_details: {
 				'status':      json2.Any('skipped')
@@ -349,23 +357,23 @@ pub fn measure_dez_webdriver_ipc_and_startup(mode string, binary string, repo_di
 			_ = webdriver_request(.delete, '${base_url}/session/${session_id}', none,
 				5.0) or { map[string]json2.Any{} }
 		}
-		if proc != unsafe { nil } {
-			if proc.is_alive() {
-				proc.signal_pgkill()
+		if mut p := spawned.proc {
+			if p.is_alive() {
+				p.signal_pgkill()
 			}
-			proc.wait()
-			proc.close()
+			p.wait()
+			p.close()
 		}
 	}
 
 	if !hooks.wait_port_fn(port, 20.0) {
 		mut err_tail := ''
-		if proc != unsafe { nil } {
-			if proc.is_alive() {
-				proc.signal_term()
+		if mut p := spawned.proc {
+			if p.is_alive() {
+				p.signal_term()
 			}
-			proc.wait()
-			err_s := proc.stderr_slurp().trim_space()
+			p.wait()
+			err_s := p.stderr_slurp().trim_space()
 			err_tail = if err_s.len > 300 { err_s[err_s.len - 300..] } else { err_s }
 		}
 		return DezWebDriverResult{

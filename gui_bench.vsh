@@ -1,7 +1,7 @@
 #!/usr/bin/env -S v run
 
 import benchlib
-import x.json2
+import json2
 
 mut fp := benchlib.new_script_flag_parser(arguments(), 'gui_bench.vsh', 'Measure real first-present latency and settled process-tree PSS/RSS of a GUI binary.',
 	'<binary> [options] [-- arg...]')

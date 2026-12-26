@@ -1,9 +1,9 @@
 module tests
 
 import benchlib
+import json2
 import os
 import time
-import x.json2
 
 fn test_percentile_nearest_rank() {
 	vals := [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
