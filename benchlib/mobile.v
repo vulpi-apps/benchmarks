@@ -1,13 +1,13 @@
 module benchlib
 
+import json2
 import os
 import strings
 import time
-import x.json2
 
 pub const mobile_apps_dir = os.join_path(repo_root, 'apps', 'mobile')
-pub const mobile_framework_ids = ['vulpi', 'tauri', 'capacitor', 'react-native', 'flutter']
-pub const mobile_valid_platforms = ['android', 'ios']
+pub const mobile_framework_ids = ['vulpi', 'tauri', 'capacitor', 'react-native', 'flutter']!
+pub const mobile_valid_platforms = ['android', 'ios']!
 pub const intermediate_cache_dir_names = [
 	'target',
 	'.gradle',
@@ -18,7 +18,7 @@ pub const intermediate_cache_dir_names = [
 	'node_modules',
 	'.cxx',
 	'gen',
-]
+]!
 
 pub type FindAndroidSdkFn = fn (env map[string]string) ?string
 
@@ -1047,7 +1047,7 @@ pub fn bench_vulpi_mobile(platform_name string, work_dir string, vulpi_dir ?stri
 
 	cli_bin := resolve_vulpi_cli(if vdir != '' { vdir } else { repo_root }, work_dir,
 		build_env, vulpi_bin, hooks.run_fn) or {
-		purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, err.msg(), version, none)
 		entry['disk_purged_bytes'] = json2.Any(purged)
@@ -1065,7 +1065,7 @@ pub fn bench_vulpi_mobile(platform_name string, work_dir string, vulpi_dir ?stri
 		timeout_ms: 900_000
 	})
 	if res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'vulpi mobile build failed: ${format_cmd_error(res, 400)}',
 			version, build_cmd_str)
@@ -1101,7 +1101,7 @@ pub fn bench_vulpi_mobile(platform_name string, work_dir string, vulpi_dir ?stri
 		art_found := find_first_matching(os.join_path(ws, 'target', 'mobile', 'android'),
 			['.apk'], '-release.apk', false) or {
 			purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir],
-				intermediate_cache_dir_names, true)
+				intermediate_cache_dir_names[..], true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'vulpi APK output not found after build',
 				version, build_cmd_str)
 			entry['disk_purged_bytes'] = json2.Any(purged)
@@ -1117,7 +1117,7 @@ pub fn bench_vulpi_mobile(platform_name string, work_dir string, vulpi_dir ?stri
 		art_found := find_first_matching(os.join_path(ws, 'target', 'mobile', 'ios-sim'),
 			['.app'], '', true) or {
 			purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir],
-				intermediate_cache_dir_names, true)
+				intermediate_cache_dir_names[..], true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'vulpi .app output not found after build',
 				version, build_cmd_str)
 			entry['disk_purged_bytes'] = json2.Any(purged)
@@ -1144,7 +1144,7 @@ pub fn bench_vulpi_mobile(platform_name string, work_dir string, vulpi_dir ?stri
 			build_env, hooks)
 	}
 
-	purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names,
+	purged := purge_framework_caches(ws, [vmodules_dir, vtmp_dir, vcache_dir], intermediate_cache_dir_names[..],
 		true)
 	return ok_mobile_entry(fid, platform_name, version, build_cmd_str, round_n(clean_s,
 		3), inc_s, os.base(art), art_type, art_bytes, variants, disk, purged, runtime_res)
@@ -1217,7 +1217,7 @@ fn bench_tauri_mobile(platform_name string, work_dir string, env map[string]stri
 		timeout_ms: 600_000
 	})
 	if init_res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'cargo tauri ${init_sub} init failed: ${format_cmd_error(init_res, 350)}',
 			version, none)
@@ -1262,7 +1262,7 @@ fn bench_tauri_mobile(platform_name string, work_dir string, env map[string]stri
 	}
 
 	if res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'tauri mobile build failed: ${format_cmd_error(res, 350)}',
 			version, build_cmd_str)
@@ -1297,7 +1297,7 @@ fn bench_tauri_mobile(platform_name string, work_dir string, env map[string]stri
 	if platform_name == 'android' {
 		art = find_first_matching(os.join_path(ws, 'gen', 'android', 'app', 'build',
 			'outputs', 'apk'), ['.apk'], 'release', false) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'Tauri Android APK output not found after build',
 				version, build_cmd_str)
@@ -1313,7 +1313,7 @@ fn bench_tauri_mobile(platform_name string, work_dir string, env map[string]stri
 			true) or {
 			find_first_matching(os.join_path(ws, 'gen', 'apple'), ['.app', '.ipa'], '',
 				true) or {
-				purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+				purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 					true)
 				mut entry := make_skipped_mobile_entry(fid, platform_name, 'Tauri iOS .app/.ipa output not found after build',
 					version, build_cmd_str)
@@ -1335,7 +1335,7 @@ fn bench_tauri_mobile(platform_name string, work_dir string, env map[string]stri
 		}
 	}
 
-	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 		true)
 	return ok_mobile_entry(fid, platform_name, version, build_cmd_str, round_n(clean_s,
 		3), inc_s, os.base(art), art_type, art_bytes, variants, disk, purged, runtime_res)
@@ -1386,7 +1386,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 		timeout_ms: 600_000
 	})
 	if npm_res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'npm install failed: ${format_cmd_error(npm_res, 350)}',
 			none, none)
@@ -1413,7 +1413,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 		timeout_ms: 300_000
 	})
 	if add_res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'npx cap add ${platform_name} failed: ${format_cmd_error(add_res, 350)}',
 			cap_ver, none)
@@ -1442,7 +1442,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 		timeout_ms: 1_200_000
 	})
 	if res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'capacitor build failed: ${format_cmd_error(res, 350)}',
 			cap_ver, build_cmd_str)
@@ -1483,7 +1483,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 	if platform_name == 'android' {
 		art = find_first_matching(os.join_path(ws, 'android', 'app', 'build', 'outputs',
 			'apk', 'release'), ['.apk'], '', false) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'Capacitor release APK not found',
 				cap_ver, build_cmd_str)
@@ -1497,7 +1497,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 	} else {
 		art = find_first_matching(os.join_path(ws, 'DerivedData'), ['.app'], 'Release-iphonesimulator',
 			true) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'Capacitor iOS Simulator .app not found',
 				cap_ver, build_cmd_str)
@@ -1510,7 +1510,7 @@ fn bench_capacitor_mobile(platform_name string, work_dir string, env map[string]
 			samples, build_env, hooks)
 	}
 
-	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 		true)
 	return ok_mobile_entry(fid, platform_name, cap_ver, build_cmd_str, round_n(clean_s,
 		3), inc_s, os.base(art), art_type, art_bytes, variants, disk, purged, runtime_res)
@@ -1565,7 +1565,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 			timeout_ms: 600_000
 		})
 	if init_res.exit_code != 0 || !os.exists(ws) {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'React Native native template init failed: ${format_cmd_error(init_res, 350)}',
 			none, none)
@@ -1591,7 +1591,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 		timeout_ms: 900_000
 	})
 	if npm_res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'npm install failed: ${format_cmd_error(npm_res, 350)}',
 			none, none)
@@ -1626,7 +1626,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 			timeout_ms: 900_000
 		})
 		if pod_res.exit_code != 0 {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'pod install failed: ${format_cmd_error(pod_res, 350)}',
 				rn_ver, none)
@@ -1648,7 +1648,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 		timeout_ms: 1_800_000
 	})
 	if res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'React Native build failed: ${format_cmd_error(res, 350)}',
 			rn_ver, build_cmd_str)
@@ -1683,7 +1683,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 	if platform_name == 'android' {
 		art = find_first_matching(os.join_path(ws, 'android', 'app', 'build', 'outputs',
 			'apk', 'release'), ['.apk'], '', false) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'React Native release APK not found',
 				rn_ver, build_cmd_str)
@@ -1697,7 +1697,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 	} else {
 		art = find_first_matching(os.join_path(ws, 'DerivedData'), ['.app'], 'Release-iphonesimulator',
 			true) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'React Native iOS Simulator .app not found',
 				rn_ver, build_cmd_str)
@@ -1710,7 +1710,7 @@ fn bench_react_native_mobile(platform_name string, work_dir string, env map[stri
 			samples, build_env, hooks)
 	}
 
-	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 		true)
 	return ok_mobile_entry(fid, platform_name, rn_ver, build_cmd_str, round_n(clean_s,
 		3), inc_s, os.base(art), art_type, art_bytes, variants, disk, purged, runtime_res)
@@ -1773,7 +1773,7 @@ fn bench_flutter_mobile(platform_name string, work_dir string, env map[string]st
 		timeout_ms: 300_000
 	})
 	if create_res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'flutter create failed: ${format_cmd_error(create_res, 350)}',
 			version, none)
@@ -1810,7 +1810,7 @@ fn bench_flutter_mobile(platform_name string, work_dir string, env map[string]st
 		timeout_ms: 1_200_000
 	})
 	if res.exit_code != 0 {
-		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+		purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 			true)
 		mut entry := make_skipped_mobile_entry(fid, platform_name, 'flutter build failed: ${format_cmd_error(res, 350)}',
 			version, build_cmd_str)
@@ -1845,7 +1845,7 @@ fn bench_flutter_mobile(platform_name string, work_dir string, env map[string]st
 	if platform_name == 'android' {
 		art = find_first_matching(os.join_path(ws, 'build', 'app', 'outputs', 'flutter-apk'),
 			['.apk'], 'app-release.apk', false) or {
-			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+			purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 				true)
 			mut entry := make_skipped_mobile_entry(fid, platform_name, 'Flutter release APK not found',
 				version, build_cmd_str)
@@ -1865,7 +1865,7 @@ fn bench_flutter_mobile(platform_name string, work_dir string, env map[string]st
 					['.app'], '', true) or {
 					find_first_matching(os.join_path(ws, 'build', 'ios', 'Release-iphonesimulator'),
 						['.app'], '', true) or {
-						purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+						purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 							true)
 						mut entry := make_skipped_mobile_entry(fid, platform_name, 'Flutter iOS .app not found',
 							version, build_cmd_str)
@@ -1889,7 +1889,7 @@ fn bench_flutter_mobile(platform_name string, work_dir string, env map[string]st
 		}
 	}
 
-	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names,
+	purged := purge_framework_caches(ws, [gradle_home], intermediate_cache_dir_names[..],
 		true)
 	return ok_mobile_entry(fid, platform_name, version, build_cmd_str, round_n(clean_s,
 		3), inc_s, os.base(art), art_type, art_bytes, variants, disk, purged, runtime_res)
@@ -1912,7 +1912,11 @@ pub fn run_mobile_benchmarks(cfg MobileBenchConfig) !map[string]json2.Any {
 	if cfg.platform_name !in mobile_valid_platforms {
 		return error("unsupported mobile platform '${cfg.platform_name}'; want ${mobile_valid_platforms}")
 	}
-	selected := if cfg.frameworks.len > 0 { cfg.frameworks } else { mobile_framework_ids.clone() }
+	selected := if cfg.frameworks.len > 0 {
+		cfg.frameworks
+	} else {
+		mobile_framework_ids[..].clone()
+	}
 	for fid in selected {
 		if fid !in mobile_framework_ids {
 			return error("unknown framework '${fid}'; want ${mobile_framework_ids}")

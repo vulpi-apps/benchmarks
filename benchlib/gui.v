@@ -1,9 +1,9 @@
 module benchlib
 
 import crypto.sha256
+import json2
 import os
 import time
-import x.json2
 
 $if linux {
 	#include <fcntl.h>
@@ -19,7 +19,7 @@ pub const gui_caveats = [
 	'Page-cache eviction uses posix_fadvise(DONTNEED) on the binary and its shared libraries. It is not a full cache drop (no root, no drop_caches); dentries, inodes and unrelated mappings stay cached.',
 	'Small samples: with n < 20, p95 equals or is close to the maximum. Treat p95 as indicative only and keep the raw samples.',
 	'Content stability is detected by frame hashing at a fixed poll interval; results are quantised to that interval and include capture overhead.',
-]
+]!
 
 pub struct FrameSample {
 pub:

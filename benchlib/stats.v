@@ -1,9 +1,9 @@
 module benchlib
 
+import json2
 import math
 import math.stats
 import strings
-import x.json2
 
 pub const schema_version = '3.0.0'
 

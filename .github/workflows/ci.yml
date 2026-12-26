@@ -24,10 +24,44 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Checkout pinned V compiler source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/v
+          ref: d339825c9603448b2cbff630078ffc2b746d5269
+          persist-credentials: false
+          path: _v_bootstrap
+
+      - name: Checkout pinned V bootstrap source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/vc
+          ref: 0e2608dd511682b3f447fd5728cd77785253cb11
+          persist-credentials: false
+          path: _v_bootstrap/vc
+
+      - name: Checkout pinned Linux TCC and libgc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/tccbin
+          ref: 60d606e37e6afe1ac5801fd88c55036a56b7caae
+          persist-credentials: false
+          path: _v_bootstrap/thirdparty/tcc
+
+      - name: Build pinned V compiler
+        run: |
+          set -euo pipefail
+          v_dir="${RUNNER_TEMP}/v"
+          rm -rf "$v_dir"
+          mv _v_bootstrap "$v_dir"
+          make -C "$v_dir" local=1 -j"$(nproc)"
+
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          version: 4446856e74ef128041009d756a0edbf8967a7130
+          version: d339825c9603448b2cbff630078ffc2b746d5269
+          path: ${{ runner.temp }}/v
+          cache: false
 
       - name: Format, vet, unit tests, and report sync check
         run: |
@@ -95,6 +129,8 @@ jobs:
           path: vulpi
           persist-credentials: false
 
+      # Keep ipc-bench-smoke on the V pin matching the latest vulpi release (v0.25.0)
+      # until vulpi releases v0.26.0+ with Track V1 (d339825c96) compatibility.
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:

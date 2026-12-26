@@ -1,10 +1,10 @@
 module tests
 
 import benchlib
+import json2
 import net
 import os
 import time
-import x.json2
 
 fn test_tauri_disk_usage_partitions_target_node_modules_sidecars_and_sources() {
 	tmp := os.join_path(os.temp_dir(), 'vdez_tauri_${os.getpid()}_${time.ticks()}')
@@ -169,8 +169,8 @@ fn test_webdriver_client_measures_startup_and_ipc_samples() {
 		wait_port_fn: fn (_ int, _ f64) bool {
 			return true
 		}
-		spawn_bg_fn:  fn (_ []string, _ string, _ map[string]string) !&os.Process {
-			return unsafe { nil }
+		spawn_bg_fn:  fn (_ []string, _ string, _ map[string]string) !benchlib.SpawnedProcess {
+			return benchlib.SpawnedProcess{}
 		}
 	})
 

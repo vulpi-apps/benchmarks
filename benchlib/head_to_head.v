@@ -1,12 +1,12 @@
 module benchlib
 
+import json2
 import os
 import regex
 import strings
 import time
-import x.json2
 
-pub const h2h_framework_ids = ['vulpi', 'tauri', 'wails', 'electron', 'neutralinojs']
+pub const h2h_framework_ids = ['vulpi', 'tauri', 'wails', 'electron', 'neutralinojs']!
 
 pub type TimedCmdFn = fn (cmd []string, opts CmdOpts) (f64, CmdResult)
 
@@ -938,9 +938,9 @@ pub:
 
 // run_head_to_head runs sequential same-host head-to-head benchmarks for all selected frameworks.
 pub fn run_head_to_head(cfg HeadToHeadConfig) !map[string]json2.Any {
-	mut selected := h2h_framework_ids.clone()
+	mut selected := h2h_framework_ids[..].clone()
 	if cfg.frameworks.len > 0 {
-		selected = h2h_framework_ids.filter(it in cfg.frameworks)
+		selected = h2h_framework_ids[..].filter(it in cfg.frameworks)
 	}
 	resolved_vulpi := resolve_vulpi_dir(cfg.vulpi_dir)
 	resolved_examples := resolve_examples_dir(cfg.examples_dir)

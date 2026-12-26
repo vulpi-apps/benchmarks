@@ -1,9 +1,9 @@
 module tests
 
 import benchlib
+import json2
 import os
 import time
-import x.json2
 
 fn test_all_five_mobile_app_directories_and_manifests_exist() {
 	expected := {
@@ -67,7 +67,7 @@ fn test_measure_and_purge_mobile_workspace_disk_usage() {
 	assert (bd['pods_or_dart_tool'] or { json2.Any(0) }).i64() == 1000
 	assert (usage['dev_workspace_bytes'] or { json2.Any(0) }).i64() == 6720
 
-	reclaimed := benchlib.purge_framework_caches(ws, [ext_cache], benchlib.intermediate_cache_dir_names,
+	reclaimed := benchlib.purge_framework_caches(ws, [ext_cache], benchlib.intermediate_cache_dir_names[..],
 		false)
 	assert reclaimed == 6600
 	assert os.is_file(os.join_path(ws, 'src', 'main.rs'))
