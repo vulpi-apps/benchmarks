@@ -328,7 +328,7 @@ pub fn bench_vulpi(vulpi_dir ?string, examples_dir ?string, tmp_dir string, env 
 	main_v := os.join_path(vulpi_ws, 'main.v')
 	out_bin := os.join_path(vulpi_ws, 'target', 'release', 'vulpi_minimal')
 	build_cmd := [vulpi_cli, 'build', '--profile', 'release', '.']
-	build_cmd_str := 'vulpi build --profile release (v -prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections" && strip --strip-all)'
+	build_cmd_str := 'vulpi build --profile release (v -prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections,--no-export-dynamic,--as-needed" && strip --strip-all)'
 
 	mut build_env := env.clone()
 	build_env['VMODULES'] = vmodules_dir
@@ -1014,7 +1014,7 @@ pub fn run_head_to_head(cfg HeadToHeadConfig) !map[string]json2.Any {
 		'frameworks':        json2.Any(results)
 		'methodology_notes': json2.Any([
 			json2.Any('All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.'),
-			json2.Any('Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections"` + `strip --strip-all`), using the production-compiled V compiler (`v -prod self` in CI, matching release-built `rustc`/`go`).'),
+			json2.Any('Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections,--no-export-dynamic,--as-needed"` + `strip --strip-all`), using the production-compiled V compiler (`v -prod self` in CI, matching release-built `rustc`/`go`).'),
 			json2.Any('Tauri v2 uses its official recommended size-optimized release profile (`opt-level = "s"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`).'),
 			json2.Any('Wails v2 uses `-tags "desktop,production,webkit2_41" -ldflags "-s -w"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.'),
 			json2.Any('Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.'),

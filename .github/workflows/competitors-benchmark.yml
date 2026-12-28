@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       vulpi_ref:
-        description: "Optional vulpi-apps/vulpi git ref or release tag (defaults to latest release)"
+        description: "Optional vulpi-apps/vulpi git ref or release tag (defaults to main)"
         required: false
-        default: ""
+        default: "main"
         type: string
 
 jobs:
@@ -31,13 +31,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ -n "$INPUT_REF" ]]; then
+          if [[ -n "$INPUT_REF" && "$INPUT_REF" != "latest-release" ]]; then
             REF="$INPUT_REF"
-          else
+          elif [[ "$INPUT_REF" == "latest-release" ]]; then
             REF="$(gh release view --repo vulpi-apps/vulpi --json tagName -q .tagName)"
+          else
+            REF="main"
           fi
           if [[ -z "$REF" ]]; then
-            echo "::error::Failed to resolve vulpi-apps/vulpi release tag" >&2
+            echo "::error::Failed to resolve vulpi-apps/vulpi target ref" >&2
             exit 1
           fi
           echo "ref=$REF" >> "$GITHUB_OUTPUT"
@@ -48,6 +50,7 @@ jobs:
         with:
           repository: vulpi-apps/vulpi
           ref: ${{ steps.resolve_vulpi.outputs.ref }}
+          fetch-depth: 0
           path: vulpi
           persist-credentials: false
 
@@ -59,10 +62,44 @@ jobs:
           path: examples
           persist-credentials: false
 
+      - name: Checkout pinned V compiler source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/v
+          ref: d339825c9603448b2cbff630078ffc2b746d5269
+          persist-credentials: false
+          path: _v_bootstrap
+
+      - name: Checkout pinned V bootstrap source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/vc
+          ref: 0e2608dd511682b3f447fd5728cd77785253cb11
+          persist-credentials: false
+          path: _v_bootstrap/vc
+
+      - name: Checkout pinned Linux TCC and libgc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: vlang/tccbin
+          ref: 60d606e37e6afe1ac5801fd88c55036a56b7caae
+          persist-credentials: false
+          path: _v_bootstrap/thirdparty/tcc
+
+      - name: Build pinned V compiler
+        run: |
+          set -euo pipefail
+          v_dir="${RUNNER_TEMP}/v"
+          rm -rf "$v_dir"
+          mv _v_bootstrap "$v_dir"
+          make -C "$v_dir" local=1 -j"$(nproc)"
+
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          version: 4446856e74ef128041009d756a0edbf8967a7130
+          version: d339825c9603448b2cbff630078ffc2b746d5269
+          path: ${{ runner.temp }}/v
+          cache: false
 
       - name: Build production V compiler (v -prod self)
         run: v -prod self
