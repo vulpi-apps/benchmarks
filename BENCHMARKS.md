@@ -110,26 +110,26 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Head-to-Head Competitor Benchmarks (Same Host)
 
 - **Schema version:** `3.0.0`
-- **Generated (UTC):** `2026-12-17T00:14:08.489262+00:00`
+- **Generated (UTC):** `2026-12-28T03:50:04.138Z`
 - **OS / Kernel:** `Linux 7.0.0-1020-azure` (`x86_64`) · `Linux 7.0.0-1020-azure (#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026)`
-- **CPU / RAM:** `AMD EPYC 9V74 80-Core Processor` (4 cores) · `15983.9 MiB`
-- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/49938036065
-- **Versions:** Vulpi `v0.19.0` · V `V 0.5.3` · Rust `rustc 1.100.1 (20ddd0171 2026-11-25)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
+- **CPU / RAM:** `AMD EPYC 9V45 96-Core Processor` (4 cores) · `15983.9 MiB`
+- **GitHub Actions Run:** https://github.com/vulpi-apps/benchmarks/actions/runs/52218671178
+- **Versions:** Vulpi `v0.25.0-4-gdc9006d` · V `V 0.5.3 d339825` · Rust `rustc 1.101.0 (4fe83d837 2026-12-22)` (Tauri `2.13.1`) · Go `go version go1.24.13 linux/amd64` (Wails `v2.10.1`) · Node `v24.22.3` (Electron `35.7.5`) · Neutralinojs CLI `neu CLI: v11.8.0 (latest)`
 
 | Framework | Status | Clean Build (s) | Incr Rebuild (s) | Stripped Binary | Shippable Dist | Dev Workspace | Live Tree PSS (3s) | Live Tree RSS (3s) | Procs | E2E IPC p50 / p95 (µs) | E2E IPC ops/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | `ok` | 10.35 | 8.56 | 1.03 MiB (1,077,624 B) | 1.03 MiB (1,077,624 B) | 1.72 MiB (1,805,189 B) | 287.23 MiB (294,128 KiB) | 453.84 MiB (464,728 KiB) | 3 | 115.9 / 151.5 | 8,206.4 |
-| `Tauri v2` | `ok` | 116.05 | 38.31 | 3.43 MiB (3,596,568 B) | 3.43 MiB (3,596,568 B) | 983.48 MiB (1,031,254,429 B) | 283.04 MiB (289,832 KiB) | 443.82 MiB (454,476 KiB) | 3 | 260.7 / 279.6 | 3,780.6 |
-| `Wails v2` | `ok` | 37.72 | 0.69 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.12 MiB (209,015 KiB) | 360.46 MiB (369,116 KiB) | 3 | n/a | n/a |
-| `Electron` | `ok` | 3.91 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 257.14 MiB (263,312 KiB) | 561.51 MiB (574,988 KiB) | 6 | 100.0 / 200.0 | 7,204.6 |
-| `Neutralinojs` | `ok` | 0.37 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.49 MiB (282,098 KiB) | 438.62 MiB (449,152 KiB) | 3 | n/a | n/a |
+| `Vulpi (examples/minimal)` | `ok` | 14.93 | 13.25 | 1.37 MiB (1,434,712 B) | 1.37 MiB (1,434,712 B) | 2.04 MiB (2,135,522 B) | 289.01 MiB (295,943 KiB) | 455.63 MiB (466,568 KiB) | 3 | 85.6 / 203.8 | 10,248.2 |
+| `Tauri v2` | `ok` | 91.74 | 34.51 | 3.41 MiB (3,577,344 B) | 3.41 MiB (3,577,344 B) | 858.20 MiB (899,884,960 B) | 281.10 MiB (287,851 KiB) | 440.61 MiB (451,180 KiB) | 3 | 166.7 / 192.2 | 5,907.4 |
+| `Wails v2` | `ok` | 32.11 | 0.57 | 8.12 MiB (8,515,488 B) | 8.12 MiB (8,515,488 B) | 127.13 MiB (133,305,954 B) | 204.04 MiB (208,936 KiB) | 361.69 MiB (370,372 KiB) | 3 | n/a | n/a |
+| `Electron` | `ok` | 3.33 | n/a | 187.16 MiB (196,249,160 B) | 274.43 MiB (287,760,375 B) | 279.88 MiB (293,480,539 B) | 259.45 MiB (265,674 KiB) | 563.52 MiB (577,048 KiB) | 6 | 100.0 / 200.0 | 11,947.4 |
+| `Neutralinojs` | `ok` | 0.30 | n/a | 2.77 MiB (2,905,904 B) | 21.42 MiB (22,457,879 B) | 42.81 MiB (44,893,432 B) | 275.86 MiB (282,484 KiB) | 438.30 MiB (448,820 KiB) | 3 | n/a | n/a |
 
 ### Dev Workspace Disk Usage (After Clean Release Build)
 
 | Framework | Total Dev Workspace | Build Cache / `target/` | `node_modules` | Sources & Assets |
 |---|---:|---:|---:|---:|
-| `Vulpi (examples/minimal)` | 1.72 MiB (1,805,189 B) | 1.72 MiB (1,800,686 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
-| `Tauri v2` | 983.48 MiB (1,031,254,429 B) | 983.08 MiB (1,030,837,837 B) | 0.00 MiB (0 B) | 0.40 MiB (416,592 B) |
+| `Vulpi (examples/minimal)` | 2.04 MiB (2,135,522 B) | 2.03 MiB (2,131,019 B) | 0.00 MiB (0 B) | 0.00 MiB (4,503 B) |
+| `Tauri v2` | 858.20 MiB (899,884,960 B) | 857.80 MiB (899,467,932 B) | 0.00 MiB (0 B) | 0.40 MiB (417,028 B) |
 | `Wails v2` | 127.13 MiB (133,305,954 B) | 127.12 MiB (133,296,103 B) | 0.00 MiB (0 B) | 0.01 MiB (9,851 B) |
 | `Electron` | 279.88 MiB (293,480,539 B) | 0.00 MiB (0 B) | 279.85 MiB (293,446,656 B) | 0.03 MiB (33,883 B) |
 | `Neutralinojs` | 42.81 MiB (44,893,432 B) | 42.78 MiB (44,852,911 B) | 0.00 MiB (0 B) | 0.04 MiB (40,521 B) |
@@ -137,7 +137,7 @@ Generated directly from [`results/latest.json`](results/latest.json) (`schema_ve
 ### Methodology Notes
 
 - All frameworks were built and executed sequentially on the exact same host with zero concurrent builds.
-- Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections"` + `strip --strip-all`), using the production-compiled V compiler (`v -prod self` in CI, matching release-built `rustc`/`go`).
+- Vulpi measures `examples/minimal` (a live WebKitGTK 4.1 GUI window with typed IPC and capability gating) staged with `v.mod` and built via `vulpi build --profile release` (`-prod -cflags "-Os -ffunction-sections -fdata-sections -fno-lto" -ldflags "-Wl,--gc-sections,--no-export-dynamic,--as-needed"` + `strip --strip-all`), using the production-compiled V compiler (`v -prod self` in CI, matching release-built `rustc`/`go`).
 - Tauri v2 uses its official recommended size-optimized release profile (`opt-level = "s"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`).
 - Wails v2 uses `-tags "desktop,production,webkit2_41" -ldflags "-s -w"` + `strip --strip-all` with an empty `GOCACHE` for clean builds and warm `GOCACHE` for incremental rebuilds.
 - Electron runs `node_modules/electron/dist/electron --no-sandbox --disable-gpu --disable-dev-shm-usage` directly under Xvfb; `distribution_size_bytes` sums `electron/dist` plus app sources.
